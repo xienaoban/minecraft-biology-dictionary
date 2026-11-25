@@ -1,0 +1,54 @@
+plugins {
+    id "base"
+    id "net.fabricmc.fabric-loom-remap" version "${loom_version}" apply false
+    id "net.neoforged.moddev.legacyforge" version "${moddev_version}" apply false
+}
+
+allprojects {
+    group = maven_group
+    version = mod_version
+}
+
+subprojects {
+    repositories {
+        maven {
+            // The legacy-forge toolchain resolves its Minecraft artifacts through NeoForged's maven,
+            // which maven.minecraftforge.net mirrors for these coordinates. Listing the mirror keeps
+            // the build usable when maven.neoforged.net is unreachable.
+            name = "MinecraftForge"
+            url = "https://maven.minecraftforge.net/releases/"
+        }
+        mavenCentral()
+        maven {
+            name = "shedaniel"
+            url = "https://maven.shedaniel.me/"
+        }
+        maven {
+            name = "TerraformersMC"
+            url = "https://maven.terraformersmc.com/releases/"
+        }
+    }
+
+    pluginManager.withPlugin("java") {
+        java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(java_version as int)
+            }
+            withSourcesJar()
+        }
+
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = "UTF-8"
+            options.release = java_version as int
+        }
+    }
+}
+
+tasks.named("wrapper", Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+tasks.named("check") {
+    dependsOn(":common:checkPlatformImports")
+    dependsOn(":common:checkClientOnlyBoundaries")
+}
