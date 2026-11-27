@@ -14,17 +14,33 @@
         "issues": "https://github.com/xienaoban/minecraft-biology-dictionary/issues"
     },
     "license": "${mod_license}",
+    "icon": "assets/biologydictionary/icon.png",
     "environment": "*",
     "entrypoints": {
         "main": [
             "io.github.xienaoban.biologydictionary.FabricBiologyDictionary"
+        ],
+        "client": [
+            "io.github.xienaoban.biologydictionary.FabricBiologyDictionaryClient"
+        ],
+        "modmenu": [
+            "io.github.xienaoban.biologydictionary.config.ModMenuConfigScreenProvider"
+        ],
+        "jei_mod_plugin": [
+            "io.github.xienaoban.biologydictionary.compat.jei.JeiCompat"
         ]
     },
+    "accessWidener": "biologydictionary.accesswidener",
+    "mixins": [
+        "biologydictionary.mixins.json",
+        "biologydictionary-fabric.mixins.json"
+    ],
     "depends": {
         "fabricloader": ">=${loader_version}",
         "minecraft": "~${minecraft_version}",
         "java": ">=17",
-        "fabric-api": ">=${fabricapi_version}"
+        "fabric-api": ">=${fabricapi_version}",
+        "cloth-config": ">=${clothconfig_version}"
     },
     "suggests": {
         "modmenu": ">=${modmenu_version}"

@@ -7,6 +7,10 @@ base {
     archivesName = "${mod_id}-common"
 }
 
+loom {
+    accessWidenerPath = file("src/main/resources/biologydictionary.accesswidener")
+}
+
 sourceSets {
     testServer {
         compileClasspath += main.compileClasspath + main.output

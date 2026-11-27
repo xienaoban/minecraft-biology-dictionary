@@ -38,6 +38,8 @@ legacyForge {
     // Specify the version of MinecraftForge to use.
     version = project.minecraft_version + '-' + project.forge_version
 
+    accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.
     runs {
@@ -86,6 +88,16 @@ legacyForge {
             sourceSet(sourceSets.main)
         }
     }
+}
+
+// Forge 1.19.2 uses SRG names at runtime, so the mixins need a refmap that maps the Mojang names
+// used in the sources to SRG names. `add` gives the annotation processor its compiler arguments and
+// puts the generated refmap into the jar; the configs listed below are the ones that refmap belongs
+// to. ModDevGradle does not inject the "refmap" key into them, so processResources does that.
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+    config "${mod_id}-forge.mixins.json"
 }
 
 // Sets up a dependency configuration called 'localRuntime'.
