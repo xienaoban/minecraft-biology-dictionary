@@ -74,14 +74,23 @@ dependencies {
     include "org.yaml:snakeyaml:${project.snakeyaml_version}"
     implementation(annotationProcessor("io.github.llamalad7:mixinextras-common:${project.mixinextras_version}"))
     implementation include("io.github.llamalad7:mixinextras-fabric:${project.mixinextras_version}")
+    // The Cloth Config and ModMenu poms declare an old fabric-loader at runtime scope. Loom treats
+    // it as a mod of its own, remaps it and puts it on the run classpath next to the real loader,
+    // which then fails the launch with "duplicate fabric loader classes found on classpath".
     modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${project.clothconfig_version}") {
         exclude(group: "net.fabricmc.fabric-api")
+        exclude(group: "net.fabricmc", module: "fabric-loader")
     }
     modLocalRuntime("me.shedaniel.cloth:cloth-config-fabric:${project.clothconfig_version}") {
         exclude(group: "net.fabricmc.fabric-api")
+        exclude(group: "net.fabricmc", module: "fabric-loader")
     }
-    modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
-    modLocalRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
+    modCompileOnly("com.terraformersmc:modmenu:${project.modmenu_version}") {
+        exclude(group: "net.fabricmc", module: "fabric-loader")
+    }
+    modLocalRuntime("com.terraformersmc:modmenu:${project.modmenu_version}") {
+        exclude(group: "net.fabricmc", module: "fabric-loader")
+    }
     compileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
     compileOnly "mezz.jei:jei-${project.minecraft_version}-fabric-api:${project.jei_version}"
     modLocalRuntime "mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}"

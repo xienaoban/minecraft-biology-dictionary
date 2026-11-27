@@ -143,6 +143,10 @@ dependencies {
     modCompileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
     modCompileOnly "mezz.jei:jei-${project.minecraft_version}-forge-api:${project.jei_version}"
     modLocalRuntime "mezz.jei:jei-${project.minecraft_version}-forge:${project.jei_version}"
+    // JEI 11 (1.19.2) declares mezz_config as a mandatory mod and ships it only as a sibling Maven
+    // artifact, so Forge cannot load JEI in a dev run unless that artifact is declared here too.
+    // JEI 15 (1.20.1) has no such dependency.
+    modLocalRuntime "net.mezzdev.config:mezz_config-${project.minecraft_version}-forge:${project.mezzconfig_version}"
 
     commonJava project(path: ":common", configuration: "commonJava")
     commonResources project(path: ":common", configuration: "commonResources")

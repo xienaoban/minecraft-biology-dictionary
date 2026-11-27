@@ -17,7 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Player.class)
 public class PlayerMixin {
 
-    @Inject(method = "killedEntity", at = @At("HEAD"))
+    // 1.19.2 names this wasKilled; it only became killedEntity in 1.20.
+    @Inject(method = "wasKilled", at = @At("HEAD"))
     private void biologydictionary$onEntityKilled(ServerLevel serverLevel, LivingEntity livingEntity, CallbackInfoReturnable<Boolean> cir) {
         Player self = (Player) (Object) this;
         if (self instanceof ServerPlayer serverPlayer) {
