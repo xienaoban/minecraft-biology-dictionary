@@ -13,6 +13,10 @@ All notable changes to Biology Dictionary will be documented in this file.
 
 - Removed the Architectury API dependency: the platform layer is now hand-written, so Fabric and Forge installations only need Cloth Config
 
+### Fixed
+
+- Forge builds no longer crash on startup before reaching the main menu: the mod now registers its mixins with the loader in normal installations, which it previously only did in the development environment
+
 ## Previous Versions
 
 For older versions, please check the releases page on:
