@@ -1,6 +1,9 @@
 package io.github.xienaoban.biologydictionary.core.property.bundle;
 
 import io.github.xienaoban.biologydictionary.core.property.builtin.AbstractProperty;
+import io.github.xienaoban.biologydictionary.mixin.entity.AxolotlIMixin;
+import io.github.xienaoban.biologydictionary.mixin.entity.FoxIMixin;
+import io.github.xienaoban.biologydictionary.mixin.entity.MushroomCowIMixin;
 import io.github.xienaoban.biologydictionary.platform.util.EntityUtils;
 import io.github.xienaoban.biologydictionary.platform.util.IdentifierUtils;
 import io.github.xienaoban.biologydictionary.platform.util.Misc;
@@ -102,20 +105,25 @@ public final class EntityVariantPropertyBundle {
      * its own getter / setter pair. Only the types whose variants have a translated name are
      * listed here; the vanilla types without names of their own (boats, shulkers, paintings,
      * tropical fish) are left out, since they could only ever render a raw translation key.
+     * The setters of Fox, MushroomCow and Axolotl are private, so they are reached through the
+     * {@code XxxIMixin} invoker interfaces.
      */
     static final Function<Entity, VariantHandler<?, ?>> STANDARD_PATTERN = entity -> {
         if (entity instanceof Cat) {
             return registryVariantHandler(Registry.CAT_VARIANT, Cat::getCatVariant, Cat::setCatVariant);
         }
         if (entity instanceof Fox) {
-            return enumVariantHandler(Fox.Type.class, Fox::getFoxType, Fox::setFoxType, Fox.Type::getName);
+            return enumVariantHandler(Fox.Type.class, Fox::getFoxType,
+                    (fox, type) -> ((FoxIMixin) fox).biologydictionary$setFoxType(type), Fox.Type::getName);
         }
         if (entity instanceof MushroomCow) {
             return enumVariantHandler(MushroomCow.MushroomType.class, MushroomCow::getMushroomType,
-                    MushroomCow::setMushroomType, type -> type.name().toLowerCase());
+                    (cow, type) -> ((MushroomCowIMixin) cow).biologydictionary$setMushroomType(type),
+                    type -> type.name().toLowerCase());
         }
         if (entity instanceof Axolotl) {
-            return enumVariantHandler(Axolotl.Variant.class, Axolotl::getVariant, Axolotl::setVariant,
+            return enumVariantHandler(Axolotl.Variant.class, Axolotl::getVariant,
+                    (axolotl, variant) -> ((AxolotlIMixin) axolotl).biologydictionary$setVariant(variant),
                     Axolotl.Variant::getName);
         }
         if (entity instanceof Rabbit) {

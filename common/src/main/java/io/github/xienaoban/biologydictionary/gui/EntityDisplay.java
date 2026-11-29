@@ -3,6 +3,7 @@ package io.github.xienaoban.biologydictionary.gui;
 import io.github.xienaoban.biologydictionary.client.ClientMannequin;
 import io.github.xienaoban.biologydictionary.core.EntityManager.EntityDictionaryEntry;
 import io.github.xienaoban.biologydictionary.core.session.ClientWorldSession;
+import io.github.xienaoban.biologydictionary.mixin.entity.ArmorStandIMixin;
 import io.github.xienaoban.biologydictionary.platform.ClientOnly;
 import io.github.xienaoban.biologydictionary.platform.gui.screen.util.ScreenRenderingContext;
 import io.github.xienaoban.biologydictionary.platform.util.EntityUtils;
@@ -95,7 +96,7 @@ public final class EntityDisplay {
     private ArmorStand createPlaceholder(Level level) {
         ArmorStand placeholder = EntityUtils.create(EntityType.ARMOR_STAND, level);
         EntityUtils.setupForDisplay(placeholder);
-        placeholder.setShowArms(true);
+        ((ArmorStandIMixin) placeholder).biologydictionary$setShowArms(true);
         return placeholder;
     }
 
