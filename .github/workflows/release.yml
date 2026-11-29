@@ -74,7 +74,7 @@ jobs:
         run: ./gradlew fabric:build -Dbuild.release=true
 
       - name: test fabric
-        run: ./gradlew fabric:testServer
+        run: ./gradlew fabric:runTestServer
 
       - name: rename fabric jar
         env:
@@ -135,7 +135,7 @@ jobs:
         run: ./gradlew forge:build -Dbuild.release=true
 
       # - name: test forge
-      #   run: ./gradlew forge:testServer
+      #   run: ./gradlew forge:runGameTestServer
 
       - name: rename forge jar
         env:
