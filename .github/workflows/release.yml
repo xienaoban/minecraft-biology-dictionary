@@ -74,7 +74,7 @@ jobs:
         run: ./gradlew fabric:build -Dbuild.release=true
 
       - name: test fabric
-        run: ./gradlew fabric:testServer
+        run: ./gradlew fabric:runTestServer
 
       - name: rename fabric jar
         env:
@@ -135,7 +135,7 @@ jobs:
         run: ./gradlew neoforge:build -Dbuild.release=true
 
       # - name: test neoforge
-      #   run: ./gradlew neoforge:testServer
+      #   run: ./gradlew neoforge:runGameTestServer
 
       - name: rename neoforge jar
         env:
