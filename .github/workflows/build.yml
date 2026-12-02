@@ -33,10 +33,10 @@ jobs:
         run: ./gradlew neoforge:build
 
       - name: test fabric
-        run: ./gradlew fabric:testServer
+        run: ./gradlew fabric:runTestServer
 #
 #      - name: test neoforge
-#        run: ./gradlew neoforge:testServer
+#        run: ./gradlew neoforge:runGameTestServer
 
       - name: capture build artifacts
         uses: actions/upload-artifact@v4
