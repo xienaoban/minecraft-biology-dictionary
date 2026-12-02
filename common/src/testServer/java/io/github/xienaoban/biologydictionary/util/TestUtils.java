@@ -29,26 +29,16 @@ public class TestUtils {
             throw new AssertionError("PROJECT_ROOT=" + PROJECT_ROOT + " does not contain README.md");
         }
         SRC_ROOT = Paths.get(PROJECT_ROOT.toString(), "common", "src");
-        if (!Files.isDirectory(SRC_ROOT)) {
-            throw new AssertionError("SRC_ROOT=" + SRC_ROOT);
-        }
+        if (!Files.isDirectory(SRC_ROOT)) { throw new AssertionError("SRC_ROOT=" + SRC_ROOT); }
 
         MAIN_ROOT = Paths.get(SRC_ROOT.toString(), "main");
-        if (!Files.isDirectory(MAIN_ROOT)) {
-            throw new AssertionError("MAIN_ROOT=" + MAIN_ROOT);
-        }
+        if (!Files.isDirectory(MAIN_ROOT)) { throw new AssertionError("MAIN_ROOT=" + MAIN_ROOT); }
         MAIN_JAVA_ROOT = Paths.get(MAIN_ROOT.toString(), "java");
-        if (!Files.isDirectory(MAIN_JAVA_ROOT)) {
-            throw new AssertionError("MAIN_JAVA_ROOT=" + MAIN_JAVA_ROOT);
-        }
+        if (!Files.isDirectory(MAIN_JAVA_ROOT)) { throw new AssertionError("MAIN_JAVA_ROOT=" + MAIN_JAVA_ROOT); }
 
         TEST_ROOT = Paths.get(SRC_ROOT.toString(), "testServer");
-        if (!Files.isDirectory(TEST_ROOT)) {
-            throw new AssertionError("TEST_ROOT=" + TEST_ROOT);
-        }
+        if (!Files.isDirectory(TEST_ROOT)) { throw new AssertionError("TEST_ROOT=" + TEST_ROOT); }
         TEST_JAVA_ROOT = Paths.get(TEST_ROOT.toString(), "java");
-        if (!Files.isDirectory(TEST_JAVA_ROOT)) {
-            throw new AssertionError("TEST_JAVA_ROOT=" + TEST_JAVA_ROOT);
-        }
+        if (!Files.isDirectory(TEST_JAVA_ROOT)) { throw new AssertionError("TEST_JAVA_ROOT=" + TEST_JAVA_ROOT); }
     }
 }

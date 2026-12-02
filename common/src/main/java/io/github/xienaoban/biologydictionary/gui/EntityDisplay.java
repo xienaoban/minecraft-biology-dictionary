@@ -131,9 +131,7 @@ public final class EntityDisplay {
             } catch (Throwable e) {
                 LOGGER.error("Error in rendering entity \"{}\" on screen", EntityUtils.getEntityTypeIdName(type), e);
                 ClientWorldSession session = ClientWorldSession.get();
-                if (session != null) {
-                    session.markRenderFailed(type);
-                }
+                if (session != null) { session.markRenderFailed(type); }
                 placeholder = true;
                 replaceWithPlaceholder();
             }

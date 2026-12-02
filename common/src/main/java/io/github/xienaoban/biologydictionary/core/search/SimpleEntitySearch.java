@@ -80,12 +80,8 @@ public final class SimpleEntitySearch {
     }
 
     private static void collectCategoryTypes(Category category, Set<EntityType<?>> types) {
-        for (EntityDictionaryEntry entry : category.getEntities()) {
-            types.add(entry.getType());
-        }
-        for (Category son : category.getSons()) {
-            collectCategoryTypes(son, types);
-        }
+        for (EntityDictionaryEntry entry : category.getEntities()) { types.add(entry.getType()); }
+        for (Category son : category.getSons()) { collectCategoryTypes(son, types); }
     }
 
     private static List<String> parseKeywords(String query) {

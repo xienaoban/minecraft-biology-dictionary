@@ -40,9 +40,7 @@ public record ReplyInventoryStealingScreenPacket(int counter, int entityId, int 
     public void clientReceive(ClientNetApi.Context ctx) {
         @ClientOnly final class CO { static void receive(
                 ReplyInventoryStealingScreenPacket packet, ClientNetApi.Context ctx) {
-            if (!ctx.client().packetProcessor().isSameThread()) {
-                throw new RuntimeException("Not same thread");
-            }
+            if (!ctx.client().packetProcessor().isSameThread()) { throw new RuntimeException("Not same thread"); }
             Entity entity = ClientUtils.getClientLevel(ctx.client()).getEntity(packet.entityId());
             if (!(entity instanceof LivingEntity livingEntity)) {
                 Screen screen = ctx.client().screen;

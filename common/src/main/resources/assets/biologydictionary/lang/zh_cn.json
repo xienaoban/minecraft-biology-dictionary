@@ -630,6 +630,7 @@
   "net.minecraft.world.entity.LivingEntity"                            : "活体",
   "net.minecraft.world.entity.Avatar"                                  : "化身",
   "net.minecraft.world.entity.decoration.Mannequin"                    : "人体模型",
+  "net.minecraft.world.entity.player.Player"                           : "玩家",
   "net.minecraft.world.entity.Mob"                                     : "生物",
   "net.minecraft.world.entity.PathfinderMob"                           : "可寻路生物",
   "net.minecraft.world.entity.AgeableMob"                              : "可成长生物",

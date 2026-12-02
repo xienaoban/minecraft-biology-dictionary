@@ -20,9 +20,7 @@ public class PictureInPictureRendererMixin {
                     shift = At.Shift.AFTER))
     private void biologydictionary$flushOutlineBuffer(PictureInPictureRenderState renderState,
                                                       GuiRenderState guiRenderState, int scale, CallbackInfo ci) {
-        if (!CommonScreen.isOpened()) {
-            return;
-        }
+        if (!CommonScreen.isOpened()) { return; }
         ((FeatureRenderDispatcherIMixin) Minecraft.getInstance().gameRenderer.getFeatureRenderDispatcher())
                 .biologydictionary$getOutlineBufferSource()
                 .endOutlineBatch();

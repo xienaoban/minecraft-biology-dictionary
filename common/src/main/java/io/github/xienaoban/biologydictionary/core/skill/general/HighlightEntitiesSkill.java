@@ -86,9 +86,7 @@ public record HighlightEntitiesSkill(EntityType<?> entityType, float radius) imp
     @Override
     public SkillCost getRealCost() {
         SkillCost base = GeneralSkill.super.getRealCost();
-        if (radius <= NEAR_RADIUS) {
-            return SkillCost.ofExpPoints(NEAR_EXPERIENCE_POINTS_COST);
-        }
+        if (radius <= NEAR_RADIUS) { return SkillCost.ofExpPoints(NEAR_EXPERIENCE_POINTS_COST); }
         return base;
     }
 }

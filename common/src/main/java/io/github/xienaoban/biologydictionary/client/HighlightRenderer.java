@@ -49,9 +49,7 @@ public final class HighlightRenderer {
         Vec3 camera = levelRenderState.cameraRenderState.pos;
         for (HighlightManager.HighlightedEntity highlighted : highlightManager.getHighlightedEntities()) {
             Entity entity = highlighted.getEntity();
-            if (shouldSkipEntity(client, entity)) {
-                continue;
-            }
+            if (shouldSkipEntity(client, entity)) { continue; }
             submitEntity(entity, entityRenderDispatcher, deltaTracker, tickRateManager,
                     camera, poseStack, levelRenderState, submitNodeCollector);
         }
@@ -91,9 +89,7 @@ public final class HighlightRenderer {
         List<BlockStateModelPart> modelParts = new ArrayList<>();
         RandomSource random = RandomSource.create(blockState.getSeed(blockPos));
         model.collectParts(random, modelParts);
-        if (modelParts.isEmpty()) {
-            return;
-        }
+        if (modelParts.isEmpty()) { return; }
 
         poseStack.pushPose();
         poseStack.translate(blockPos.getX() - camera.x() + 0.001F, blockPos.getY() - camera.y() + 0.001F,
@@ -150,9 +146,7 @@ public final class HighlightRenderer {
 
         private boolean hasQuads() {
             for (Direction direction : Direction.values()) {
-                if (!getQuads(direction).isEmpty()) {
-                    return true;
-                }
+                if (!getQuads(direction).isEmpty()) { return true; }
             }
             return !getQuads(null).isEmpty();
         }

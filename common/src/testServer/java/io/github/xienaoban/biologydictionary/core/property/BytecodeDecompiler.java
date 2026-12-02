@@ -81,9 +81,7 @@ public final class BytecodeDecompiler {
     }
 
     private static Path findFabricSourcesJar(String sourcePath) {
-        if (fabricSourcesJar != null && containsSource(fabricSourcesJar, sourcePath)) {
-            return fabricSourcesJar;
-        }
+        if (fabricSourcesJar != null && containsSource(fabricSourcesJar, sourcePath)) { return fabricSourcesJar; }
 
         String explicitSourcesJar = System.getProperty(MINECRAFT_SOURCES_JAR_PROPERTY);
         if (explicitSourcesJar != null && !explicitSourcesJar.isBlank()) {
