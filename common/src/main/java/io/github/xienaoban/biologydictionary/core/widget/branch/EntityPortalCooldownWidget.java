@@ -53,9 +53,7 @@ public final class EntityPortalCooldownWidget extends EntityPropertyStandardWidg
     protected void onTick(int ticks) {
         super.onTick(ticks);
         Integer cooldownOpt = portalCooldownProperty.getVal();
-        if (cooldownOpt == null) {
-            return;
-        }
+        if (cooldownOpt == null) { return; }
 
         int cooldown = cooldownOpt;
         if (cooldown == EntitySetPortalCooldownSkill.ENTITY_PORTAL_COOLDOWN_INFINITY) {
@@ -143,9 +141,7 @@ public final class EntityPortalCooldownWidget extends EntityPropertyStandardWidg
         @Override
         protected boolean onMouseDown(float mouseX, float mouseY, int button) {
             Integer cooldownOpt = portalCooldownProperty.getVal();
-            if (cooldownOpt == null) {
-                return true;
-            }
+            if (cooldownOpt == null) { return true; }
             int cooldown = cooldownOpt;
             if (isMouseLeft(button)) {
                 final int newCooldown;

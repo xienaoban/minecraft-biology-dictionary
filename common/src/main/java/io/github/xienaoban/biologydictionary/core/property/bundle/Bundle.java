@@ -31,9 +31,7 @@ public final class Bundle<H> {
             List<H> res = new ArrayList<>();
             for (Function<Entity, H> pattern : patterns) {
                 H handler = pattern.apply(entity);
-                if (handler != null) {
-                    res.add(handler);
-                }
+                if (handler != null) { res.add(handler); }
             }
             return res;
         });

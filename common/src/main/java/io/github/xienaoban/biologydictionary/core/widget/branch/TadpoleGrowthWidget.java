@@ -48,16 +48,10 @@ public final class TadpoleGrowthWidget extends EntityPropertyStandardWidget<Tadp
     protected void onTick(int ticks) {
         super.onTick(ticks);
         Integer ageOpt = ageProperty.getVal();
-        if (ageOpt == null) {
-            return;
-        }
-        if (isAgeLocked()) {
-            return;
-        }
+        if (ageOpt == null) { return; }
+        if (isAgeLocked()) { return; }
         int age = ageOpt;
-        if (age < FROG_MIN_AGE) {
-            ageProperty.setVal(age + 1);
-        }
+        if (age < FROG_MIN_AGE) { ageProperty.setVal(age + 1); }
     }
 
     private boolean isAgeLocked() {
@@ -112,9 +106,7 @@ public final class TadpoleGrowthWidget extends EntityPropertyStandardWidget<Tadp
         @Override
         protected boolean onMouseDown(float mouseX, float mouseY, int button) {
             Boolean ageLockedOpt = ageLockedProperty.getVal();
-            if (ageLockedOpt == null) {
-                return true;
-            }
+            if (ageLockedOpt == null) { return true; }
 
             if (isMouseLeft(button)) {
                 boolean newAgeLocked = !ageLockedOpt;

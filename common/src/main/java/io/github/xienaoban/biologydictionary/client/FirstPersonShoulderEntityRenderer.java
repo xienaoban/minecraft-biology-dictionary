@@ -58,9 +58,7 @@ public final class FirstPersonShoulderEntityRenderer {
      */
     public void tick() {
         for (LivingEntity entity : entities) {
-            if (entity != null) {
-                ++entity.tickCount;
-            }
+            if (entity != null) { ++entity.tickCount; }
         }
     }
 
@@ -81,9 +79,7 @@ public final class FirstPersonShoulderEntityRenderer {
         };
         if (hudPos == null) { return; }
 
-        if (player.getShoulderParrotLeft().isEmpty() && player.getShoulderParrotRight().isEmpty()) {
-            return;
-        }
+        if (player.getShoulderParrotLeft().isEmpty() && player.getShoulderParrotRight().isEmpty()) { return; }
 
         long curTime = ClientUtils.getGameTimeMillis(tickDelta);
         long diffTime = Math.min(50, curTime - lastTime);

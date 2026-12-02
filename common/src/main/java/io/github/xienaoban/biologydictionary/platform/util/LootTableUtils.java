@@ -64,17 +64,13 @@ public final class LootTableUtils {
     public static List<LootItemFunction> getFunctions(UniformContainerBase singleton) {
         Optional<Holder<LootItemFunction>> modifier =
                 ((LootPoolEntryContainerIMixin) singleton).biologydictionary$getModifier();
-        if (modifier.isEmpty()) {
-            return List.of();
-        }
+        if (modifier.isEmpty()) { return List.of(); }
 
         LootItemFunction function = modifier.get().value();
         if (function instanceof SequenceFunction sequence) {
             HolderSet<LootItemFunction> functions = ((SequenceFunctionIMixin) sequence).biologydictionary$getFunctions();
             List<LootItemFunction> result = new ArrayList<>(functions.size());
-            for (Holder<LootItemFunction> holder : functions) {
-                result.add(holder.value());
-            }
+            for (Holder<LootItemFunction> holder : functions) { result.add(holder.value()); }
             return result;
         }
         return List.of(function);
@@ -100,9 +96,7 @@ public final class LootTableUtils {
         if (condition instanceof AllOfCondition) {
             HolderSet<LootItemCondition> terms = ((CompositeLootItemConditionIMixin) condition).biologydictionary$getTerms();
             List<LootItemCondition> result = new ArrayList<>(terms.size());
-            for (Holder<LootItemCondition> term : terms) {
-                result.addAll(flattenCondition(term.value()));
-            }
+            for (Holder<LootItemCondition> term : terms) { result.addAll(flattenCondition(term.value())); }
             return result;
         }
         return List.of(condition);
@@ -172,9 +166,7 @@ public final class LootTableUtils {
     private static float calculatePoolWeight(LootPool pool) {
         float totalWeight = 0f;
         for (LootPoolEntryContainer entry : getEntries(pool)) {
-            if (entry instanceof UniformContainerBase singleton) {
-                totalWeight += getWeight(singleton);
-            }
+            if (entry instanceof UniformContainerBase singleton) { totalWeight += getWeight(singleton); }
         }
         return totalWeight;
     }
@@ -184,9 +176,7 @@ public final class LootTableUtils {
      */
     private static List<LootEntry> parseLootPoolEntryContainer(LootPoolEntryContainer entry, float baseChance,
             List<Identifier> inheritedConditions, int depth) {
-        if (depth > MAX_RECURSION_DEPTH) {
-            return List.of();
-        }
+        if (depth > MAX_RECURSION_DEPTH) { return List.of(); }
 
         // Get entry-level conditions
         List<LootItemCondition> entryConditions = getConditions(entry);
@@ -260,9 +250,7 @@ public final class LootTableUtils {
         HolderSet<Item> tag = getTag(tagEntry);
 
         List<LootEntry> entries = new ArrayList<>();
-        if (tag.size() == 0) {
-            return entries;
-        }
+        if (tag.size() == 0) { return entries; }
 
         float chance = dropChance / tag.size();
         for (Holder<Item> holder : tag) {
@@ -401,9 +389,7 @@ public final class LootTableUtils {
 
             // Save conditions
             ListTag conditionsList = new ListTag();
-            for (Identifier condition : conditions) {
-                conditionsList.add(IdentifierUtils.toNbt(condition));
-            }
+            for (Identifier condition : conditions) { conditionsList.add(IdentifierUtils.toNbt(condition)); }
             NbtUtils.put(nbt, "conditions", conditionsList);
 
             return nbt;

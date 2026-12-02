@@ -24,9 +24,7 @@ public class ServerPlayerMixin {
         LivingEntity killer = self.getKillCredit();
         if (killer != null) {
             ServerWorldSession sws = ServerWorldSession.get();
-            if (sws != null) {
-                sws.getDiscoveryManager().onDiscoveryEvent(DiscoverySources.KILLED_BY, self, killer);
-            }
+            if (sws != null) { sws.getDiscoveryManager().onDiscoveryEvent(DiscoverySources.KILLED_BY, self, killer); }
         }
     }
 }

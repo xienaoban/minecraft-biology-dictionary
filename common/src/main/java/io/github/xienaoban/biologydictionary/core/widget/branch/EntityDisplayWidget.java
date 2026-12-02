@@ -95,31 +95,23 @@ public final class EntityDisplayWidget extends EntityPropertyWidget<Entity> {
                 }
             }
         } else if (isMouseRight(button)) {
-            if (entity instanceof Mob mob) {
-                playAmbientSound(mob);
-            }
+            if (entity instanceof Mob mob) { playAmbientSound(mob); }
         }
         return true;
     }
 
     private void playHurtSound(LivingEntity entity) {
         SoundEvent sound = EntityUtils.getHurtSound(entity);
-        if (sound != null) {
-            ClientUtils.playScreenSound(sound, 1.0F, 1.0F);
-        }
+        if (sound != null) { ClientUtils.playScreenSound(sound, 1.0F, 1.0F); }
     }
 
     private void playDeathSound(LivingEntity entity) {
         SoundEvent sound = EntityUtils.getDeathSound(entity);
-        if (sound != null) {
-            ClientUtils.playScreenSound(sound, 1.0F, 1.0F);
-        }
+        if (sound != null) { ClientUtils.playScreenSound(sound, 1.0F, 1.0F); }
     }
 
     private void playAmbientSound(Mob entity) {
         SoundEvent sound = EntityUtils.getAmbientSound(entity);
-        if (sound != null) {
-            ClientUtils.playScreenSound(sound, 1.0F, 1.0F);
-        }
+        if (sound != null) { ClientUtils.playScreenSound(sound, 1.0F, 1.0F); }
     }
 }

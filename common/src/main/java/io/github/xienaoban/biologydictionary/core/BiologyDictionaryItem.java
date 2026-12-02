@@ -66,9 +66,7 @@ public final class BiologyDictionaryItem {
     }
 
     public static boolean isBook(ItemStack stack) {
-        if (stack == null || stack.isEmpty() || !stack.is(Items.WRITABLE_BOOK)) {
-            return false;
-        }
+        if (stack == null || stack.isEmpty() || !stack.is(Items.WRITABLE_BOOK)) { return false; }
         CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
         return customData != null && NbtUtils.contains(customData.copyTag(), ID);
     }
@@ -78,9 +76,7 @@ public final class BiologyDictionaryItem {
      * Called on the server when a player logs in.
      */
     public static void giveBookOnFirstJoin(ServerPlayer player) {
-        if (!ConfigsManager.getServer().isGiveBookOnFirstJoin() || !isFirstJoin(player)) {
-            return;
-        }
+        if (!ConfigsManager.getServer().isGiveBookOnFirstJoin() || !isFirstJoin(player)) { return; }
         ItemStack book = createBook();
         PlayerUtils.giveOrDrop(player, book);
     }
@@ -102,9 +98,7 @@ public final class BiologyDictionaryItem {
      * @see net.minecraft.world.item.trading.VillagerTrades
      */
     public static void addToWanderingTraderTrades(WanderingTrader entity) {
-        if (!ConfigsManager.getServer().isBookItemObtainableFromWanderingTrader()) {
-            return;
-        }
+        if (!ConfigsManager.getServer().isBookItemObtainableFromWanderingTrader()) { return; }
         addBiologyDictionaryTradeWithChance(entity);
     }
 
@@ -117,15 +111,9 @@ public final class BiologyDictionaryItem {
      * @see net.minecraft.world.entity.npc.villager.Villager#updateTrades
      */
     public static void addToMasterLibrarianTrades(Villager entity) {
-        if (!ConfigsManager.getServer().isBookItemObtainableFromMasterLibrarian()) {
-            return;
-        }
-        if (!entity.getVillagerData().profession().is(VillagerProfession.LIBRARIAN)) {
-            return;
-        }
-        if (entity.getVillagerData().level() < VillagerData.MAX_VILLAGER_LEVEL) {
-            return;
-        }
+        if (!ConfigsManager.getServer().isBookItemObtainableFromMasterLibrarian()) { return; }
+        if (!entity.getVillagerData().profession().is(VillagerProfession.LIBRARIAN)) { return; }
+        if (entity.getVillagerData().level() < VillagerData.MAX_VILLAGER_LEVEL) { return; }
         addBiologyDictionaryTradeWithChance(entity);
     }
 

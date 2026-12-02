@@ -44,9 +44,7 @@ public class LongButton extends ScreenElement implements ScreenConsts {
     protected boolean onMouseDown(float mouseX, float mouseY, int button) {
         if (!isMouseLeft(button)) { return false; }
         ClientUtils.playScreenSound(SoundEvents.WOODEN_BUTTON_CLICK_ON, 1.0F, 0.8F);
-        if (action != null) {
-            action.run();
-        }
+        if (action != null) { action.run(); }
         return true;
     }
 

@@ -112,9 +112,7 @@ public final class TextUtils {
         ComponentContents contents = input.getContents();
         if (contents instanceof TranslatableContents translatable) {
             String fallback = translatable.getFallback();
-            if (fallback == null) {
-                fallback = fallbacks.getOrDefault(translatable.getKey(), translatable.getKey());
-            }
+            if (fallback == null) { fallback = fallbacks.getOrDefault(translatable.getKey(), translatable.getKey()); }
             Object[] args = translatable.getArgs();
             Object[] fallbackArgs = new Object[args.length];
             for (int i = 0; i < args.length; i++) {
@@ -133,9 +131,7 @@ public final class TextUtils {
         }
 
         MutableComponent result = MutableComponent.create(contents).setStyle(style);
-        for (Component sibling : input.getSiblings()) {
-            result.append(withFallbacks(sibling, fallbacks));
-        }
+        for (Component sibling : input.getSiblings()) { result.append(withFallbacks(sibling, fallbacks)); }
         return result;
     }
 
@@ -145,17 +141,13 @@ public final class TextUtils {
 
     private static Map<String, String> getLanguageFallbackMap(String language) {
         Map<String, String> fallbacks = LANGUAGE_FALLBACKS.get(language);
-        if (fallbacks != null) {
-            return fallbacks;
-        }
+        if (fallbacks != null) { return fallbacks; }
 
         Map<String, String> loaded = loadLanguageFallbackFile(language);
         if (loaded == null && !DEFAULT_FALLBACK_LANGUAGE.equals(language)) {
             loaded = getLanguageFallbackMap(DEFAULT_FALLBACK_LANGUAGE);
         }
-        if (loaded == null) {
-            loaded = Map.of();
-        }
+        if (loaded == null) { loaded = Map.of(); }
 
         Map<String, String> existing = LANGUAGE_FALLBACKS.putIfAbsent(language, loaded);
         return existing != null ? existing : loaded;

@@ -157,9 +157,7 @@ public final class EntityActionCardWidget extends EntityCardWidget {
 
         if (shouldRenderDetail()) {
             // Spawn egg icon (bottom)
-            if (spawnEgg != null) {
-                ctx.renderItem(spawnEgg, 0.5F, midX - 4F, box.getTop() + BUTTONS_CUT);
-            }
+            if (spawnEgg != null) { ctx.renderItem(spawnEgg, 0.5F, midX - 4F, box.getTop() + BUTTONS_CUT); }
         }
 
         // Tooltip

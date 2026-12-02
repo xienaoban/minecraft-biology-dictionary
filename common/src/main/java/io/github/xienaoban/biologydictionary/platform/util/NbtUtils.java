@@ -29,9 +29,7 @@ public final class NbtUtils {
 
     public static Tag get(CompoundTag tag, String key) {
         Tag value = tag.get(key);
-        if (value == null) {
-            throw missing(key);
-        }
+        if (value == null) { throw missing(key); }
         return value;
     }
 
@@ -56,9 +54,7 @@ public final class NbtUtils {
 
     public static CompoundTag getCompound(CompoundTag tag, String key) {
         Tag value = tag.get(key);
-        if (value instanceof CompoundTag compound) {
-            return compound;
-        }
+        if (value instanceof CompoundTag compound) { return compound; }
         throw missing(key);
     }
 
@@ -241,9 +237,7 @@ public final class NbtUtils {
 
     public static ListTag getList(CompoundTag tag, String key) {
         Tag value = tag.get(key);
-        if (value instanceof ListTag list) {
-            return list;
-        }
+        if (value instanceof ListTag list) { return list; }
         throw missing(key);
     }
 
@@ -260,9 +254,7 @@ public final class NbtUtils {
 
     public static UUID getUuid(CompoundTag tag, String key) {
         int[] value = tag.getIntArray(key).orElseThrow(() -> missing(key));
-        if (value.length != 4) {
-            throw missing(key);
-        }
+        if (value.length != 4) { throw missing(key); }
         return UUIDUtil.uuidFromIntArray(value);
     }
 
@@ -280,9 +272,7 @@ public final class NbtUtils {
         List<UUID> result = new ArrayList<>(list.size());
         for (int i = 0; i < list.size(); i++) {
             int[] value = list.getIntArray(i).orElseThrow(() -> missing(key));
-            if (value.length != 4) {
-                throw missing(key);
-            }
+            if (value.length != 4) { throw missing(key); }
             result.add(UUIDUtil.uuidFromIntArray(value));
         }
         return result;
@@ -290,15 +280,11 @@ public final class NbtUtils {
 
     public static List<UUID> getUuidListOr(CompoundTag tag, String key, List<UUID> fallback) {
         Tag value = tag.get(key);
-        if (!(value instanceof ListTag list)) {
-            return fallback;
-        }
+        if (!(value instanceof ListTag list)) { return fallback; }
         List<UUID> result = new ArrayList<>(list.size());
         for (int i = 0; i < list.size(); i++) {
             int[] uuid = list.getIntArray(i).orElse(null);
-            if (uuid == null || uuid.length != 4) {
-                return fallback;
-            }
+            if (uuid == null || uuid.length != 4) { return fallback; }
             result.add(UUIDUtil.uuidFromIntArray(uuid));
         }
         return result;
@@ -306,9 +292,7 @@ public final class NbtUtils {
 
     public static void putUuidList(CompoundTag tag, String key, List<UUID> uuids) {
         ListTag list = new ListTag();
-        for (UUID uuid : uuids) {
-            list.add(new IntArrayTag(UUIDUtil.uuidToIntArray(uuid)));
-        }
+        for (UUID uuid : uuids) { list.add(new IntArrayTag(UUIDUtil.uuidToIntArray(uuid))); }
         tag.put(key, list);
     }
 
@@ -320,17 +304,13 @@ public final class NbtUtils {
 
     public static Identifier getIdentifierOr(CompoundTag tag, String key, Identifier fallback) {
         String value = getStringOr(tag, key, null);
-        if (value == null) {
-            return fallback;
-        }
+        if (value == null) { return fallback; }
         Identifier id = IdentifierUtils.fromStringOrNull(value);
         return id != null ? id : fallback;
     }
 
     public static void putIdentifier(CompoundTag tag, String key, Identifier id) {
-        if (id != null) {
-            tag.putString(key, IdentifierUtils.toString(id));
-        }
+        if (id != null) { tag.putString(key, IdentifierUtils.toString(id)); }
     }
 
     // ==================== Enum ====================
@@ -341,9 +321,7 @@ public final class NbtUtils {
 
     public static <E extends Enum<E>> E getEnumOr(CompoundTag tag, String key, Class<E> enumClass, E fallback) {
         String value = getStringOr(tag, key, null);
-        if (value == null) {
-            return fallback;
-        }
+        if (value == null) { return fallback; }
         try {
             return Enum.valueOf(enumClass, value);
         } catch (IllegalArgumentException e) {
@@ -352,8 +330,6 @@ public final class NbtUtils {
     }
 
     public static <E extends Enum<E>> void putEnum(CompoundTag tag, String key, E value) {
-        if (value != null) {
-            tag.putString(key, value.name());
-        }
+        if (value != null) { tag.putString(key, value.name()); }
     }
 }

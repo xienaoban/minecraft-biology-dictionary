@@ -55,17 +55,13 @@ public class MobSpawnProperty extends AbstractProperty<Mob, MobSpawnProperty.Dat
         List<Identifier> biomes = new ArrayList<>();
         ListTag biomeList = NbtUtils.getListOr(tag, BIOMES_KEY, new ListTag());
         for (Tag t : biomeList) {
-            if (t instanceof StringTag st) {
-                biomes.add(IdentifierUtils.fromNbt(st));
-            }
+            if (t instanceof StringTag st) { biomes.add(IdentifierUtils.fromNbt(st)); }
         }
 
         List<Identifier> structures = new ArrayList<>();
         ListTag structureList = NbtUtils.getListOr(tag, STRUCTURES_KEY, new ListTag());
         for (Tag t : structureList) {
-            if (t instanceof StringTag st) {
-                structures.add(IdentifierUtils.fromNbt(st));
-            }
+            if (t instanceof StringTag st) { structures.add(IdentifierUtils.fromNbt(st)); }
         }
 
         setVal(new Data(biomes, structures));
@@ -74,21 +70,15 @@ public class MobSpawnProperty extends AbstractProperty<Mob, MobSpawnProperty.Dat
     @Override
     public void writeTo(CompoundTag nbt) {
         Data data = getVal();
-        if (data == null) {
-            return;
-        }
+        if (data == null) { return; }
         CompoundTag tag = new CompoundTag();
 
         ListTag biomeList = new ListTag();
-        for (Identifier id : data.biomes()) {
-            biomeList.add(IdentifierUtils.toNbt(id));
-        }
+        for (Identifier id : data.biomes()) { biomeList.add(IdentifierUtils.toNbt(id)); }
         NbtUtils.put(tag, BIOMES_KEY, biomeList);
 
         ListTag structureList = new ListTag();
-        for (Identifier id : data.structures()) {
-            structureList.add(IdentifierUtils.toNbt(id));
-        }
+        for (Identifier id : data.structures()) { structureList.add(IdentifierUtils.toNbt(id)); }
         NbtUtils.put(tag, STRUCTURES_KEY, structureList);
 
         NbtUtils.put(nbt, name(), tag);

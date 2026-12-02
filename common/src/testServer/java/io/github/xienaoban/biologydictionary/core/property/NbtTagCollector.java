@@ -104,9 +104,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
                     allNbts.put(entityClazz, collector);
                 } else if (line.startsWith(" - !")) {
                     Matcher matcher = patternBad.matcher(line);
-                    if (!matcher.find()) {
-                        throw new RuntimeException("Matcher not found!");
-                    }
+                    if (!matcher.find()) { throw new RuntimeException("Matcher not found!"); }
                     String nbtName = matcher.group(1);
                     Map<NbtTagInfo, NbtTagInfo> map = new HashMap<>();
                     String list = matcher.group(2);
@@ -117,9 +115,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
                     Objects.requireNonNull(collector).conflicts.put(nbtName, map);
                 } else if (line.startsWith(" - ")) {
                     Matcher matcher = patternGood.matcher(line);
-                    if (!matcher.find()) {
-                        throw new RuntimeException("Matcher not found!");
-                    }
+                    if (!matcher.find()) { throw new RuntimeException("Matcher not found!"); }
                     String nbtName = matcher.group(1);
                     Objects.requireNonNull(collector).nbtTags.put(nbtName, NbtTagInfo.deserialize(matcher.group(2)));
                 } else if (line.isEmpty()) {
@@ -164,9 +160,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
 
     private static String removeOptional(String raw) {
         if (raw == null) { return null; }
-        if (raw.startsWith("Optional<")) {
-            return raw.substring("Optional<".length(), raw.length() - 1);
-        }
+        if (raw.startsWith("Optional<")) { return raw.substring("Optional<".length(), raw.length() - 1); }
         return raw;
     }
 
@@ -270,16 +264,12 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
                         if (e instanceof NameExpr nameExpr) {
                             String s = nameExpr.getName().getIdentifier();
                             if (isCurrentValueInputName(s) || isCurrentValueOutputName(s)) {
-                                if (valueInputOutputIdx != -1) {
-                                    throw new AssertionError();
-                                }
+                                if (valueInputOutputIdx != -1) { throw new AssertionError(); }
                                 valueInputOutput = s;
                                 valueInputOutputIdx = i;
                             }
                         } else if (e instanceof StringLiteralExpr stringLiteralExpr) {
-                            if (nbtTagNameIdx != -1) {
-                                throw new AssertionError();
-                            }
+                            if (nbtTagNameIdx != -1) { throw new AssertionError(); }
                             nbtTagName = stringLiteralExpr.getValue();
                             nbtTagNameIdx = i;
                         }
@@ -322,9 +312,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
     }
 
     private void parseGetter(String nbtTagName, String methodName) {
-        if (methodName.endsWith("Or")) {
-            methodName = methodName.substring(0, methodName.length() - 2);
-        }
+        if (methodName.endsWith("Or")) { methodName = methodName.substring(0, methodName.length() - 2); }
         TagMap type = TagMap.getByGetter(methodName);
         mergeNbtTagInfo(nbtTagName, new BuiltinTagInfo(type, true, false));
     }
@@ -342,9 +330,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
                 case MethodCallExpr methodCallExpr:
                     if (methodCallExpr.getScope().orElse(null) instanceof ThisExpr) {
                         int idx = methodCallExpr.getArguments().indexOf(curr);
-                        if (idx < 0) {
-                            throw new AssertionError();
-                        }
+                        if (idx < 0) { throw new AssertionError(); }
                         type = knownTypes.getMethodArgType(methodCallExpr.getNameAsString(), idx);
                         break label;
                     }
@@ -365,12 +351,8 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
             }
             curr = next;
         }
-        if (type == null) {
-            type = inferCodecValueType(arguments.get(1));
-        }
-        if (type == null) {
-            type = inferResourceKeyCodecType(codec);
-        }
+        if (type == null) { type = inferCodecValueType(arguments.get(1)); }
+        if (type == null) { type = inferResourceKeyCodecType(codec); }
         mergeNbtTagInfo(nbtTagName, new CodecTagInfo(
                 knownTypes.getFullyQualifiedType(codec), removeOptional(type), true, false));
     }
@@ -411,12 +393,8 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
                 && methodCallExpr.getScope().orElse(null) instanceof ThisExpr) {
             type = knownTypes.getMethodRetType(methodCallExpr.getNameAsString());
         }
-        if (type == null) {
-            type = inferCodecValueType(arguments.get(1));
-        }
-        if (type == null) {
-            type = inferResourceKeyCodecType(codec);
-        }
+        if (type == null) { type = inferCodecValueType(arguments.get(1)); }
+        if (type == null) { type = inferResourceKeyCodecType(codec); }
         mergeNbtTagInfo(nbtTagName, new CodecTagInfo(
                 knownTypes.getFullyQualifiedType(codec), removeOptional(type), false, true));
     }
@@ -427,9 +405,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
      * first; loaded class metadata is the fallback for external or inherited fields.
      */
     private String inferCodecValueType(Expression codecExpression) {
-        if (codecExpression instanceof CastExpr castExpr) {
-            return codecTypeArgument(castExpr.getTypeAsString());
-        }
+        if (codecExpression instanceof CastExpr castExpr) { return codecTypeArgument(castExpr.getTypeAsString()); }
         if (codecExpression instanceof NameExpr nameExpr) {
             String fieldName = nameExpr.getNameAsString();
             String valueType = codecTypeArgument(knownTypes.getFieldRawType(fieldName));
@@ -438,9 +414,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
         if (codecExpression instanceof FieldAccessExpr fieldAccessExpr) {
             String fieldName = fieldAccessExpr.getNameAsString();
             Expression scope = fieldAccessExpr.getScope();
-            if (scope instanceof ThisExpr) {
-                return inferCodecValueTypeFromField(entityClazz, fieldName);
-            }
+            if (scope instanceof ThisExpr) { return inferCodecValueTypeFromField(entityClazz, fieldName); }
             Class<?> ownerClass = knownTypes.resolveClass(scope.toString());
             return ownerClass == null ? null : inferCodecValueTypeFromField(ownerClass, fieldName);
         }
@@ -473,25 +447,17 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
     }
 
     private static String extractCodecValueType(Type type) {
-        if (!(type instanceof ParameterizedType parameterizedType)) {
-            return null;
-        }
+        if (!(type instanceof ParameterizedType parameterizedType)) { return null; }
         Type rawType = parameterizedType.getRawType();
-        if (!(rawType instanceof Class<?> rawClass) || !Codec.class.isAssignableFrom(rawClass)) {
-            return null;
-        }
+        if (!(rawType instanceof Class<?> rawClass) || !Codec.class.isAssignableFrom(rawClass)) { return null; }
         Type[] typeArguments = parameterizedType.getActualTypeArguments();
         return typeArguments.length == 1 ? reflectTypeToString(typeArguments[0]) : null;
     }
 
     private static String reflectTypeToString(Type type) {
         if (type instanceof Class<?> clazz) {
-            if (clazz.isArray()) {
-                return reflectTypeToString(clazz.getComponentType()) + "[]";
-            }
-            if (clazz.isPrimitive()) {
-                return clazz.getName();
-            }
+            if (clazz.isArray()) { return reflectTypeToString(clazz.getComponentType()) + "[]"; }
+            if (clazz.isPrimitive()) { return clazz.getName(); }
             Class<?> enclosing = clazz.getEnclosingClass();
             if (enclosing != null && !clazz.isAnonymousClass() && !clazz.isLocalClass()) {
                 return reflectTypeToString(enclosing) + "." + clazz.getSimpleName();
@@ -504,9 +470,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
             if (typeArguments.length > 0) {
                 sb.append('<');
                 for (int i = 0; i < typeArguments.length; ++i) {
-                    if (i > 0) {
-                        sb.append(", ");
-                    }
+                    if (i > 0) { sb.append(", "); }
                     sb.append(reflectTypeToString(typeArguments[i]));
                 }
                 sb.append('>');
@@ -515,16 +479,12 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
         }
         if (type instanceof WildcardType wildcardType) {
             Type[] upperBounds = wildcardType.getUpperBounds();
-            if (upperBounds.length == 0 || upperBounds[0] == Object.class) {
-                return "?";
-            }
+            if (upperBounds.length == 0 || upperBounds[0] == Object.class) { return "?"; }
             return "? extends " + reflectTypeToString(upperBounds[0]);
         }
         if (type instanceof TypeVariable<?> typeVariable) {
             Type[] bounds = typeVariable.getBounds();
-            if (bounds.length == 0 || bounds[0] == Object.class) {
-                return "Object";
-            }
+            if (bounds.length == 0 || bounds[0] == Object.class) { return "Object"; }
             return reflectTypeToString(bounds[0]);
         }
         if (type instanceof GenericArrayType genericArrayType) {
@@ -534,39 +494,27 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
     }
 
     private static String extractCodecTypeArgument(String rawType) {
-        if (rawType == null) {
-            return null;
-        }
+        if (rawType == null) { return null; }
         String noSpaces = rawType.replace(" ", "");
         int codecIndex = noSpaces.indexOf("Codec<");
-        if (codecIndex < 0 || !noSpaces.endsWith(">")) {
-            return null;
-        }
+        if (codecIndex < 0 || !noSpaces.endsWith(">")) { return null; }
         int argumentStart = noSpaces.indexOf('<', codecIndex);
-        if (argumentStart < 0) {
-            return null;
-        }
+        if (argumentStart < 0) { return null; }
         return noSpaces.substring(argumentStart + 1, noSpaces.length() - 1);
     }
 
     private static String inferResourceKeyCodecType(String codec) {
         Matcher matcher = Pattern.compile("ResourceKey\\.codec\\(.*Registries\\.([A-Z0-9_]+)").matcher(codec);
-        if (!matcher.find()) {
-            return null;
-        }
+        if (!matcher.find()) { return null; }
         return "ResourceKey<" + toUpperCamelCase(matcher.group(1).toLowerCase()) + ">";
     }
 
     private static String toUpperCamelCase(String s) {
         StringBuilder sb = new StringBuilder();
         for (String part : s.split("_")) {
-            if (part.isEmpty()) {
-                continue;
-            }
+            if (part.isEmpty()) { continue; }
             sb.append(Character.toUpperCase(part.charAt(0)));
-            if (part.length() > 1) {
-                sb.append(part.substring(1));
-            }
+            if (part.length() > 1) { sb.append(part.substring(1)); }
         }
         return sb.toString();
     }
@@ -613,9 +561,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
         } else {
             NbtTagInfo pj = nbtTags.get(nbtTagName);
             NbtTagInfo pk = pi.merge(pj);
-            if (pk == null) {
-                pk = pj.merge(pi);
-            }
+            if (pk == null) { pk = pj.merge(pi); }
             if (pk == null) {
                 LOGGER.debug("Conflict of \"{}\": {} vs {}", nbtTagName, pi, pj);
                 addConflict(nbtTagName, pi);
@@ -636,9 +582,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
             NbtTagInfo pMerge = null;
             for (NbtTagInfo pj : map.values()) {
                 pMerge = pi.merge(pj);
-                if (pMerge == null) {
-                    pMerge = pj.merge(pi);
-                }
+                if (pMerge == null) { pMerge = pj.merge(pi); }
                 if (pMerge != null) {
                     pKey = pj;
                     break;

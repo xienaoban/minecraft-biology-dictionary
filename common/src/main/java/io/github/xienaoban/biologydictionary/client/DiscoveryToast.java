@@ -77,9 +77,7 @@ public class DiscoveryToast implements Toast {
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, Font font, long gameTime) {
         guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_SPRITE, 0, 0, width(), height());
-        if (eggStack != null) {
-            guiGraphics.fakeItem(eggStack, 8, 8);
-        }
+        if (eggStack != null) { guiGraphics.fakeItem(eggStack, 8, 8); }
         guiGraphics.text(font, title, 30, 7, -256, false);
         guiGraphics.text(font, entityName, 30, 18, -1, false);
     }

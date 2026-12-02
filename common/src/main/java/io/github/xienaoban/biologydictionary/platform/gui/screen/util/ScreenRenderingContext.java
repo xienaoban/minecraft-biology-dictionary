@@ -442,9 +442,7 @@ public final class ScreenRenderingContext {
     }
 
     private void renderTooltipLines(List<FormattedCharSequence> lines, float size, float x, float y) {
-        if (lines.isEmpty()) {
-            return;
-        }
+        if (lines.isEmpty()) { return; }
 
         Font font = getFont();
         List<ClientTooltipComponent> components = lines.stream()

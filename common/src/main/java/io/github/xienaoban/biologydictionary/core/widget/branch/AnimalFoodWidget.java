@@ -53,9 +53,7 @@ public final class AnimalFoodWidget extends EntityPropertyStandardWidget<Animal>
             list.add(tooltipBody(Lang.TEXT_EMPTY_WITH_BRACKETS));
         } else {
             List<Component> itemNames = new ArrayList<>();
-            for (ItemStack food : foods) {
-                itemNames.add(food.getHoverName().copy().withStyle(ChatFormatting.WHITE));
-            }
+            for (ItemStack food : foods) { itemNames.add(food.getHoverName().copy().withStyle(ChatFormatting.WHITE)); }
             appendWrappedItems(list, ctx, itemNames);
         }
         renderTooltip(ctx, list);
@@ -107,9 +105,7 @@ public final class AnimalFoodWidget extends EntityPropertyStandardWidget<Animal>
         try {
             // 26.3-specific: Parrot#isFood is always false, so use the parrot taming food tag instead.
             // Revisit in 26.4; this workaround may no longer be needed.
-            if (e() instanceof Parrot) {
-                return itemStack.is(ItemTags.PARROT_FOOD);
-            }
+            if (e() instanceof Parrot) { return itemStack.is(ItemTags.PARROT_FOOD); }
             return e().isFood(itemStack);
         } catch (RuntimeException exception) {
             LOGGER.warn("Failed to check whether {} is food for {}. Skipped.",

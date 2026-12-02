@@ -55,13 +55,9 @@ public final class AgeableMobBreedingCooldownWidget extends EntityPropertyStanda
     protected void onTick(int ticks) {
         super.onTick(ticks);
         Integer ageOpt = ageProperty.getVal();
-        if (ageOpt == null) {
-            return;
-        }
+        if (ageOpt == null) { return; }
         int age = ageOpt;
-        if (age > BREED_COOLDOWN_OFF && !isBreedLocked()) {
-            ageProperty.setVal(age - 1);
-        }
+        if (age > BREED_COOLDOWN_OFF && !isBreedLocked()) { ageProperty.setVal(age - 1); }
     }
 
     private boolean isBreedLocked() {
@@ -125,9 +121,7 @@ public final class AgeableMobBreedingCooldownWidget extends EntityPropertyStanda
         @Override
         protected boolean onMouseDown(float mouseX, float mouseY, int button) {
             Integer ageOpt = ageProperty.getVal();
-            if (ageOpt == null) {
-                return true;
-            }
+            if (ageOpt == null) { return true; }
             if (!isAdultClient()) {
                 // Do nothing if it is a baby.
                 return true;

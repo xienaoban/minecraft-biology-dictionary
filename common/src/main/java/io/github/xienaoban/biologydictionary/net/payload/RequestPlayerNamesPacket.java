@@ -31,9 +31,7 @@ public record RequestPlayerNamesPacket(Set<UUID> playerIds) implements Packet {
         Set<UUID> ids = new HashSet<>(Math.min(size, MAX_NAMES));
         for (int i = 0; i < size; i++) {
             UUID id = buf.readUUID();
-            if (ids.size() < MAX_NAMES) {
-                ids.add(id);
-            }
+            if (ids.size() < MAX_NAMES) { ids.add(id); }
         }
         return ids;
     }
@@ -41,18 +39,14 @@ public record RequestPlayerNamesPacket(Set<UUID> playerIds) implements Packet {
     @Override
     public void write(FriendlyByteBuf buf) {
         buf.writeVarInt(playerIds.size());
-        for (UUID id : playerIds) {
-            buf.writeUUID(id);
-        }
+        for (UUID id : playerIds) { buf.writeUUID(id); }
     }
 
     @Override
     public void serverReceive(ServerNetApi.Context ctx) {
         MinecraftServer server = ctx.server();
         Map<UUID, String> names = new HashMap<>();
-        for (UUID id : playerIds) {
-            ServerUtils.getPlayerName(server, id).ifPresent(name -> names.put(id, name));
-        }
+        for (UUID id : playerIds) { ServerUtils.getPlayerName(server, id).ifPresent(name -> names.put(id, name)); }
         ServerNetManager.replyPlayerNames(ctx.player(), names);
     }
 }
