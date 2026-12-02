@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * Internal lookup for third-party plugins. Each registry asks for plugins of its own interface
- * type; the per-loader bridge supplies the raw discovery lists (Fabric entrypoint / NeoForge
+ * type; the per-loader bridge supplies the raw discovery lists (Fabric entrypoint / Forge
  * annotation scan), and this class caches and filters them by type.
  *
  * <p>This is infrastructure, not part of the third-party API — addons never call it; they implement

@@ -28,12 +28,9 @@ description='''
 To display or modify the properties and states of mobs.
 '''
 
-# The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
-[[mixins]]
-config="${mod_id}.mixins.json"
-
-[[mixins]]
-config="${mod_id}-forge.mixins.json"
+# The mixin configs are not declared here. Forge 1.19.2 only reads them from the "MixinConfigs"
+# attribute of the jar manifest (written by forge/build.gradle); the [[mixins]] table is a NeoForge
+# feature that 1.19.2 Forge silently ignores, so listing them here would be dead config.
 
 # A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.
 [[dependencies.${mod_id}]] #optional

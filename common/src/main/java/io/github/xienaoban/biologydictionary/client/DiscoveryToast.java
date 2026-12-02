@@ -1,5 +1,6 @@
 package io.github.xienaoban.biologydictionary.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.xienaoban.biologydictionary.Lang;
 import io.github.xienaoban.biologydictionary.platform.ClientOnly;
@@ -64,6 +65,9 @@ public class DiscoveryToast implements Toast {
 
     @Override
     public Visibility render(PoseStack poseStack, ToastComponent toastComponent, long l) {
+        // 1.19.2's GuiComponent#blit draws with whatever texture is currently bound, and
+        // ToastComponent does not bind one for us, so the background has to bind its own.
+        RenderSystem.setShaderTexture(0, BACKGROUND_TEXTURE);
         GuiComponent.blit(poseStack, 0, 0, 0, 0, width(), height(), width(), height());
         if (eggStack != null) {
             ClientUtils.getClient().getItemRenderer().renderGuiItem(eggStack, 8, 8);

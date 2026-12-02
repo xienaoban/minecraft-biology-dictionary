@@ -156,6 +156,7 @@ final class EntityVanillaDeobfuscation {
         r(net.minecraft.world.entity.npc.VillagerDataHolder.class, "net.minecraft.world.entity.npc.VillagerDataHolder");
         r(net.minecraft.world.item.trading.Merchant.class, "net.minecraft.world.item.trading.Merchant");
         r(net.minecraft.world.level.entity.EntityAccess.class, "net.minecraft.world.level.entity.EntityAccess");
+        r(net.minecraft.world.level.gameevent.vibrations.VibrationListener.VibrationListenerConfig.class, "net.minecraft.world.level.gameevent.vibrations.VibrationListener$VibrationListenerConfig");
 
     }
 }

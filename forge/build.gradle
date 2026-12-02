@@ -100,6 +100,17 @@ mixin {
     config "${mod_id}-forge.mixins.json"
 }
 
+// Forge 1.19.2 discovers mixin configs only through the jar manifest: the platform agent reads the
+// "MixinConfigs" attribute of META-INF/MANIFEST.MF. The [[mixins]] table in mods.toml is a NeoForge
+// feature that 1.19.2 Forge never looks at. ModDevGradle writes neither, so without this the
+// production jar ships every mixin config but loads none of them -- and dev runs still work, because
+// they get the configs from the run task instead of the manifest.
+tasks.named("jar", Jar) {
+    manifest {
+        attributes("MixinConfigs": "${mod_id}.mixins.json,${mod_id}-forge.mixins.json")
+    }
+}
+
 // Sets up a dependency configuration called 'localRuntime'.
 // This configuration should be used instead of 'runtimeOnly' to declare
 // a dependency that will be present for runtime testing but that is

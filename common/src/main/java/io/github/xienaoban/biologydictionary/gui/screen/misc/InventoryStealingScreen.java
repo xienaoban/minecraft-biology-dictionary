@@ -1,5 +1,6 @@
 package io.github.xienaoban.biologydictionary.gui.screen.misc;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.xienaoban.biologydictionary.BiologyDictionaryClient;
 import io.github.xienaoban.biologydictionary.Lang;
@@ -55,6 +56,8 @@ public class InventoryStealingScreen extends AbstractContainerScreen<InventorySt
     protected void renderBg(PoseStack poseStack, float delta, int mouseX, int mouseY) {
         int left = (this.width - this.imageWidth) / 2;
         int top = (this.height - this.imageHeight) / 2;
+        // 1.19.2's GuiComponent#blit draws with whatever texture is currently bound.
+        RenderSystem.setShaderTexture(0, Textures.STEALING_INVENTORY.location());
         GuiComponent.blit(poseStack, left, top, 0, 0, this.imageWidth, this.imageHeight, (int) Textures.STEALING_INVENTORY.width(), (int) Textures.STEALING_INVENTORY.height());
 
         final int wh = 18;

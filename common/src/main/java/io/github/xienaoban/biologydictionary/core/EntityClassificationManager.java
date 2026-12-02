@@ -137,7 +137,7 @@ public final class EntityClassificationManager {
         List<EntityDictionaryEntry> bossList = new ArrayList<>();
         List<EntityDictionaryEntry> failedList = new ArrayList<>();
 
-        // `c:bosses` is a cross-platform convention tag (Fabric & NeoForge), already loaded into mcTagClassification.
+        // `c:bosses` is the cross-loader convention tag (Fabric & Forge), already loaded into mcTagClassification.
         Set<EntityDictionaryEntry> bossEntries = mcTagClassification.containsCategory("c.bosses")
                 ? new HashSet<>(mcTagClassification.getCategory("c.bosses").getEntities())
                 : Set.of();

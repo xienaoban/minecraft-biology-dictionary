@@ -408,9 +408,11 @@
   "activity.minecraft.rest" : "Rest",
 
   "loot_condition.minecraft.inverted"                           : "Inverted",
+  "loot_condition.minecraft.alternative"                        : "Any of",
   "loot_condition.minecraft.any_of"                             : "Any of",
   "loot_condition.minecraft.all_of"                             : "All of",
   "loot_condition.minecraft.random_chance"                      : "Random Chance",
+  "loot_condition.minecraft.random_chance_with_looting"         : "Random Chance with Looting",
   "loot_condition.minecraft.random_chance_with_enchanted_bonus" : "Random Chance with Enchanted Bonus",
   "loot_condition.minecraft.entity_properties"                  : "Entity Properties",
   "loot_condition.minecraft.killed_by_player"                   : "Killed by Player",
@@ -620,6 +622,7 @@
 
   "net.minecraft.world.entity.Entity": "Entity",
   "net.minecraft.world.entity.LivingEntity": "Living Entity",
+  "net.minecraft.world.entity.player.Player": "Player",
   "net.minecraft.world.entity.Mob": "Mob",
   "net.minecraft.world.entity.FlyingMob": "Flying Mob",
   "net.minecraft.world.entity.monster.Ghast": "Ghast",
@@ -755,6 +758,7 @@
   "net.minecraft.world.entity.npc.VillagerDataHolder": "Villager Data Holder",
   "net.minecraft.world.item.trading.Merchant": "Merchant",
   "net.minecraft.world.level.entity.EntityAccess": "Entity Access",
+  "net.minecraft.world.level.gameevent.vibrations.VibrationListener$VibrationListenerConfig": "Vibration Listener Config",
   "net.minecraft.world.level.gameevent.vibrations.VibrationSystem": "Vibration System",
   "net.minecraft.world.scores.ScoreHolder": "Score Holder",
   "net.minecraft.world.entity.animal.AgeableWaterCreature": "AgeableWaterCreature",
