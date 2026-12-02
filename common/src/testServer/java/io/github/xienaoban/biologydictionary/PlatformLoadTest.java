@@ -27,9 +27,7 @@ public final class PlatformLoadTest {
                 throw new AssertionError("DevUtils.getModName(MOD_ID) returned an empty name");
             }
 
-            if (DevUtils.getConfigDir() == null) {
-                throw new AssertionError("DevUtils.getConfigDir() returned null");
-            }
+            if (DevUtils.getConfigDir() == null) { throw new AssertionError("DevUtils.getConfigDir() returned null"); }
 
             helper.succeed();
         } catch (Throwable e) {

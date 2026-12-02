@@ -43,9 +43,7 @@ public class InventoryStealingMenu extends AbstractContainerMenu {
     // private static final ResourceLocation EMPTY_ARMOR_SLOT_LLAMA_ARMOR = IdentifierUtils.mc("gui/sprites/container/horse/llama_armor_slot");
 
     static int calculateMod(int size) {
-        if (size > MAX_SLOTS) {
-            return 9;
-        }
+        if (size > MAX_SLOTS) { return 9; }
         int mod;
         if (size % 4 == 0) {
             mod = 4;
@@ -100,9 +98,7 @@ public class InventoryStealingMenu extends AbstractContainerMenu {
             }
         }
 
-        for (int m = 0; m < 9; m++) {
-            this.addSlot(new Slot(inventory, m, 66 + m * 18, 170));
-        }
+        for (int m = 0; m < 9; m++) { this.addSlot(new Slot(inventory, m, 66 + m * 18, 170)); }
     }
 
     /**
@@ -122,13 +118,9 @@ public class InventoryStealingMenu extends AbstractContainerMenu {
                 int k = containerEnd + 27;
                 int m = k + 9;
                 if (index >= k && index < m) {
-                    if (!this.moveItemStackTo(itemStack2, containerEnd, k, false)) {
-                        return ItemStack.EMPTY;
-                    }
+                    if (!this.moveItemStackTo(itemStack2, containerEnd, k, false)) { return ItemStack.EMPTY; }
                 } else if (index < k) {
-                    if (!this.moveItemStackTo(itemStack2, k, m, false)) {
-                        return ItemStack.EMPTY;
-                    }
+                    if (!this.moveItemStackTo(itemStack2, k, m, false)) { return ItemStack.EMPTY; }
                 } else if (!this.moveItemStackTo(itemStack2, k, k, false)) {
                     return ItemStack.EMPTY;
                 }
@@ -166,9 +158,7 @@ public class InventoryStealingMenu extends AbstractContainerMenu {
      * survival players can only do so when the corresponding server config allows it.
      */
     public boolean canModifyEquipment(Player player) {
-        if (PlayerUtils.isCreative(player)) {
-            return true;
-        }
+        if (PlayerUtils.isCreative(player)) { return true; }
         return EntityUtils.isEnemy(entity)
                 ? ConfigsManager.getServer().isAllowStealingEnemyEntityEquipment()
                 : ConfigsManager.getServer().isAllowStealingFriendlyEntityEquipment();
@@ -176,9 +166,7 @@ public class InventoryStealingMenu extends AbstractContainerMenu {
 
     private boolean isWithinTouchRange(Player player) {
         boolean good = PlayerUtils.isWithinInteractionRange(player, entity, 4.0);
-        if (!good) {
-            closedByDistance = true;
-        }
+        if (!good) { closedByDistance = true; }
         return good;
     }
 
@@ -248,17 +236,13 @@ public class InventoryStealingMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack itemStack) {
-            if (!canModifyEquipment(getPlayer())) {
-                return false;
-            }
+            if (!canModifyEquipment(getPlayer())) { return false; }
             return equipmentSlot == entity.getEquipmentSlotForItem(itemStack);
         }
 
         @Override
         public boolean mayPickup(Player player) {
-            if (!canModifyEquipment(player)) {
-                return false;
-            }
+            if (!canModifyEquipment(player)) { return false; }
             ItemStack itemStack = getItem();
             if (!itemStack.isEmpty() && EnchantmentHelper.has(itemStack, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE)) {
                 return false;

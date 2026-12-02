@@ -90,9 +90,7 @@ public final class EntityVariantPropertyBundle {
     }
 
     static final Function<Entity, VariantHandler<?, ?>> STANDARD_PATTERN = entity -> {
-        if (!(entity instanceof VariantHolder<?> variantHolder)) {
-            return null;
-        }
+        if (!(entity instanceof VariantHolder<?> variantHolder)) { return null; }
         Object variant = variantHolder.getVariant();
         if (variant instanceof Holder<?> holder) {
             Holder<Object> objHolder = Misc.cast(holder);

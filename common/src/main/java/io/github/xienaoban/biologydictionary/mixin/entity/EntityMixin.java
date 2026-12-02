@@ -15,15 +15,11 @@ public class EntityMixin {
 
     @Inject(method = "setPortalCooldown()V", at = @At(value = "HEAD"), cancellable = true)
     private void biologydictionary$lockSetPortalCooldown(CallbackInfo ci) {
-        if (portalCooldown == EntitySetPortalCooldownSkill.ENTITY_PORTAL_COOLDOWN_INFINITY) {
-            ci.cancel();
-        }
+        if (portalCooldown == EntitySetPortalCooldownSkill.ENTITY_PORTAL_COOLDOWN_INFINITY) { ci.cancel(); }
     }
 
     @Inject(method = "processPortalCooldown()V", at = @At(value = "HEAD"), cancellable = true)
     private void biologydictionary$lockTickPortalCooldown(CallbackInfo ci) {
-        if (portalCooldown == EntitySetPortalCooldownSkill.ENTITY_PORTAL_COOLDOWN_INFINITY) {
-            ci.cancel();
-        }
+        if (portalCooldown == EntitySetPortalCooldownSkill.ENTITY_PORTAL_COOLDOWN_INFINITY) { ci.cancel(); }
     }
 }

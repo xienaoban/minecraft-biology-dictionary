@@ -57,9 +57,7 @@ public final class Commands {
 
     private static int openOverview(CommandContext<CommandSourceStack> context) {
         ServerPlayer player = context.getSource().getPlayer();
-        if (player == null) {
-            return 0;
-        }
+        if (player == null) { return 0; }
 
         ResourceLocation entityTypeId = ResourceLocationArgument.getId(context, "entity_type");
         EntityType<?> entityType = EntityUtils.getEntityType(entityTypeId);

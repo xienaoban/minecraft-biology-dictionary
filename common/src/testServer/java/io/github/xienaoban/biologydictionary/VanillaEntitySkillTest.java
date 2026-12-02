@@ -310,9 +310,7 @@ public class VanillaEntitySkillTest {
 
         for (Class<? extends Entity> entityClass : entityClasses) {
             List<Class<? extends EntityTargetedSkill<?>>> skills = ENTITY_TO_SKILLS.get(entityClass);
-            if (skills != null) {
-                applicableSkills.addAll(skills);
-            }
+            if (skills != null) { applicableSkills.addAll(skills); }
         }
 
         if (applicableSkills.isEmpty()) {

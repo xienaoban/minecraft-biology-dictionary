@@ -95,9 +95,7 @@ public class PropertyClazzGenerator {
                     }
                 } else if (body.isMethodDeclaration()) {
                     MethodDeclaration m = body.asMethodDeclaration();
-                    if ("init".equals(m.getNameAsString())) {
-                        m.setBody(initMethodBlock);
-                    }
+                    if ("init".equals(m.getNameAsString())) { m.setBody(initMethodBlock); }
                 }
                 break;
             }

@@ -9,12 +9,8 @@ public final class LevelUtils {
     private LevelUtils() {}
 
     public static Biome.Precipitation getWeatherAt(Level level, BlockPos pos) {
-        if (!level.isRaining()) {
-            return Biome.Precipitation.NONE;
-        }
-        if (!level.canSeeSky(pos)) {
-            return Biome.Precipitation.NONE;
-        }
+        if (!level.isRaining()) { return Biome.Precipitation.NONE; }
+        if (!level.canSeeSky(pos)) { return Biome.Precipitation.NONE; }
         if (level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos).getY() > pos.getY()) {
             return Biome.Precipitation.NONE;
         }

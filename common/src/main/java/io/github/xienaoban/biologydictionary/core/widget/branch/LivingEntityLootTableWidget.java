@@ -118,9 +118,7 @@ public final class LivingEntityLootTableWidget extends EntityPropertyStandardWid
     }
 
     private static Component formatConditions(LootTableUtils.LootEntry entry) {
-        if (entry.conditions().isEmpty()) {
-            return TextUtils.empty();
-        }
+        if (entry.conditions().isEmpty()) { return TextUtils.empty(); }
 
         MutableComponent res;
         List<Component> conditions = new ArrayList<>();

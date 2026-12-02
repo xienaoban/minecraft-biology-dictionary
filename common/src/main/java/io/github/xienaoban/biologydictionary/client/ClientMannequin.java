@@ -27,9 +27,7 @@ public final class ClientMannequin extends AbstractClientPlayer {
     public ClientMannequin(Level level, GameProfile profile) {
         super((ClientLevel) level, profile != null ? profile : new GameProfile(Util.NIL_UUID, "Mannequin"));
         this.skin = DefaultPlayerSkin.get(this.getUUID());
-        if (profile != null) {
-            this.skinLookup = ClientUtils.getClient().getSkinManager().getOrLoad(profile);
-        }
+        if (profile != null) { this.skinLookup = ClientUtils.getClient().getSkinManager().getOrLoad(profile); }
     }
 
     @Override
@@ -38,9 +36,7 @@ public final class ClientMannequin extends AbstractClientPlayer {
         if (this.skinLookup != null && this.skinLookup.isDone()) {
             try {
                 PlayerSkin loaded = this.skinLookup.get();
-                if (loaded != null) {
-                    this.skin = loaded;
-                }
+                if (loaded != null) { this.skin = loaded; }
             } catch (Exception e) {
                 BiologyDictionary.LOGGER.error("Error when trying to look up skin", e);
             }

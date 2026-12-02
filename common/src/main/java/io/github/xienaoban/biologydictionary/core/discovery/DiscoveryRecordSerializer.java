@@ -60,9 +60,7 @@ public final class DiscoveryRecordSerializer {
         boolean global = buf.readBoolean();
         int chainSize = buf.readVarInt();
         List<UUID> shareChain = new ArrayList<>(chainSize);
-        for (int i = 0; i < chainSize; i++) {
-            shareChain.add(buf.readUUID());
-        }
+        for (int i = 0; i < chainSize; i++) { shareChain.add(buf.readUUID()); }
         return new DiscoveryRecord(discoverer, time, tick, source, dimension, biome, position, weather,
                 entityUUID, entityNbt != null ? entityNbt : DiscoveryRecord.NO_NBT, global, shareChain);
     }
@@ -81,9 +79,7 @@ public final class DiscoveryRecordSerializer {
         buf.writeNbt(DiscoveryRecord.NO_NBT);
         buf.writeBoolean(record.global());
         buf.writeVarInt(record.shareChain().size());
-        for (UUID sharer : record.shareChain()) {
-            buf.writeUUID(sharer);
-        }
+        for (UUID sharer : record.shareChain()) { buf.writeUUID(sharer); }
     }
 
     /**

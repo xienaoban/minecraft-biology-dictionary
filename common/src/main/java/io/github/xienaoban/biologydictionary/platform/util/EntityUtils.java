@@ -231,9 +231,7 @@ public final class EntityUtils {
         // `this.writeLeashData(valueOutput, this.leashData);` will fail on client side.
         if (entity instanceof Mob mob) {
             Leashable.LeashData d = mob.getLeashData();
-            if (d != null && d.leashHolder == null && d.delayedLeashInfo == null) {
-                mob.setLeashData(null);
-            }
+            if (d != null && d.leashHolder == null && d.delayedLeashInfo == null) { mob.setLeashData(null); }
         }
 
         CompoundTag nbt = new CompoundTag();
@@ -245,9 +243,7 @@ public final class EntityUtils {
         // Display entities never enter a level, so nothing would ever ground them; without this,
         // animation packs play their airborne poses (e.g. the falling/limb-spread animation).
         entity.setOnGround(true);
-        if (entity instanceof WaterAnimal) {
-            setInWater(entity, true);
-        }
+        if (entity instanceof WaterAnimal) { setInWater(entity, true); }
     }
 
     public static void setNbt(Entity entity, CompoundTag nbt) {
@@ -383,9 +379,7 @@ public final class EntityUtils {
 
     public static WrappedGoal getWrappedGoal(Mob entity, Class<? extends Goal> goalClass) {
         for (WrappedGoal wrappedGoal : getGoalSelector(entity).getAvailableGoals()) {
-            if (wrappedGoal.getGoal().getClass() == goalClass) {
-                return wrappedGoal;
-            }
+            if (wrappedGoal.getGoal().getClass() == goalClass) { return wrappedGoal; }
         }
         return null;
     }
@@ -393,9 +387,7 @@ public final class EntityUtils {
     public static List<WrappedGoal> getWrappedGoals(Mob entity, Class<? extends Goal> goalClass) {
         List<WrappedGoal> res = new ArrayList<>();
         for (WrappedGoal wrappedGoal : getGoalSelector(entity).getAvailableGoals()) {
-            if (wrappedGoal.getGoal().getClass() == goalClass) {
-                res.add(wrappedGoal);
-            }
+            if (wrappedGoal.getGoal().getClass() == goalClass) { res.add(wrappedGoal); }
         }
         return res;
     }

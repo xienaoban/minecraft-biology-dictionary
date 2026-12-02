@@ -66,16 +66,12 @@ public final class SavedDataDiscoveryStorage extends SavedData {
             Map<EntityType<?>, DiscoveryRecord> entityMap = new HashMap<>();
             for (String key : discoveriesTag.getAllKeys()) {
                 EntityType<?> type = EntityUtils.getEntityType(IdentifierUtils.fromStringOrNull(key));
-                if (type != null) {
-                    entityMap.put(type, readRecord(discoveriesTag.getCompound(key)));
-                }
+                if (type != null) { entityMap.put(type, readRecord(discoveriesTag.getCompound(key))); }
             }
             storage.data.put(uuid, entityMap);
         }
         storage.stats.deriveFrom(storage.data);
-        if (migrated) {
-            storage.setDirty();
-        }
+        if (migrated) { storage.setDirty(); }
         return storage;
     }
 
@@ -141,9 +137,7 @@ public final class SavedDataDiscoveryStorage extends SavedData {
         tag.put(KEY_ENTITY_NBT, record.entityNbt());
         tag.putBoolean(KEY_GLOBAL, record.global());
         ListTag chainTag = new ListTag();
-        for (UUID sharer : record.shareChain()) {
-            chainTag.add(new IntArrayTag(UUIDUtil.uuidToIntArray(sharer)));
-        }
+        for (UUID sharer : record.shareChain()) { chainTag.add(new IntArrayTag(UUIDUtil.uuidToIntArray(sharer))); }
         tag.put(KEY_SHARE_CHAIN, chainTag);
         return tag;
     }
@@ -165,12 +159,8 @@ public final class SavedDataDiscoveryStorage extends SavedData {
 
     public boolean put(UUID playerUUID, EntityType<?> entityType, DiscoveryRecord record) {
         Map<EntityType<?>, DiscoveryRecord> playerData = data.computeIfAbsent(playerUUID, key -> new HashMap<>());
-        if (playerData.putIfAbsent(entityType, record) != null) {
-            return false;
-        }
-        if (record.discoverer().equals(playerUUID)) {
-            stats.append(entityType, record);
-        }
+        if (playerData.putIfAbsent(entityType, record) != null) { return false; }
+        if (record.discoverer().equals(playerUUID)) { stats.append(entityType, record); }
         setDirty();
         return true;
     }

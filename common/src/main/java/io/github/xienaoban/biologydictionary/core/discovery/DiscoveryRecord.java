@@ -94,9 +94,7 @@ public record DiscoveryRecord(
         CompoundTag result = new CompoundTag();
         for (String key : APPEARANCE_KEYS) {
             Tag tag = NbtUtils.getOr(nbt, key, null);
-            if (tag != null) {
-                NbtUtils.put(result, key, tag.copy());
-            }
+            if (tag != null) { NbtUtils.put(result, key, tag.copy()); }
         }
         return result;
     }

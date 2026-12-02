@@ -87,12 +87,8 @@ public final class EntitySpawnManager {
 
         this.buildContext = new BuildContext(registryAccess, resourceManager, timeoutSeconds);
         try {
-            if (!buildContext.timedOut) {
-                buildSpawnBiomes();
-            }
-            if (!buildContext.timedOut) {
-                buildSpawnStructures();
-            }
+            if (!buildContext.timedOut) { buildSpawnBiomes(); }
+            if (!buildContext.timedOut) { buildSpawnStructures(); }
             applyDataPackOverrides();
         } finally {
             this.buildContext = null;
@@ -205,9 +201,7 @@ public final class EntitySpawnManager {
         Registry<StructureTemplatePool> poolRegistry
     ) {
         Queue<ResourceLocation> poolQueue = new ArrayDeque<>();
-        if (buildContext.discoveredPools.add(startPoolId)) {
-            poolQueue.add(startPoolId);
-        }
+        if (buildContext.discoveredPools.add(startPoolId)) { poolQueue.add(startPoolId); }
 
         while (!poolQueue.isEmpty()) {
             ResourceLocation currentPoolId = poolQueue.poll();
@@ -216,9 +210,7 @@ public final class EntitySpawnManager {
             // Follow jigsaw-referenced pools from templates
             for (ResourceLocation poolId : directAnalysis.referencedPools()) {
                 buildContext.poolGraph.computeIfAbsent(currentPoolId, id -> new HashSet<>()).add(poolId);
-                if (buildContext.discoveredPools.add(poolId)) {
-                    poolQueue.add(poolId);
-                }
+                if (buildContext.discoveredPools.add(poolId)) { poolQueue.add(poolId); }
             }
         }
     }
@@ -237,9 +229,7 @@ public final class EntitySpawnManager {
 
     private void buildPoolComponents() {
         for (ResourceLocation poolId : buildContext.discoveredPools) {
-            if (!buildContext.tarjanIndices.containsKey(poolId)) {
-                strongConnect(poolId);
-            }
+            if (!buildContext.tarjanIndices.containsKey(poolId)) { strongConnect(poolId); }
         }
         for (Map.Entry<ResourceLocation, Set<ResourceLocation>> entry : buildContext.poolGraph.entrySet()) {
             ResourceLocation componentId = buildContext.poolToComponent.get(entry.getKey());
@@ -277,9 +267,7 @@ public final class EntitySpawnManager {
             }
         }
 
-        if (!buildContext.tarjanLowLinks.get(poolId).equals(buildContext.tarjanIndices.get(poolId))) {
-            return;
-        }
+        if (!buildContext.tarjanLowLinks.get(poolId).equals(buildContext.tarjanIndices.get(poolId))) { return; }
 
         Set<ResourceLocation> componentPools = new HashSet<>();
         ResourceLocation componentId = poolId;
@@ -352,9 +340,7 @@ public final class EntitySpawnManager {
             Holder<StructureTemplatePool> fallback = pool.getFallback();
             if (fallback.value() != pool) {
                 ResourceLocation fallbackId = getPoolLocation(fallback);
-                if (fallbackId != null) {
-                    referencedPools.add(fallbackId);
-                }
+                if (fallbackId != null) { referencedPools.add(fallbackId); }
             }
         } catch (Exception e) {
             LOGGER.warn("Failed to process fallback pool for {}", poolId, e);
@@ -399,9 +385,7 @@ public final class EntitySpawnManager {
             templateBytes = is.readAllBytes();
         } catch (Throwable e) {
             if (e instanceof FileNotFoundException) {
-                if (!resourceLoc.equals(IGNORED_MISSING_TEMPLATE)) {
-                    buildContext.missingTemplates.add(templateId);
-                }
+                if (!resourceLoc.equals(IGNORED_MISSING_TEMPLATE)) { buildContext.missingTemplates.add(templateId); }
             } else {
                 LOGGER.warn("Failed to read structure template resource {}", templateId, e);
             }
@@ -485,12 +469,8 @@ public final class EntitySpawnManager {
         @Override
         public ValueResult visitList(TagType<?> tagType, int i) {
             Context context = contextStack.peek();
-            if (context == Context.PALETTE_LIST && tagType == CompoundTag.TYPE) {
-                return ValueResult.CONTINUE;
-            }
-            if (context == Context.PALETTES_LIST && tagType == ListTag.TYPE) {
-                return ValueResult.CONTINUE;
-            }
+            if (context == Context.PALETTE_LIST && tagType == CompoundTag.TYPE) { return ValueResult.CONTINUE; }
+            if (context == Context.PALETTES_LIST && tagType == ListTag.TYPE) { return ValueResult.CONTINUE; }
             return ValueResult.BREAK;
         }
 
@@ -530,9 +510,7 @@ public final class EntitySpawnManager {
 
         @Override
         public ValueResult visitContainerEnd() {
-            if (!contextStack.isEmpty()) {
-                contextStack.pop();
-            }
+            if (!contextStack.isEmpty()) { contextStack.pop(); }
             return ValueResult.CONTINUE;
         }
 
@@ -582,9 +560,7 @@ public final class EntitySpawnManager {
         @Override
         public ValueResult visitList(TagType<?> tagType, int i) {
             Context context = contextStack.peek();
-            if (context == Context.BLOCKS_LIST && tagType == CompoundTag.TYPE) {
-                return ValueResult.CONTINUE;
-            }
+            if (context == Context.BLOCKS_LIST && tagType == CompoundTag.TYPE) { return ValueResult.CONTINUE; }
             return ValueResult.BREAK;
         }
 
@@ -615,9 +591,7 @@ public final class EntitySpawnManager {
 
         @Override
         public ValueResult visitContainerEnd() {
-            if (!contextStack.isEmpty()) {
-                contextStack.pop();
-            }
+            if (!contextStack.isEmpty()) { contextStack.pop(); }
             return ValueResult.CONTINUE;
         }
 
@@ -673,9 +647,7 @@ public final class EntitySpawnManager {
                 readingEntityId = false;
             } else if (readingPool) {
                 ResourceLocation poolLoc = IdentifierUtils.fromStringOrNull(string);
-                if (poolLoc != null && !poolLoc.equals(EMPTY_POOL)) {
-                    referencedPools.add(poolLoc);
-                }
+                if (poolLoc != null && !poolLoc.equals(EMPTY_POOL)) { referencedPools.add(poolLoc); }
                 readingPool = false;
             }
             return ValueResult.CONTINUE;
@@ -767,9 +739,7 @@ public final class EntitySpawnManager {
 
         @Override
         public ValueResult visitContainerEnd() {
-            if (!contextStack.isEmpty() && contextStack.pop() == Context.BLOCK) {
-                blockKind = BlockKind.NONE;
-            }
+            if (!contextStack.isEmpty() && contextStack.pop() == Context.BLOCK) { blockKind = BlockKind.NONE; }
             return ValueResult.CONTINUE;
         }
 
@@ -833,12 +803,8 @@ public final class EntitySpawnManager {
         if (obj.has(KEY_OVERWRITE)) {
             spawnMap.replace(entityType, obj.getAsJsonArray(KEY_OVERWRITE));
         } else {
-            if (obj.has(KEY_ADD)) {
-                spawnMap.add(entityType, obj.getAsJsonArray(KEY_ADD));
-            }
-            if (obj.has(KEY_REMOVE)) {
-                spawnMap.remove(entityType, obj.getAsJsonArray(KEY_REMOVE));
-            }
+            if (obj.has(KEY_ADD)) { spawnMap.add(entityType, obj.getAsJsonArray(KEY_ADD)); }
+            if (obj.has(KEY_REMOVE)) { spawnMap.remove(entityType, obj.getAsJsonArray(KEY_REMOVE)); }
         }
     }
 
@@ -884,13 +850,9 @@ public final class EntitySpawnManager {
         void replace(EntityType<?> entityType, JsonArray array) {
             Set<ResourceLocation> old = forward.get(entityType);
             if (old != null) {
-                for (ResourceLocation id : new ArrayList<>(old)) {
-                    remove(entityType, id);
-                }
+                for (ResourceLocation id : new ArrayList<>(old)) { remove(entityType, id); }
             }
-            for (ResourceLocation id : parseIdentifierList(array, entityType)) {
-                add(entityType, id);
-            }
+            for (ResourceLocation id : parseIdentifierList(array, entityType)) { add(entityType, id); }
         }
 
         void add(EntityType<?> entityType, JsonArray array) {
@@ -981,9 +943,7 @@ public final class EntitySpawnManager {
             timedOut = true;
             MutableComponent message = createTimeoutWarningMessage();
             LOGGER.warn("{}", message.getString());
-            if (DevUtils.isClient()) {
-                sendClientAnalysisWarning(message.withStyle(ChatFormatting.YELLOW));
-            }
+            if (DevUtils.isClient()) { sendClientAnalysisWarning(message.withStyle(ChatFormatting.YELLOW)); }
         }
 
         private MutableComponent createTimeoutWarningMessage() {
@@ -1001,9 +961,7 @@ public final class EntitySpawnManager {
         }
 
         private static String formatDuration(long millis) {
-            if (millis < 1_000L) {
-                return millis + " ms";
-            }
+            if (millis < 1_000L) { return millis + " ms"; }
             return String.format(Locale.ROOT, "%.1f s", millis / 1_000.0);
         }
 

@@ -30,9 +30,7 @@ public class MobEffectInstanceListProperty<E extends Entity> extends AbstractPro
             for (int i = 0; i < listTag.size(); i++) {
                 CompoundTag compoundTag = listTag.getCompound(i);
                 MobEffectInstance effect = MobEffectInstance.load(compoundTag);
-                if (effect != null) {
-                    list.add(effect);
-                }
+                if (effect != null) { list.add(effect); }
             }
             setVal(list);
         } else {
@@ -44,9 +42,7 @@ public class MobEffectInstanceListProperty<E extends Entity> extends AbstractPro
     public void writeTo(CompoundTag nbt) {
         if (getVal() != null) {
             ListTag listTag = new ListTag();
-            for (MobEffectInstance effect : getVal()) {
-                listTag.add(effect.save());
-            }
+            for (MobEffectInstance effect : getVal()) { listTag.add(effect.save()); }
             nbt.put(name(), listTag);
         } else {
             nbt.put(name(), new CompoundTag());

@@ -70,9 +70,7 @@ public final class EntityDescriptionWidget extends EntityPropertyWidget<Entity> 
             y += lineHeight + LINE_SPACING;
         }
 
-        if (lines.size() > MAX_VISIBLE_LINES) {
-            ctx.renderText(ELLIPSIS, color, TEXT_SCALE, z, x, y);
-        }
+        if (lines.size() > MAX_VISIBLE_LINES) { ctx.renderText(ELLIPSIS, color, TEXT_SCALE, z, x, y); }
     }
 
     @Override
@@ -97,18 +95,14 @@ public final class EntityDescriptionWidget extends EntityPropertyWidget<Entity> 
         };
 
         for (String key : keys) {
-            if (TextUtils.hasTranslation(key)) {
-                return TextUtils.translate(key);
-            }
+            if (TextUtils.hasTranslation(key)) { return TextUtils.translate(key); }
         }
 
         Item spawnEgg = ItemUtils.getSpawnEggItem(EntityUtils.getEntityType(entity));
         if (spawnEgg != null) {
             ResourceLocation spawnEggId = BuiltInRegistries.ITEM.getKey(spawnEgg);
             String spawnEggLoreKey = "lore." + spawnEggId.getNamespace() + "." + spawnEggId.getPath();
-            if (TextUtils.hasTranslation(spawnEggLoreKey)) {
-                return TextUtils.translate(spawnEggLoreKey);
-            }
+            if (TextUtils.hasTranslation(spawnEggLoreKey)) { return TextUtils.translate(spawnEggLoreKey); }
         }
 
         return null;

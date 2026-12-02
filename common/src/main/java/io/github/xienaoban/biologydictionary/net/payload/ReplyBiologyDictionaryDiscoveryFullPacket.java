@@ -38,9 +38,7 @@ public record ReplyBiologyDictionaryDiscoveryFullPacket(Map<EntityType<?>, Disco
             ResourceLocation id = IdentifierUtils.fromBuf(buf);
             DiscoveryRecord record = DiscoveryRecordSerializer.readFromBuf(buf);
             EntityType<?> type = EntityUtils.getEntityType(id);
-            if (type != null) {
-                map.put(type, record);
-            }
+            if (type != null) { map.put(type, record); }
         }
         return map;
     }

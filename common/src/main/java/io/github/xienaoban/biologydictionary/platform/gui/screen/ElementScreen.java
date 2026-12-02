@@ -67,9 +67,7 @@ public abstract class ElementScreen extends CommonScreen {
             rootScreenElement.render(ctx);
 
             ScreenElement hovered = getHoveredElement();
-            if (hovered != null) {
-                hovered.renderHovered(ctx);
-            }
+            if (hovered != null) { hovered.renderHovered(ctx); }
         } catch (Throwable e) {
             showExceptionMessageAndCloseScreen("Error in rendering on screen", e);
         }
@@ -93,9 +91,7 @@ public abstract class ElementScreen extends CommonScreen {
 
     private void updateSelectedElement() {
         ScreenElement element = getHoveredElement();
-        while (element != null && !element.isSelectable()) {
-            element = element.getParent();
-        }
+        while (element != null && !element.isSelectable()) { element = element.getParent(); }
         selectedElement = element;
     }
 

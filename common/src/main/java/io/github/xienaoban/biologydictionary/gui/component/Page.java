@@ -56,9 +56,7 @@ public final class Page extends ScreenElement {
         for (int r = scanStartRow; r < ROWS; ++r) for (int c = 0; c < COLUMNS; c += widget.getColumns()) {
             if (hasWidget(r, c)) { continue; }
             if (setWidget(widget, r, c)) {
-                if (r == scanStartRow) {
-                    advanceScanStartRow();
-                }
+                if (r == scanStartRow) { advanceScanStartRow(); }
                 return true;
             }
         }
@@ -69,14 +67,10 @@ public final class Page extends ScreenElement {
         int rowEnd = row + widget.getRows();
         int colEnd = col + widget.getColumns();
         if (rowEnd > ROWS || colEnd > COLUMNS) return false;
-        for (int r = row; r < rowEnd; ++r) for (int c = col; c < colEnd; ++c) {
-            if (hasWidget(r, c)) return false;
-        }
+        for (int r = row; r < rowEnd; ++r) for (int c = col; c < colEnd; ++c) { if (hasWidget(r, c)) return false; }
         if (widget.getRows() * widget.getColumns() > 1) {
             WidgetPlaceholder placeholder = new WidgetPlaceholder(row, col);
-            for (int r = row; r < rowEnd; ++r) for (int c = col; c < colEnd; ++c) {
-                widgetLayout[r][c] = placeholder;
-            }
+            for (int r = row; r < rowEnd; ++r) for (int c = col; c < colEnd; ++c) { widgetLayout[r][c] = placeholder; }
         }
         widgetLayout[row][col] = widget;
         widget.setParent(this);
@@ -104,9 +98,7 @@ public final class Page extends ScreenElement {
     }
 
     private void advanceScanStartRow() {
-        while (scanStartRow < ROWS && isRowFull(scanStartRow)) {
-            scanStartRow++;
-        }
+        while (scanStartRow < ROWS && isRowFull(scanStartRow)) { scanStartRow++; }
     }
 
     private boolean isRowFull(int row) {

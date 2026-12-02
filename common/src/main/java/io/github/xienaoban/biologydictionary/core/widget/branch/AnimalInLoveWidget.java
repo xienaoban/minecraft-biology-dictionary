@@ -40,13 +40,9 @@ public final class AnimalInLoveWidget extends EntityPropertyStandardWidget<Anima
     protected void onTick(int ticks) {
         super.onTick(ticks);
         Integer inLoveOpt = inLoveProperty.getVal();
-        if (inLoveOpt == null) {
-            return;
-        }
+        if (inLoveOpt == null) { return; }
         int age = inLoveOpt;
-        if (age > 0) {
-            inLoveProperty.setVal(age - 1);
-        }
+        if (age > 0) { inLoveProperty.setVal(age - 1); }
     }
 
     @Override

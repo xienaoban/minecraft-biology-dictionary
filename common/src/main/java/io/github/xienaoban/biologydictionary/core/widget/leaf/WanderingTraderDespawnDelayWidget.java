@@ -52,13 +52,9 @@ public class WanderingTraderDespawnDelayWidget extends EntityPropertyStandardWid
     protected void onTick(int ticks) {
         super.onTick(ticks);
         Integer delayI = despawnDelayProperty.getVal();
-        if (delayI == null) {
-            return;
-        }
+        if (delayI == null) { return; }
         int delay = delayI;
-        if (delay > 0) {
-            despawnDelayProperty.setVal(delay - 1);
-        }
+        if (delay > 0) { despawnDelayProperty.setVal(delay - 1); }
     }
 
     @Override

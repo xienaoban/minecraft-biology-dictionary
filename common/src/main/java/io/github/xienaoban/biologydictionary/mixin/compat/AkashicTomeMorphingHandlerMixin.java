@@ -26,8 +26,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class AkashicTomeMorphingHandlerMixin {
     @Inject(method = "getModFromStack", at = @At("RETURN"), cancellable = true, require = 0, remap = false)
     private static void biologydictionary$getModFromStack(ItemStack stack, CallbackInfoReturnable<String> cir) {
-        if (BiologyDictionaryItem.isBook(stack)) {
-            cir.setReturnValue(BiologyDictionary.MOD_ID);
-        }
+        if (BiologyDictionaryItem.isBook(stack)) { cir.setReturnValue(BiologyDictionary.MOD_ID); }
     }
 }

@@ -16,9 +16,7 @@ import java.util.function.Function;
 public final class EntityInventoryPropertyBundle {
 
     public static final Function<Entity, InventoryHandler<?>> PLAYER_PATTERN = entity -> {
-        if (entity instanceof Player) {
-            return (InventoryHandler<Entity>) e -> PlayerUtils.getInventory((Player) e);
-        }
+        if (entity instanceof Player) { return (InventoryHandler<Entity>) e -> PlayerUtils.getInventory((Player) e); }
         return null;
     };
 
@@ -62,9 +60,7 @@ public final class EntityInventoryPropertyBundle {
 
     public static <E extends Entity> Container getContainerOrEmpty(E entity) {
         Container container = getContainer(entity);
-        if (container == null) {
-            return new SimpleContainer(0);
-        }
+        if (container == null) { return new SimpleContainer(0); }
         return container;
     }
 

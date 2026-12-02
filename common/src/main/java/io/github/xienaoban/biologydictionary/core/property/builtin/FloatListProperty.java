@@ -18,9 +18,7 @@ public class FloatListProperty<E extends Entity> extends AbstractProperty<E, Arr
         if (nbt.contains(name(), Tag.TAG_LIST)) {
             ListTag listTag = nbt.getList(name(), Tag.TAG_FLOAT);
             ArrayList<Float> list = new ArrayList<>();
-            for (int i = 0; i < listTag.size(); i++) {
-                list.add(listTag.getFloat(i));
-            }
+            for (int i = 0; i < listTag.size(); i++) { list.add(listTag.getFloat(i)); }
             setVal(list);
         } else {
             setVal(null);
@@ -31,9 +29,7 @@ public class FloatListProperty<E extends Entity> extends AbstractProperty<E, Arr
     public void writeTo(CompoundTag nbt) {
         if (getVal() != null) {
             ListTag listTag = new ListTag();
-            for (var e : getVal()) {
-                listTag.add(FloatTag.valueOf(e));
-            }
+            for (var e : getVal()) { listTag.add(FloatTag.valueOf(e)); }
             nbt.put(name(), listTag);
         } else {
             nbt.put(name(), new CompoundTag());

@@ -60,9 +60,7 @@ public final class FirstPersonShoulderEntityRenderer {
      */
     public void tick() {
         for (LivingEntity entity : entities) {
-            if (entity != null) {
-                ++entity.tickCount;
-            }
+            if (entity != null) { ++entity.tickCount; }
         }
     }
 

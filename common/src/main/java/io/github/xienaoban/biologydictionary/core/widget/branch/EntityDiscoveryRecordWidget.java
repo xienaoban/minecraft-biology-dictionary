@@ -131,19 +131,13 @@ public final class EntityDiscoveryRecordWidget extends EntityPropertyWidget<Enti
     }
 
     private static Component playerText(ClientWorldSession cws, UUID playerId) {
-        if (playerId == null || playerId.equals(DiscoveryRecord.NO_UUID)) {
-            return TextUtils.literal("-");
-        }
-        if (cws != null) {
-            return TextUtils.literal(cws.getPlayerNameCache().getDisplayNameOrRequest(playerId));
-        }
+        if (playerId == null || playerId.equals(DiscoveryRecord.NO_UUID)) { return TextUtils.literal("-"); }
+        if (cws != null) { return TextUtils.literal(cws.getPlayerNameCache().getDisplayNameOrRequest(playerId)); }
         return TextUtils.literal(playerId.toString());
     }
 
     private static Component getRealWorldTimeText(long epochMillis) {
-        if (epochMillis <= 0) {
-            return TextUtils.translate(Lang.TEXT_NO_DATA_WITH_BRACKETS);
-        }
+        if (epochMillis <= 0) { return TextUtils.translate(Lang.TEXT_NO_DATA_WITH_BRACKETS); }
         Instant instant = Instant.ofEpochMilli(epochMillis);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
             .withZone(ZoneId.systemDefault());
@@ -151,9 +145,7 @@ public final class EntityDiscoveryRecordWidget extends EntityPropertyWidget<Enti
     }
 
     private static Component getGameTimeText(long tick) {
-        if (tick <= 0) {
-            return TextUtils.translate(Lang.TEXT_NO_DATA_WITH_BRACKETS);
-        }
+        if (tick <= 0) { return TextUtils.translate(Lang.TEXT_NO_DATA_WITH_BRACKETS); }
         long day = tick / TICKS_PER_DAY + 1;
         long timeOfDay = tick % TICKS_PER_DAY;
         long hours = timeOfDay / TICKS_PER_HOUR;
