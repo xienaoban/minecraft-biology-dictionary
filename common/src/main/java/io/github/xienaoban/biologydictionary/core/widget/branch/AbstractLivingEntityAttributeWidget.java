@@ -27,9 +27,7 @@ public abstract class AbstractLivingEntityAttributeWidget<E extends LivingEntity
     public static abstract class Factory<E extends LivingEntity> implements EntityPropertyStandardWidget.Factory<E> {
         @Override
         public final EntityPropertyWidget<E> create(EntityProperties<E> properties) {
-            if (properties.entity().getAttributes().hasAttribute(getAttribute())) {
-                return create1(properties);
-            }
+            if (properties.entity().getAttributes().hasAttribute(getAttribute())) { return create1(properties); }
             return null;
         }
 

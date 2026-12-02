@@ -41,9 +41,7 @@ public class CenteredMessage extends ScreenElement {
         long currTime = System.currentTimeMillis();
         if (currTime > endTime) { text = null; return; }
 
-        if (isHovered(ctx.getMouseX(), ctx.getMouseY())) {
-            endTime = Math.max(endTime, currTime + 3000);
-        }
+        if (isHovered(ctx.getMouseX(), ctx.getMouseY())) { endTime = Math.max(endTime, currTime + 3000); }
 
         int color = colorNoAlpha | (alpha(currTime, endTime) << 24);
         ctx.renderCenteredText(text, color, ctx.getZ(),

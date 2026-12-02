@@ -66,9 +66,7 @@ public final class TelescopeManager {
                 && PlayerUtils.isWithinRangeAndUnobstructed(player, entityHit.getEntity(), range)) {
             target = entityHit.getEntity();
             // Blacklisted entities are treated as no target: no progress, no animation.
-            if (EntityManager.isEntityTypeBlacklisted(EntityUtils.getEntityType(target))) {
-                target = null;
-            }
+            if (EntityManager.isEntityTypeBlacklisted(EntityUtils.getEntityType(target))) { target = null; }
         }
 
         // New target interrupts the completed display

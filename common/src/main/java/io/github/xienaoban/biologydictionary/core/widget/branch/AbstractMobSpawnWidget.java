@@ -58,9 +58,7 @@ public abstract class AbstractMobSpawnWidget<E extends Mob> extends EntityProper
             list.add(tooltipBody(Lang.TEXT_EMPTY_WITH_BRACKETS));
         } else {
             List<Component> biomeNames = new ArrayList<>();
-            for (Identifier id : data.biomes()) {
-                biomeNames.add(biomeName(id));
-            }
+            for (Identifier id : data.biomes()) { biomeNames.add(biomeName(id)); }
             appendWrappedItems(list, ctx, biomeNames);
         }
 

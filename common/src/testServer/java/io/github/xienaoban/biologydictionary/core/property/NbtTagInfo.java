@@ -39,9 +39,7 @@ record BuiltinTagInfo(TagMap type, boolean hasGetter, boolean hasPutter) impleme
 
     public static BuiltinTagInfo deserialize(String s) {
         Matcher matcher = DE_PATTERN.matcher(s);
-        if (!matcher.find()) {
-            return null;
-        }
+        if (!matcher.find()) { return null; }
         TagMap type = TagMap.getByClazz(matcher.group(1));
         boolean hasGetter = Boolean.getBoolean(matcher.group(2));
         boolean hasPutter = Boolean.getBoolean(matcher.group(3));
@@ -83,9 +81,7 @@ record BuiltinTagInfo(TagMap type, boolean hasGetter, boolean hasPutter) impleme
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof BuiltinTagInfo that) {
-            return Objects.equals(this.type(), that.type());
-        }
+        if (obj instanceof BuiltinTagInfo that) { return Objects.equals(this.type(), that.type()); }
         return false;
     }
 
@@ -112,9 +108,7 @@ record CodecTagInfo(String codec, String type, boolean hasGetter, boolean hasPut
 
     public static CodecTagInfo deserialize(String s) {
         Matcher matcher = DE_PATTERN.matcher(s);
-        if (!matcher.find()) {
-            return null;
-        }
+        if (!matcher.find()) { return null; }
         String codec = NbtTagInfo.nullable(matcher.group(1));
         String type = NbtTagInfo.nullable(matcher.group(2));
         boolean hasGetter = Boolean.getBoolean(matcher.group(3));
@@ -184,9 +178,7 @@ record FuncTagInfo(String caller, String reader, String storer, String optional,
 
     public static FuncTagInfo deserialize(String s) {
         Matcher matcher = DE_PATTERN.matcher(s);
-        if (!matcher.find()) {
-            return null;
-        }
+        if (!matcher.find()) { return null; }
         String caller   = NbtTagInfo.nullable(matcher.group(1));
         String reader   = NbtTagInfo.nullable(matcher.group(2));
         String storer   = NbtTagInfo.nullable(matcher.group(3));
@@ -272,9 +264,7 @@ record UnknownTagInfo(boolean hasGetter, boolean hasPutter) implements NbtTagInf
 
     public static UnknownTagInfo deserialize(String s) {
         Matcher matcher = DE_PATTERN.matcher(s);
-        if (!matcher.find()) {
-            return null;
-        }
+        if (!matcher.find()) { return null; }
         boolean hasGetter = Boolean.getBoolean(matcher.group(1));
         boolean hasPutter = Boolean.getBoolean(matcher.group(2));
         return new UnknownTagInfo(hasGetter, hasPutter);

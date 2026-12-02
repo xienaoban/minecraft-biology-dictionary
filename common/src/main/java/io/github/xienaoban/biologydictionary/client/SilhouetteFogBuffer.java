@@ -52,9 +52,7 @@ public final class SilhouetteFogBuffer {
     }
 
     private static GpuBufferSlice getSilhouetteSlice() {
-        if (silhouetteSlice == null) {
-            silhouetteSlice = build();
-        }
+        if (silhouetteSlice == null) { silhouetteSlice = build(); }
         return silhouetteSlice;
     }
 
@@ -90,9 +88,7 @@ public final class SilhouetteFogBuffer {
      * fog is live when entity geometry is drawn. Render-thread only; not reentrant.
      */
     public static void beginSilhouette() {
-        if (active) {
-            return;
-        }
+        if (active) { return; }
         prevFog = RenderSystem.getShaderFog();
         RenderSystem.setShaderFog(getSilhouetteSlice());
         active = true;
@@ -103,9 +99,7 @@ public final class SilhouetteFogBuffer {
      * be called unconditionally at the TAIL of {@code prepare}.
      */
     public static void endSilhouette() {
-        if (!active) {
-            return;
-        }
+        if (!active) { return; }
         RenderSystem.setShaderFog(prevFog);
         prevFog = null;
         active = false;

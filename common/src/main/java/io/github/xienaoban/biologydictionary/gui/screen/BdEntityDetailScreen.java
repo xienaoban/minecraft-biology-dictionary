@@ -63,9 +63,7 @@ public class BdEntityDetailScreen extends AbstractBiologyDictionaryScreen {
 
         properties.tickNoUpdateCooldown();
         // Always 20 ticks per second. Not affected by "/tick rate" or "/gamerule randomTickSpeed".
-        if (getTicks() % SYNC_PROPERTIES_INTERVAL_TICK_CNT == 0) {
-            syncEntityProperties();
-        }
+        if (getTicks() % SYNC_PROPERTIES_INTERVAL_TICK_CNT == 0) { syncEntityProperties(); }
     }
 
     private void syncEntityProperties() {

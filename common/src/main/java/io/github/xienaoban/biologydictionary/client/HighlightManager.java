@@ -28,9 +28,7 @@ public final class HighlightManager {
         Context ctx = new Context(level);
         highlightedEntities.removeIf(h -> h.checkEnd(ticks, ctx));
         highlightedBlocks.removeIf(h -> h.checkEnd(ticks, ctx));
-        if (highlightedEntities.isEmpty() && highlightedBlocks.isEmpty()) {
-            hasHighlighted = false;
-        }
+        if (highlightedEntities.isEmpty() && highlightedBlocks.isEmpty()) { hasHighlighted = false; }
     }
 
     public boolean hasAnyHighlighted() {
@@ -73,9 +71,7 @@ public final class HighlightManager {
         }
 
         public final boolean checkEnd(int ticks, Context ctx) {
-            if (endTicks < ticks || onCheckEnd(ctx)) {
-                ended = true;
-            }
+            if (endTicks < ticks || onCheckEnd(ctx)) { ended = true; }
             return ended;
         }
 

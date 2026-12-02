@@ -51,31 +51,23 @@ public class EntityLootTableProperty extends AbstractProperty<Entity, List<LootT
         ListTag entries = NbtUtils.getListOr(nbt, name(), new ListTag());
         List<LootTableUtils.LootEntry> result = new ArrayList<>(entries.size());
         for (Tag entry : entries) {
-            if (entry instanceof CompoundTag compoundTag) {
-                result.add(LootTableUtils.LootEntry.fromNbt(compoundTag));
-            }
+            if (entry instanceof CompoundTag compoundTag) { result.add(LootTableUtils.LootEntry.fromNbt(compoundTag)); }
         }
         setVal(result);
     }
 
     @Override
     public void writeTo(CompoundTag nbt) {
-        if (getVal() == null) {
-            return;
-        }
+        if (getVal() == null) { return; }
 
         ListTag entries = new ListTag();
-        for (LootTableUtils.LootEntry entry : getVal()) {
-            entries.add(entry.toNbt());
-        }
+        for (LootTableUtils.LootEntry entry : getVal()) { entries.add(entry.toNbt()); }
         NbtUtils.put(nbt, name(), entries);
     }
 
     private static List<LootTableUtils.LootEntry> getParsedLootEntries(Entity entity) {
         Optional<ResourceKey<LootTable>> key = LootTableUtils.getLootTableKey(entity);
-        if (key.isEmpty()) {
-            return null;
-        }
+        if (key.isEmpty()) { return null; }
         LootTable lootTable = Objects.requireNonNull(EntityUtils.getLevel(entity).getServer())
                 .reloadableRegistries()
                 .getLootTable(key.get());
