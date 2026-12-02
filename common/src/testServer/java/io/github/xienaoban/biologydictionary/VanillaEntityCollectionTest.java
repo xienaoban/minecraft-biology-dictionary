@@ -108,9 +108,7 @@ public class VanillaEntityCollectionTest {
                     + "r(" + clazz.getName().replace('$', '.') + ".class, \""
                     + clazz.getName() + "\");");
             for (Class<?> interfaze : clazz.getInterfaces()) {
-                if (DevUtils.isVanillaClass(interfaze)) {
-                    interfazes.add(interfaze);
-                }
+                if (DevUtils.isVanillaClass(interfaze)) { interfazes.add(interfaze); }
             }
             return true;
         });

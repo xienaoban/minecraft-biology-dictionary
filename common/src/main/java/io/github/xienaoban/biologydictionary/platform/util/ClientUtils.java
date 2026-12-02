@@ -115,16 +115,12 @@ public final class ClientUtils {
 
     public static void sendTextBoxMessage(Component text) {
         LocalPlayer player = getClientPlayer();
-        if (player != null) {
-            player.displayClientMessage(text, false);
-        }
+        if (player != null) { player.displayClientMessage(text, false); }
     }
 
     public static void sendCenteredMessage(Component text) {
         LocalPlayer player = getClientPlayer();
-        if (player != null) {
-            PlayerUtils.showClientCenteredMessage(player, text);
-        }
+        if (player != null) { PlayerUtils.showClientCenteredMessage(player, text); }
     }
 
     public static void addToast(Toast toast) {

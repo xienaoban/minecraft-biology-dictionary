@@ -33,9 +33,7 @@ public final class HighlightRenderer {
         Vec3 camera = levelRenderState.cameraRenderState.pos;
         for (HighlightManager.HighlightedEntity ei : hm.getHighlightedEntities()) {
             Entity entity = ei.getEntity();
-            if (shouldSkipEntity(client, entity)) {
-                continue;
-            }
+            if (shouldSkipEntity(client, entity)) { continue; }
             submitEntity(entity, entityRenderDispatcher, deltaTracker, tickRateManager,
                     camera, poseStack, levelRenderState, submitNodeCollector);
         }

@@ -33,16 +33,10 @@ import java.util.List;
 @ClientOnly
 public class BdEntityOverviewScreen extends AbstractBiologyDictionaryScreen {
     public static boolean canOpen(EntityDictionaryEntry entry) {
-        if (ConfigsManager.getServer().isAllowOverviewForUndiscoveredEntities()) {
-            return true;
-        }
+        if (ConfigsManager.getServer().isAllowOverviewForUndiscoveredEntities()) { return true; }
         ClientWorldSession cws = ClientWorldSession.get();
-        if (cws == null) {
-            return false;
-        }
-        if (cws.getDiscoveryCacheManager().isDiscovered(entry.getType())) {
-            return true;
-        }
+        if (cws == null) { return false; }
+        if (cws.getDiscoveryCacheManager().isDiscovered(entry.getType())) { return true; }
         var player = ClientUtils.getClientPlayer();
         return player != null && PlayerUtils.isCreative(player);
     }

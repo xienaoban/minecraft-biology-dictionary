@@ -80,9 +80,7 @@ public class DiscoveryToast implements Toast {
     @Override
     public void render(GuiGraphics guiGraphics, Font font, long l) {
         guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_SPRITE, 0, 0, width(), height());
-        if (eggStack != null) {
-            guiGraphics.renderFakeItem(eggStack, 8, 8);
-        }
+        if (eggStack != null) { guiGraphics.renderFakeItem(eggStack, 8, 8); }
         guiGraphics.drawString(font, title, 30, 7, -256, false);
         guiGraphics.drawString(font, entityName, 30, 18, -1, false);
     }

@@ -76,9 +76,7 @@ public final class EntityClassificationManager {
         String rootClazzName = EntityManager.getClassRealName(Entity.class);
         classClassification.addCategory(new Category(rootClazzName, null, TextUtils.literal(rootClazzName)));
         entityManager.dfsEntityTree(false, (root, depth) -> {
-            if (!Modifier.isAbstract(root.getClazz().getModifiers())) {
-                return false;
-            }
+            if (!Modifier.isAbstract(root.getClazz().getModifiers())) { return false; }
             Category father = classClassification.getCategory(EntityManager.getClassRealName(root.getFather().getClazz()));
             String clazzName = EntityManager.getClassRealName(root.getClazz());
             classClassification.addCategory(new Category(clazzName, father, TextUtils.literal(clazzName)));
@@ -143,34 +141,22 @@ public final class EntityClassificationManager {
                 : Set.of();
 
         for (EntityDictionaryEntry entry : entityManager.getRawEntityEntries()) {
-            if (entry.isInstanceCreationFailed()) {
-                failedList.add(entry);
-            }
+            if (entry.isInstanceCreationFailed()) { failedList.add(entry); }
             Optional<Class<? extends Entity>> clazz = entry.getClazz();
             if (clazz.isEmpty()) { continue; }
             Class<? extends Entity> entityClazz = clazz.get();
             boolean ratio = entry.getType().getHeight() / entry.getType().getWidth() >= 2;
             if (EntityUtils.isEnemy(entityClazz)) {
                 enemyList.add(entry);
-                if (bossEntries.contains(entry)) {
-                    bossList.add(entry);
-                }
-                if (ratio) {
-                    humanoidList.add(entry);
-                }
+                if (bossEntries.contains(entry)) { bossList.add(entry); }
+                if (ratio) { humanoidList.add(entry); }
 
-                if (PatrollingMonster.class.isAssignableFrom(entityClazz)) {
-                    patrolList.add(entry);
-                }
+                if (PatrollingMonster.class.isAssignableFrom(entityClazz)) { patrolList.add(entry); }
             } else {
                 friendlyList.add(entry);
-                if (ratio) {
-                    humanList.add(entry);
-                }
+                if (ratio) { humanList.add(entry); }
 
-                if (EntityUtils.isNeutral(entityClazz)) {
-                    neutralList.add(entry);
-                }
+                if (EntityUtils.isNeutral(entityClazz)) { neutralList.add(entry); }
 
                 if (EntityUtils.isAquatic(entityClazz)) {
                     aquaticList.add(entry);
@@ -180,9 +166,7 @@ public final class EntityClassificationManager {
                     terrestrialList.add(entry);
                 }
 
-                if (Bucketable.class.isAssignableFrom(entityClazz)) {
-                    bucketableList.add(entry);
-                }
+                if (Bucketable.class.isAssignableFrom(entityClazz)) { bucketableList.add(entry); }
             }
         }
 
@@ -229,9 +213,7 @@ public final class EntityClassificationManager {
             this.description = description;
             this.entities = new ArrayList<>();
             this.father = fatherCategory;
-            if (this.father != null) {
-                this.father.addSon(this);
-            }
+            if (this.father != null) { this.father.addSon(this); }
             this.sons = new ArrayList<>();
         }
 
@@ -289,30 +271,22 @@ public final class EntityClassificationManager {
 
         public Category getCategory(String categoryName) {
             Category category = categories.getOrDefault(categoryName, null);
-            if (category == null) {
-                throw new RuntimeException("Category \"" + categoryName + "\" doesn't exist.");
-            }
+            if (category == null) { throw new RuntimeException("Category \"" + categoryName + "\" doesn't exist."); }
             return category;
         }
 
         public Category getOrAddCategory(String categoryName, Function<String, Category> func) {
             return categories.computeIfAbsent(categoryName, s -> {
                 Category category = func.apply(s);
-                if (category.getFather() == null) {
-                    rootCategories.add(category);
-                }
+                if (category.getFather() == null) { rootCategories.add(category); }
                 return category;
             });
         }
 
         public void addCategory(Category category) {
             Category old = categories.put(category.getName(), category);
-            if (category.getFather() == null) {
-                rootCategories.add(category);
-            }
-            if (old != null) {
-                throw new RuntimeException("Category \"" + category.getName() + "\" already exists.");
-            }
+            if (category.getFather() == null) { rootCategories.add(category); }
+            if (old != null) { throw new RuntimeException("Category \"" + category.getName() + "\" already exists."); }
         }
 
         public void addToCategory(String categoryName, EntityDictionaryEntry entry) {
@@ -331,9 +305,7 @@ public final class EntityClassificationManager {
         }
 
         public void dfsCategories(TreeNodeVisitor<Category> visitor) {
-            for (Category root : getRootCategories()) {
-                dfsCategoriesPrivate(root, 0, visitor);
-            }
+            for (Category root : getRootCategories()) { dfsCategoriesPrivate(root, 0, visitor); }
         }
 
         private void dfsCategoriesPrivate(Category root, int depth, TreeNodeVisitor<Category> visitor) {

@@ -57,33 +57,25 @@ public enum TagMap {
 
     private static Map<Integer, TagMap> createMapByValue() {
         HashMap<Integer, TagMap> res = new HashMap<>();
-        for (TagMap e : values()) {
-            res.put(e.id, e);
-        }
+        for (TagMap e : values()) { res.put(e.id, e); }
         return res;
     }
 
     private static Map<String, TagMap> createMapByClazz() {
         HashMap<String, TagMap> res = new HashMap<>();
-        for (TagMap e : values()) {
-            res.put(e.dataClass.getSimpleName(), e);
-        }
+        for (TagMap e : values()) { res.put(e.dataClass.getSimpleName(), e); }
         return res;
     }
 
     private static Map<String, TagMap> createMapByGetter() {
         HashMap<String, TagMap> res = new HashMap<>();
-        for (TagMap e : values()) {
-            if (e.getter != null) res.put(e.getter, e);
-        }
+        for (TagMap e : values()) { if (e.getter != null) res.put(e.getter, e); }
         return res;
     }
 
     private static Map<String, TagMap> createMapByPutter() {
         HashMap<String, TagMap> res = new HashMap<>();
-        for (TagMap e : values()) {
-            if (e.putter != null) res.put(e.putter, e);
-        }
+        for (TagMap e : values()) { if (e.putter != null) res.put(e.putter, e); }
         return res;
     }
 

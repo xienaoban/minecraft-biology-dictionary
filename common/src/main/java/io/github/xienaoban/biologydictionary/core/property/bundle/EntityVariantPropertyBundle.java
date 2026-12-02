@@ -123,9 +123,7 @@ public final class EntityVariantPropertyBundle {
                 } else if (CodecProperty.class.isAssignableFrom(creator.getReturnType())) {
                     @SuppressWarnings("all")
                     CodecProperty<Entity, Enum<?>> property = (CodecProperty<Entity, Enum<?>>) creator.invoke(null);
-                    if (property.getClazz().isEnum()) {
-                        return new CodecVariantHandler(property);
-                    }
+                    if (property.getClazz().isEnum()) { return new CodecVariantHandler(property); }
                 }
             } catch (Exception e) {
                 LOGGER.debug("Entity `{}` has no variant: {}", entity.getType().toString(), e.toString());

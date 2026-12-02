@@ -72,9 +72,7 @@ public final class Permissions {
     }
 
     public static void checkTargetPlayerLowerGameMode(Player player, Entity maybePlayer) {
-        if (maybePlayer instanceof Player target) {
-            checkTargetPlayerLowerGameMode(player, target);
-        }
+        if (maybePlayer instanceof Player target) { checkTargetPlayerLowerGameMode(player, target); }
     }
 
     public static void checkMobHasGoalAndStart(Mob entity, Class<? extends Goal> goalClass) {

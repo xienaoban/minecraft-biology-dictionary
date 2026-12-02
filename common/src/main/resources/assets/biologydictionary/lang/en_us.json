@@ -630,6 +630,7 @@
   "net.minecraft.world.entity.LivingEntity"                            : "LivingEntity",
   "net.minecraft.world.entity.Avatar"                                  : "Avatar",
   "net.minecraft.world.entity.decoration.Mannequin"                    : "Mannequin",
+  "net.minecraft.world.entity.player.Player"                           : "Player",
   "net.minecraft.world.entity.Mob"                                     : "Mob",
   "net.minecraft.world.entity.PathfinderMob"                           : "PathfinderMob",
   "net.minecraft.world.entity.AgeableMob"                              : "AgeableMob",
@@ -745,7 +746,6 @@
   "net.minecraft.world.entity.monster.MagmaCube"                       : "MagmaCube",
   "net.minecraft.world.entity.decoration.ArmorStand"                   : "ArmorStand",
 
-  "net.minecraft.core.TypedInstance"                                   : "TypedInstance",
   "net.minecraft.core.component.DataComponentGetter"                   : "DataComponentGetter",
   "net.minecraft.network.syncher.SyncedDataHolder"                     : "SyncedDataHolder",
   "net.minecraft.util.debug.DebugValueSource"                          : "DebugValueSource",

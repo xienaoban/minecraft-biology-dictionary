@@ -151,9 +151,7 @@ public final class VillagerScheduleWidget extends EntityPropertyStandardWidget<V
             for (int i = 0; i < timeline.length; ++i) {
                 TimelineEntry entry = timeline[i];
 
-                if (currTimeZero >= entry.time()) {
-                    currTimeIdxCurr = i;
-                }
+                if (currTimeZero >= entry.time()) { currTimeIdxCurr = i; }
 
                 float tl = renderTimelineEntry(ctx, t * scale, (entry.time() - t) * scale, activity);
                 if (tl > 0) {

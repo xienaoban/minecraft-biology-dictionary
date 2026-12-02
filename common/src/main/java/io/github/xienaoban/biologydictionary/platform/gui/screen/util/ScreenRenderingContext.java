@@ -514,9 +514,7 @@ public final class ScreenRenderingContext {
 
         for (ClientTooltipComponent clientTooltipComponent : list) {
             int m = clientTooltipComponent.getWidth(font);
-            if (m > width) {
-                width = m;
-            }
+            if (m > width) { width = m; }
             height += clientTooltipComponent.getHeight(font);
         }
 
@@ -552,9 +550,7 @@ public final class ScreenRenderingContext {
     private int clampTooltipTextPosition(int position, int contentSize, int screenSize) {
         int min = 0;
         int max = screenSize - contentSize;
-        if (max < min) {
-            return min;
-        }
+        if (max < min) { return min; }
         return Mth.clamp(position, min, max);
     }
 

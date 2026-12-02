@@ -134,9 +134,7 @@ public final class EntityPropertyWidgets {
     public static List<EntityPropertyWidget<?>> getWidgets(EntityProperties<?> properties) {
         Entity entity = properties.entity();
         List<Entry> entries = new ArrayList<>(16);
-        for (Class<? extends Entity> clazz : EntityUtils.topDown(entity)) {
-            entries.addAll(getEntries(clazz));
-        }
+        for (Class<? extends Entity> clazz : EntityUtils.topDown(entity)) { entries.addAll(getEntries(clazz)); }
         entries.sort(Entry.CMP);
 
         Map<Class<?>, EntityPropertyWidget<?>> present = new LinkedHashMap<>(entries.size());
@@ -215,9 +213,7 @@ public final class EntityPropertyWidgets {
             Class<? extends EntityPropertyWidget<?>> widgetClazz) {
         for (Map.Entry<Class<? extends Entity>, List<Entry>> registered : registry.entrySet()) {
             for (Entry entry : registered.getValue()) {
-                if (entry.clazz() == widgetClazz) {
-                    return registered.getKey();
-                }
+                if (entry.clazz() == widgetClazz) { return registered.getKey(); }
             }
         }
         throw new IllegalStateException(

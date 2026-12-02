@@ -630,6 +630,7 @@
   "net.minecraft.world.entity.LivingEntity"                            : "活体",
   "net.minecraft.world.entity.Avatar"                                  : "化身",
   "net.minecraft.world.entity.decoration.Mannequin"                    : "人体模型",
+  "net.minecraft.world.entity.player.Player"                           : "玩家",
   "net.minecraft.world.entity.Mob"                                     : "生物",
   "net.minecraft.world.entity.PathfinderMob"                           : "可寻路生物",
   "net.minecraft.world.entity.AgeableMob"                              : "可成长生物",
@@ -745,7 +746,6 @@
   "net.minecraft.world.entity.monster.MagmaCube"                       : "岩浆怪",
   "net.minecraft.world.entity.decoration.ArmorStand"                   : "盔甲架",
 
-  "net.minecraft.core.TypedInstance"                                   : "类型实例",
   "net.minecraft.core.component.DataComponentGetter"                   : "数据组件获取器",
   "net.minecraft.network.syncher.SyncedDataHolder"                     : "同步数据持有者",
   "net.minecraft.util.debug.DebugValueSource"                          : "调试值来源",
