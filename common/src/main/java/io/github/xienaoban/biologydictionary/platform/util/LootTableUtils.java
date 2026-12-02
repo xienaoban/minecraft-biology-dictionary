@@ -163,9 +163,7 @@ public final class LootTableUtils {
     private static float calculatePoolWeight(LootPool pool) {
         float totalWeight = 0f;
         for (LootPoolEntryContainer entry : getEntries(pool)) {
-            if (entry instanceof LootPoolSingletonContainer singleton) {
-                totalWeight += getWeight(singleton);
-            }
+            if (entry instanceof LootPoolSingletonContainer singleton) { totalWeight += getWeight(singleton); }
         }
         return totalWeight;
     }
@@ -174,9 +172,7 @@ public final class LootTableUtils {
      * Parse a single loot entry container and return LootEntry objects.
      */
     private static List<LootEntry> parseLootPoolEntryContainer(LootPoolEntryContainer entry, LivingEntity entity, float baseChance, List<ResourceLocation> inheritedConditions, int depth) {
-        if (depth > MAX_RECURSION_DEPTH) {
-            return List.of();
-        }
+        if (depth > MAX_RECURSION_DEPTH) { return List.of(); }
 
         // Get entry-level conditions
         LootItemCondition[] entryConditions = getConditions(entry);
@@ -385,9 +381,7 @@ public final class LootTableUtils {
 
             // Save conditions
             ListTag conditionsList = new ListTag();
-            for (ResourceLocation condition : conditions) {
-                conditionsList.add(IdentifierUtils.toNbt(condition));
-            }
+            for (ResourceLocation condition : conditions) { conditionsList.add(IdentifierUtils.toNbt(condition)); }
             NbtUtils.put(nbt, "conditions", conditionsList);
 
             return nbt;

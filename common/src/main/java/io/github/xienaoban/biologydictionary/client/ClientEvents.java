@@ -26,9 +26,7 @@ public final class ClientEvents {
         ClientWorldSession.init();
         BiologyDictionaryClient.printPendingTextBoxLogs();
         // Only request server configs from remote servers, not local servers.
-        if (!ClientUtils.isLocalServer(client)) {
-            ClientNetManager.requestServerConfigs();
-        }
+        if (!ClientUtils.isLocalServer(client)) { ClientNetManager.requestServerConfigs(); }
     });
 
     @PlatformEntry
@@ -43,23 +41,15 @@ public final class ClientEvents {
 
     @PlatformEntry
     public static final List<ClientListener> END_TICK = List.of(client -> {
-        if (!client.isPaused()) {
-            BiologyDictionaryClient.tick();
-        }
+        if (!client.isPaused()) { BiologyDictionaryClient.tick(); }
         while (KeyMappings.OPEN_HANDBOOK.consumeClick()) {
-            if (client.player != null) {
-                BiologyDictionaryEvent.openBookScreen(client);
-            }
+            if (client.player != null) { BiologyDictionaryEvent.openBookScreen(client); }
         }
         while (KeyMappings.STEAL_INVENTORY.consumeClick()) {
-            if (client.player != null) {
-                BiologyDictionaryEvent.stealInventoryFromCrosshair(client);
-            }
+            if (client.player != null) { BiologyDictionaryEvent.stealInventoryFromCrosshair(client); }
         }
         ClientWorldSession cws = ClientWorldSession.get();
-        if (cws != null) {
-            cws.tick();
-        }
+        if (cws != null) { cws.tick(); }
     });
 
     private ClientEvents() {}

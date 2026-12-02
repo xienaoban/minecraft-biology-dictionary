@@ -42,9 +42,7 @@ public record RequestDiscoveryIncrementalPacket(int entityId, DiscoverySource so
 
         ServerPlayer player = ctx.player();
         Entity entity = EntityUtils.getLevel(player).getEntity(entityId);
-        if (entity == null) {
-            return;
-        }
+        if (entity == null) { return; }
         sws.getDiscoveryManager().onDiscoveryEvent(source, player, entity);
     }
 }

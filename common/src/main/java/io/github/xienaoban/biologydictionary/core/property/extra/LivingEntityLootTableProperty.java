@@ -48,22 +48,16 @@ public class LivingEntityLootTableProperty extends AbstractProperty<LivingEntity
 
         ListTag entries = nbt.getList(name(), Tag.TAG_COMPOUND);
         List<LootTableUtils.LootEntry> result = new ArrayList<>(entries.size());
-        for (Tag entry : entries) {
-            result.add(LootTableUtils.LootEntry.fromNbt((CompoundTag) entry));
-        }
+        for (Tag entry : entries) { result.add(LootTableUtils.LootEntry.fromNbt((CompoundTag) entry)); }
         setVal(result);
     }
 
     @Override
     public void writeTo(CompoundTag nbt) {
-        if (getVal() == null) {
-            return;
-        }
+        if (getVal() == null) { return; }
 
         ListTag entries = new ListTag();
-        for (LootTableUtils.LootEntry entry : getVal()) {
-            entries.add(entry.toNbt());
-        }
+        for (LootTableUtils.LootEntry entry : getVal()) { entries.add(entry.toNbt()); }
         nbt.put(name(), entries);
     }
 }

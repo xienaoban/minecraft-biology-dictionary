@@ -111,9 +111,7 @@ public final class ConfigsManager {
                 if (categoryField.isAnnotationPresent(ConfigCategory.class)) {
                     categoryField.setAccessible(true);
                     Object categoryObject = categoryField.get(INSTANCE);
-                    if (categoryObject instanceof Configs.PostLoader processor) {
-                        processor.postLoad();
-                    }
+                    if (categoryObject instanceof Configs.PostLoader processor) { processor.postLoad(); }
                     String fieldName = categoryField.getName();
                     Map<String, Object> categoryMap = saveConfigCategoryToMap(categoryObject);
                     data.put(fieldName, categoryMap);
@@ -180,14 +178,10 @@ public final class ConfigsManager {
     @ClientAndServer
     public static void onUpdated() {
         WorldSession ws = WorldSession.get();
-        if (ws != null) {
-            ws.onConfigsUpdate(getClient(), getServer());
-        }
+        if (ws != null) { ws.onConfigsUpdate(getClient(), getServer()); }
         if (DevUtils.isClient()) {
             ClientWorldSession cws = ClientWorldSession.get();
-            if (cws != null) {
-                cws.onConfigsUpdate(getClient(), getServer());
-            }
+            if (cws != null) { cws.onConfigsUpdate(getClient(), getServer()); }
         }
         ServerWorldSession sws = ServerWorldSession.get();
         if (sws != null) {
@@ -303,9 +297,7 @@ public final class ConfigsManager {
         try (StringReader reader = new StringReader(yamlString)) {
             Yaml yaml = createYamlForLoad();
             Map<?, ?> dataMap = yaml.load(reader);
-            if (dataMap == null) {
-                return false;
-            }
+            if (dataMap == null) { return false; }
             return loadConfigCategoryFromMap(dataMap, targetObject);
         } catch (Exception e) {
             LOGGER.error("Failed to deserialize config", e);
@@ -321,9 +313,7 @@ public final class ConfigsManager {
         return new Yaml(new Representer(options) {
             @Override
             protected Node representScalar(Tag tag, String value, DumperOptions.ScalarStyle style) {
-                if (Tag.STR.equals(tag)) {
-                    style = DumperOptions.ScalarStyle.DOUBLE_QUOTED;
-                }
+                if (Tag.STR.equals(tag)) { style = DumperOptions.ScalarStyle.DOUBLE_QUOTED; }
                 return super.representScalar(tag, value, style);
             }
 
@@ -361,9 +351,7 @@ public final class ConfigsManager {
         Map<String, Object> map = new LinkedHashMap<>();
         for (Field field : configObject.getClass().getDeclaredFields()) {
             // Skip transient fields like skillCosts (they're handled separately)
-            if (Modifier.isTransient(field.getModifiers())) {
-                continue;
-            }
+            if (Modifier.isTransient(field.getModifiers())) { continue; }
             if (field.isAnnotationPresent(ConfigEntry.class)) {
                 try {
                     field.setAccessible(true);
@@ -419,26 +407,18 @@ public final class ConfigsManager {
         }
 
         // Post-process after loading
-        if (configObject instanceof Configs.PostLoader processor) {
-            processor.postLoad();
-        }
+        if (configObject instanceof Configs.PostLoader processor) { processor.postLoad(); }
 
         return allGood;
     }
 
     private static Object clampConfigEntryValue(Field field, Class<?> fieldType, Object value) {
-        if (!field.isAnnotationPresent(ConfigEntry.class) || !(value instanceof Number number)) {
-            return value;
-        }
+        if (!field.isAnnotationPresent(ConfigEntry.class) || !(value instanceof Number number)) { return value; }
 
         ConfigEntry annotation = field.getAnnotation(ConfigEntry.class);
         double clamped = number.doubleValue();
-        if (annotation.min() != Double.MIN_VALUE && clamped < annotation.min()) {
-            clamped = annotation.min();
-        }
-        if (annotation.max() != Double.MAX_VALUE && clamped > annotation.max()) {
-            clamped = annotation.max();
-        }
+        if (annotation.min() != Double.MIN_VALUE && clamped < annotation.min()) { clamped = annotation.min(); }
+        if (annotation.max() != Double.MAX_VALUE && clamped > annotation.max()) { clamped = annotation.max(); }
         return Misc.convertNumber(clamped, fieldType);
     }
 

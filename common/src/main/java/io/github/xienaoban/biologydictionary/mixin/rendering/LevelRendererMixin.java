@@ -24,9 +24,7 @@ public abstract class LevelRendererMixin {
     @Inject(method = "shouldShowEntityOutlines", at = @At("HEAD"), cancellable = true)
     private void biologydictionary$injectShouldShowEntityOutlines(CallbackInfoReturnable<Boolean> cir) {
         ClientWorldSession cws = ClientWorldSession.get();
-        if (cws != null && cws.getHighlightManager().hasAnyHighlighted()) {
-            cir.setReturnValue(true);
-        }
+        if (cws != null && cws.getHighlightManager().hasAnyHighlighted()) { cir.setReturnValue(true); }
     }
 
     @ModifyExpressionValue(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;entitiesForRendering()Ljava/lang/Iterable;"))
@@ -57,17 +55,13 @@ public abstract class LevelRendererMixin {
 
     @ModifyExpressionValue(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;isOutsideBuildHeight(I)Z"))
     private boolean biologydictionary$modifyIsOutsideBuildHeight(boolean original) {
-        if (biologydictionary$shouldHighlightEntity) {
-            return true;
-        }
+        if (biologydictionary$shouldHighlightEntity) { return true; }
         return original;
     }
 
     @ModifyExpressionValue(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;shouldEntityAppearGlowing(Lnet/minecraft/world/entity/Entity;)Z"))
     private boolean biologydictionary$modifyShouldEntityAppearGlowing(boolean original) {
-        if (biologydictionary$shouldHighlightEntity) {
-            return true;
-        }
+        if (biologydictionary$shouldHighlightEntity) { return true; }
         return original;
     }
 }

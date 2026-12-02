@@ -75,17 +75,13 @@ public final class Misc {
 
                         int idx = res.idx();
                         Type type = supP.getActualTypeArguments()[idx];
-                        if (type instanceof Class<?> clazz) {
-                            return ResOrIdx.of(clazz);
-                        }
+                        if (type instanceof Class<?> clazz) { return ResOrIdx.of(clazz); }
 
                         String name = type.getTypeName();
                         int i = -1;
                         for (var param : curr.getTypeParameters()) {
                             ++i;
-                            if (name.equals(param.getName())) {
-                                return ResOrIdx.of(i);
-                            }
+                            if (name.equals(param.getName())) { return ResOrIdx.of(i); }
                         }
                         throw new RuntimeException("Generic type not match: "
                                 + Arrays.toString(curr.getTypeParameters()) + " vs "
@@ -125,8 +121,6 @@ public final class Misc {
     }
 
     public static void doOnce(Runnable runnable) {
-        if (onceMap.add(runnable.getClass())) {
-            runnable.run();
-        }
+        if (onceMap.add(runnable.getClass())) { runnable.run(); }
     }
 }

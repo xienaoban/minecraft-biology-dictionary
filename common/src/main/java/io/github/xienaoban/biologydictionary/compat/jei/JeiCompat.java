@@ -92,9 +92,7 @@ public class JeiCompat implements IModPlugin {
      */
     private static String getSubtypeKey(List<NbtItemVariant> variants, ItemStack stack) {
         for (NbtItemVariant variant : variants) {
-            if (variant.tester().test(stack)) {
-                return variant.subtypeKey();
-            }
+            if (variant.tester().test(stack)) { return variant.subtypeKey(); }
         }
         return null;
     }
@@ -116,9 +114,7 @@ public class JeiCompat implements IModPlugin {
     public void registerIngredientAliases(IIngredientAliasRegistration registration) {
         NBT_ITEM_VARIANTS.values().stream().flatMap(List::stream).forEach(variant -> {
             ItemStack stack = variant.stackFactory().get();
-            for (String alias : variant.aliases()) {
-                registration.addAlias(stack, alias);
-            }
+            for (String alias : variant.aliases()) { registration.addAlias(stack, alias); }
         });
     }
 }

@@ -29,13 +29,9 @@ public final class ServerEntityOverviewManager {
      * @return false if the player has no permission to open the overview.
      */
     public static boolean send(ServerPlayer player, EntityType<?> entityType, boolean openScreen) {
-        if (!canOpen(player, entityType)) {
-            return false;
-        }
+        if (!canOpen(player, entityType)) { return false; }
         WorldSession ws = WorldSession.get();
-        if (ws == null) {
-            return false;
-        }
+        if (ws == null) { return false; }
         EntityOverviewCache.CacheEntry cached = ws.getEntityOverviewCache()
                 .getOrCreate(entityType, PlayerUtils.getServerLevel(player));
         ServerNetManager.sendEntityOverview(player, new SendEntityOverviewPacket(

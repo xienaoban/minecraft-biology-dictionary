@@ -71,9 +71,7 @@ public final class DevUtils {
             String s2 = getter.apply(t2);
             boolean isVanilla1 = isVanillaClass(s1);
             boolean isVanilla2 = isVanillaClass(s2);
-            if (isVanilla1 == isVanilla2) {
-                return s1.compareTo(s2);
-            }
+            if (isVanilla1 == isVanilla2) { return s1.compareTo(s2); }
             return isVanilla1 ? -1 : 1;
         };
     }
@@ -88,9 +86,7 @@ public final class DevUtils {
             ResourceLocation id2 = getter.apply(t2);
             boolean isVanilla1 = isVanilaResourceLocation(id1);
             boolean isVanilla2 = isVanilaResourceLocation(id2);
-            if (isVanilla1 == isVanilla2) {
-                return id1.getPath().compareTo(id2.getPath());
-            }
+            if (isVanilla1 == isVanilla2) { return id1.getPath().compareTo(id2.getPath()); }
             return isVanilla1 ? -1 : 1;
         };
     }

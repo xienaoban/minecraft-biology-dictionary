@@ -26,8 +26,6 @@ public final class ScaleRAII implements AutoCloseable {
 
     @Override
     public void close() {
-        if (poseStack != null) {
-            poseStack.popPose();
-        }
+        if (poseStack != null) { poseStack.popPose(); }
     }
 }

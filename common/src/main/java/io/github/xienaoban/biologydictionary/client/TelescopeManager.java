@@ -66,9 +66,7 @@ public final class TelescopeManager {
                 && PlayerUtils.isWithinRangeAndUnobstructed(player, entityHit.getEntity(), range)) {
             target = entityHit.getEntity();
             // Blacklisted entities are treated as no target: no progress, no animation.
-            if (EntityManager.isEntityTypeBlacklisted(EntityUtils.getEntityType(target))) {
-                target = null;
-            }
+            if (EntityManager.isEntityTypeBlacklisted(EntityUtils.getEntityType(target))) { target = null; }
         }
 
         // New target interrupts the completed display
@@ -83,9 +81,7 @@ public final class TelescopeManager {
         ClientDiscoveryCacheManager dcm = cws.getDiscoveryCacheManager();
 
         if (target == null) {
-            if (lastScopingEntity != null) {
-                discoveryProgress = 0;
-            }
+            if (lastScopingEntity != null) { discoveryProgress = 0; }
         } else if (target != lastScopingEntity) {
             discoveryProgress = 0;
             lastScopingEntity = target;

@@ -182,9 +182,7 @@ public final class SkillCost {
     }
 
     private void checkCommon(Player player) throws NoPermissionException {
-        if (banned) {
-            throw new NoPermissionException(TextUtils.translate(Lang.TEXT_SKILL_BANNED), "Skill is banned");
-        }
+        if (banned) { throw new NoPermissionException(TextUtils.translate(Lang.TEXT_SKILL_BANNED), "Skill is banned"); }
         if (creativeOnly && !PlayerUtils.isCreative(player)) {
             throw new NoPermissionException(TextUtils.translate(Lang.TEXT_ONLY_IN_CREATIVE_MODE),
                     "Skill only available in creative mode");
@@ -260,18 +258,10 @@ public final class SkillCost {
     // ==================== Serialization ====================
 
     public void serverRefund(ServerPlayer player) {
-        if (experiencePoints != 0) {
-            PlayerUtils.giveExperiencePoints(player, experiencePoints);
-        }
-        if (experienceLevels != 0) {
-            PlayerUtils.giveExperienceLevels(player, experienceLevels);
-        }
-        if (health != 0) {
-            EntityUtils.heal(player, health);
-        }
-        if (satiety != 0) {
-            PlayerUtils.restoreSatiety(player, satiety);
-        }
+        if (experiencePoints != 0) { PlayerUtils.giveExperiencePoints(player, experiencePoints); }
+        if (experienceLevels != 0) { PlayerUtils.giveExperienceLevels(player, experienceLevels); }
+        if (health != 0) { EntityUtils.heal(player, health); }
+        if (satiety != 0) { PlayerUtils.restoreSatiety(player, satiety); }
 
         for (ItemCost item : items) {
             ItemStack stack = item.toStack();
@@ -291,9 +281,7 @@ public final class SkillCost {
         if (satiety != 0) { map.put("satiety", satiety); }
         if (!items.isEmpty()) {
             List<Map<String, Object>> itemsList = new ArrayList<>();
-            for (ItemCost item : items) {
-                itemsList.add(item.toMap());
-            }
+            for (ItemCost item : items) { itemsList.add(item.toMap()); }
             map.put("items", itemsList);
         }
         return map;
@@ -313,9 +301,7 @@ public final class SkillCost {
         if (map.containsKey("items")) {
             List<Map<String, Object>> itemsData = Misc.cast(map.get("items"));
             itemsList = new ArrayList<>();
-            for (Map<String, Object> itemData : itemsData) {
-                itemsList.add(ItemCost.fromMap(itemData));
-            }
+            for (Map<String, Object> itemData : itemsData) { itemsList.add(ItemCost.fromMap(itemData)); }
         }
 
         return new SkillCost(banned, creativeOnly, expPoints, expLevels, expPointReq,
@@ -343,18 +329,10 @@ public final class SkillCost {
         if (experiencePointRequired > 0) {
             res.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_POINT_REQUIRED, experiencePointRequired));
         }
-        if (experiencePoints > 0) {
-            res.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_POINTS_COST, experiencePoints));
-        }
-        if (experienceLevels > 0) {
-            res.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_LEVELS_COST, experienceLevels));
-        }
-        if (health > 0) {
-            res.add(TextUtils.translate(Lang.TEXT_HEALTH_COST, health));
-        }
-        if (satiety > 0) {
-            res.add(TextUtils.translate(Lang.TEXT_SATIETY_COST, satiety));
-        }
+        if (experiencePoints > 0) { res.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_POINTS_COST, experiencePoints)); }
+        if (experienceLevels > 0) { res.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_LEVELS_COST, experienceLevels)); }
+        if (health > 0) { res.add(TextUtils.translate(Lang.TEXT_HEALTH_COST, health)); }
+        if (satiety > 0) { res.add(TextUtils.translate(Lang.TEXT_SATIETY_COST, satiety)); }
         if (!items.isEmpty()) {
             List<MutableComponent> itemList = items.stream()
                     .map(item -> {
@@ -380,9 +358,7 @@ public final class SkillCost {
     public record ItemCost(Item item, int count) {
         public ItemCost {
             Objects.requireNonNull(item, "item");
-            if (count <= 0) {
-                throw new IllegalArgumentException("Item cost count must be positive: " + count);
-            }
+            if (count <= 0) { throw new IllegalArgumentException("Item cost count must be positive: " + count); }
         }
 
         public static ItemCost fromMap(Map<String, Object> map) {
@@ -390,18 +366,14 @@ public final class SkillCost {
             int count = ((Number) map.getOrDefault("count", 1)).intValue();
             ResourceLocation id = IdentifierUtils.fromString(itemId);
             Item item = BuiltInRegistries.ITEM.get(id);
-            if (item == null) {
-                throw new IllegalArgumentException("Unknown item: " + itemId);
-            }
+            if (item == null) { throw new IllegalArgumentException("Unknown item: " + itemId); }
             return new ItemCost(item, count);
         }
 
         public Map<String, Object> toMap() {
             Map<String, Object> map = new LinkedHashMap<>();
             map.put("item", IdentifierUtils.toString(BuiltInRegistries.ITEM.getKey(item)));
-            if (count > 1) {
-                map.put("count", count);
-            }
+            if (count > 1) { map.put("count", count); }
             return map;
         }
 

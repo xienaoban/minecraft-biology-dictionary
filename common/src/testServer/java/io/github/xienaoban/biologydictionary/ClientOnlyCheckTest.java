@@ -24,9 +24,7 @@ public class ClientOnlyCheckTest {
                 helper.succeed();
             } else {
                 StringBuilder sb = new StringBuilder("@ClientOnly check FAILED (" + violations.size() + " violations):\n");
-                for (String v : violations) {
-                    sb.append("  ").append(v).append("\n");
-                }
+                for (String v : violations) { sb.append("  ").append(v).append("\n"); }
                 helper.fail(sb.toString());
             }
         } catch (Throwable e) {
@@ -173,17 +171,13 @@ final class ClientOnlyCheck {
             public void visit(int version, int access, String name, String signature, String superName, String[] interfaces) {
                 internalName[0] = name;
                 if (superName != null) classRefs.add(superName);
-                if (interfaces != null) {
-                    for (String iface : interfaces) classRefs.add(iface);
-                }
+                if (interfaces != null) { for (String iface : interfaces) classRefs.add(iface); }
                 super.visit(version, access, name, signature, superName, interfaces);
             }
 
             @Override
             public AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                if (CLIENT_ONLY_DESC.equals(descriptor)) {
-                    isClientOnly[0] = true;
-                }
+                if (CLIENT_ONLY_DESC.equals(descriptor)) { isClientOnly[0] = true; }
                 return super.visitAnnotation(descriptor, visible);
             }
 
@@ -322,9 +316,7 @@ final class ClientOnlyCheck {
     private static void extractRefsFromDescriptor(String descriptor, Set<String> refs) {
         Type type = Type.getType(descriptor);
         if (type.getSort() == Type.METHOD) {
-            for (Type t : type.getArgumentTypes()) {
-                collectTypeRefs(t, refs);
-            }
+            for (Type t : type.getArgumentTypes()) { collectTypeRefs(t, refs); }
             collectTypeRefs(type.getReturnType(), refs);
         } else {
             collectTypeRefs(type, refs);

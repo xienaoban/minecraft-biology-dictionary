@@ -43,9 +43,7 @@ public final class MobTemptProperty extends ItemStackListProperty<Mob> {
 
     private static List<ItemStack> getTemptItems(Mob entity) {
         List<Predicate<ItemStack>> predicates = getPredicates(entity);
-        if (predicates.isEmpty()) {
-            return Collections.emptyList();
-        }
+        if (predicates.isEmpty()) { return Collections.emptyList(); }
         List<ItemStack> res = new ArrayList<>();
         for (Item item : BuiltInRegistries.ITEM) {
             ItemStack itemStack = new ItemStack(item);

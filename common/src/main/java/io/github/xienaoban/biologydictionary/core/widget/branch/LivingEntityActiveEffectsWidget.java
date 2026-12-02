@@ -46,14 +46,10 @@ public final class LivingEntityActiveEffectsWidget extends EntityPropertyStandar
     protected void onTick(int ticks) {
         super.onTick(ticks);
         List<MobEffectInstance> effects = activeEffectsProperty.getVal();
-        if (effects == null || effects.isEmpty()) {
-            return;
-        }
+        if (effects == null || effects.isEmpty()) { return; }
         for (MobEffectInstance effect : effects) {
             int duration = effect.getDuration();
-            if (duration > 0) {
-                ((MobEffectInstanceIMixin) effect).biologydictionary$setDuration(duration - 1);
-            }
+            if (duration > 0) { ((MobEffectInstanceIMixin) effect).biologydictionary$setDuration(duration - 1); }
         }
     }
 
@@ -108,9 +104,7 @@ public final class LivingEntityActiveEffectsWidget extends EntityPropertyStandar
         protected void onRender(ScreenRenderingContext ctx) {
             Component text = null;
             List<MobEffectInstance> effects = activeEffectsProperty.getVal();
-            if (effects == null || effects.isEmpty()) {
-                text = TextUtils.translate(Lang.TEXT_EMPTY_WITH_BRACKETS);
-            }
+            if (effects == null || effects.isEmpty()) { text = TextUtils.translate(Lang.TEXT_EMPTY_WITH_BRACKETS); }
             super.onRender(ctx);
             if (text != null) {
                 renderInnerText(ctx, text, Colors.GRAY_FOR_TEXT_EMPTY);

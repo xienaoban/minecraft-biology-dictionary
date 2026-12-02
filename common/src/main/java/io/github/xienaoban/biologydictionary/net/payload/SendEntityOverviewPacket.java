@@ -39,13 +39,9 @@ public record SendEntityOverviewPacket(String entityTypeId, boolean hasData, Com
     public void clientReceive(ClientNetApi.Context ctx) {
         @ClientOnly final class CO { static void receive(SendEntityOverviewPacket packet) {
             WorldSession ws = WorldSession.get();
-            if (ws == null || ClientWorldSession.get() == null) {
-                return;
-            }
+            if (ws == null || ClientWorldSession.get() == null) { return; }
             EntityType<?> entityType = EntityUtils.getEntityType(packet.entityTypeId());
-            if (entityType == null) {
-                return;
-            }
+            if (entityType == null) { return; }
 
             if (packet.hasData()) {
                 ws.getEntityOverviewCache().put(entityType,
@@ -58,9 +54,7 @@ public record SendEntityOverviewPacket(String entityTypeId, boolean hasData, Com
 
             if (packet.openScreen()) {
                 EntityManager.EntityDictionaryEntry entry = ws.getEntityManager().getEntityEntry(entityType);
-                if (entry == null || !BdEntityOverviewScreen.canOpen(entry)) {
-                    return;
-                }
+                if (entry == null || !BdEntityOverviewScreen.canOpen(entry)) { return; }
                 BdEntityOverviewScreen screen = new BdEntityOverviewScreen(entry);
                 ClientUtils.setScreen(screen);
                 screen.initOrRequestProperties();

@@ -25,9 +25,7 @@ public final class ClientEventRegistrar {
         // }
         for (ClientEvents.ClientListener listener : ClientEvents.END_TICK) {
             MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
-                if (event.phase == TickEvent.Phase.END) {
-                    listener.run(ClientUtils.getClient());
-                }
+                if (event.phase == TickEvent.Phase.END) { listener.run(ClientUtils.getClient()); }
             });
         }
     }

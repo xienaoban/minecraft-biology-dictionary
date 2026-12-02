@@ -456,9 +456,7 @@ public final class ScreenRenderingContext {
 
             for (ClientTooltipComponent clientTooltipComponent : list) {
                 int m = clientTooltipComponent.getWidth(font);
-                if (m > width) {
-                    width = m;
-                }
+                if (m > width) { width = m; }
                 height += clientTooltipComponent.getHeight();
             }
 
@@ -499,9 +497,7 @@ public final class ScreenRenderingContext {
     private int clampTooltipTextPosition(int position, int contentSize, int screenSize) {
         int min = 0;
         int max = screenSize - contentSize;
-        if (max < min) {
-            return min;
-        }
+        if (max < min) { return min; }
         return Mth.clamp(position, min, max);
     }
 
@@ -550,9 +546,7 @@ public final class ScreenRenderingContext {
                                            boolean tileX, boolean tileY) {
         int sourceWidth = textureRight - textureLeft;
         int sourceHeight = textureBottom - textureTop;
-        if (sourceWidth <= 0 || sourceHeight <= 0 || right <= left || bottom <= top) {
-            return;
-        }
+        if (sourceWidth <= 0 || sourceHeight <= 0 || right <= left || bottom <= top) { return; }
         if (!tileX && !tileY) {
             renderTexture(texture, textureLeft, textureTop, textureRight, textureBottom, z, left, top, right, bottom);
             return;

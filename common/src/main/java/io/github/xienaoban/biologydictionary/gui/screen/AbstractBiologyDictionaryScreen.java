@@ -88,9 +88,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
 
     private void check() {
         WorldSession ws = WorldSession.get();
-        if (ws == null) {
-            throw new IllegalStateException("WorldSession failed to initialize!");
-        }
+        if (ws == null) { throw new IllegalStateException("WorldSession failed to initialize!"); }
         if (ClientWorldSession.get() == null) {
             throw new IllegalStateException("ClientWorldSession failed to initialize!");
         }
@@ -100,9 +98,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
     @Override
     protected void resize() {
         super.resize();
-        if (client != minecraft) {
-            throw new AssertionError("this.minecraft != super.minecraft");
-        }
+        if (client != minecraft) { throw new AssertionError("this.minecraft != super.minecraft"); }
 
         // Sync entity kill data manually.
         player.connection.send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
@@ -126,9 +122,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
                 (width + BOOK_TEXTURE_WIDTH) / 2F, (height + BOOK_TEXTURE_HEIGHT) / 2F + BOOK_TOP_OFFSET);
         renderTitle(ctx, title);
 
-        if (BiologyDictionaryClient.isDebugMode()) {
-            renderDebug(ctx);
-        }
+        if (BiologyDictionaryClient.isDebugMode()) { renderDebug(ctx); }
 
         // invoke it finally
         super.render(ctx);
@@ -157,12 +151,8 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
                     pageTop(height) + i * (box.getHeight() + 4));
         }
 
-        if (currLeftPage != null) {
-            currLeftPage.getBox().setPosition(leftPageLeft(width), pageTop(height));
-        }
-        if (currRightPage != null) {
-            currRightPage.getBox().setPosition(rightPageLeft(width), pageTop(height));
-        }
+        if (currLeftPage != null) { currLeftPage.getBox().setPosition(leftPageLeft(width), pageTop(height)); }
+        if (currRightPage != null) { currRightPage.getBox().setPosition(rightPageLeft(width), pageTop(height)); }
 
         leftPageNum.getBox().setPosition(leftPageLeft(width) + (Page.PAGE_WIDTH - PageNum.WIDTH) / 2F,
                 pageTop(height) + Page.PAGE_HEIGHT + 6);
@@ -276,9 +266,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
         bookmarks[idx] = bookmark;
         bookmark.setIdx(idx);
         bookmark.setParent(getRootScreenElement());
-        if (old != null) {
-            old.setParent(null);
-        }
+        if (old != null) { old.setParent(null); }
         return old;
     }
 
@@ -323,9 +311,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
     }
 
     public Page getPageOrNull(int pageIndex) {
-        if (pageIndex < pages.size()) {
-            return pages.get(pageIndex);
-        }
+        if (pageIndex < pages.size()) { return pages.get(pageIndex); }
         return null;
     }
 
@@ -347,9 +333,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
     }
 
     public Page getOrAddPage(int pageIndex) {
-        while (pageIndex >= pages.size()) {
-            pages.add(new Page());
-        }
+        while (pageIndex >= pages.size()) { pages.add(new Page()); }
         updateCurrPages();
         return pages.get(pageIndex);
     }
@@ -367,12 +351,8 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
 
     private Page updatePage(Page oldPage, Page newPage) {
         if (oldPage != newPage) {
-            if (oldPage != null) {
-                oldPage.setParent(null);
-            }
-            if (newPage != null) {
-                newPage.setParent(getRootScreenElement());
-            }
+            if (oldPage != null) { oldPage.setParent(null); }
+            if (newPage != null) { newPage.setParent(getRootScreenElement()); }
         }
         return newPage;
     }

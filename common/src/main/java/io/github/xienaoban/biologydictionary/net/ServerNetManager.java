@@ -25,17 +25,13 @@ public final class ServerNetManager {
     }
 
     public static void sendManifest(ServerPlayer player) {
-        if (!ServerNetApi.canSend(player, ServerManifestPacket.class)) {
-            return;
-        }
+        if (!ServerNetApi.canSend(player, ServerManifestPacket.class)) { return; }
         ServerNetApi.send(player, new ServerManifestPacket(ManifestUtils.build()));
     }
 
     public static void sendDiscoveryIncremental(ServerPlayer player, Entity entity, EntityType<?> entityType,
                                                 DiscoveryRecord record) {
-        if (!ServerNetApi.canSend(player, SendDiscoveryIncrementalPacket.class)) {
-            return;
-        }
+        if (!ServerNetApi.canSend(player, SendDiscoveryIncrementalPacket.class)) { return; }
         ServerNetApi.send(player, new SendDiscoveryIncrementalPacket(EntityUtils.getId(entity), entityType, record));
     }
 
@@ -44,9 +40,7 @@ public final class ServerNetManager {
     }
 
     public static void replyServerConfigs(ServerPlayer player, String serverConfigsYaml) {
-        if (!ServerNetApi.canSend(player, ReplyServerConfigsPacket.class)) {
-            return;
-        }
+        if (!ServerNetApi.canSend(player, ReplyServerConfigsPacket.class)) { return; }
         ServerNetApi.send(player, new ReplyServerConfigsPacket(serverConfigsYaml));
     }
 
@@ -67,8 +61,6 @@ public final class ServerNetManager {
     }
 
     public static void replyPlayerNames(ServerPlayer player, Map<UUID, String> names) {
-        if (!names.isEmpty()) {
-            ServerNetApi.send(player, new ReplyPlayerNamesPacket(names));
-        }
+        if (!names.isEmpty()) { ServerNetApi.send(player, new ReplyPlayerNamesPacket(names)); }
     }
 }

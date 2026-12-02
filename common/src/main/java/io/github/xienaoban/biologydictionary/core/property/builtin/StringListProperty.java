@@ -18,9 +18,7 @@ public class StringListProperty<E extends Entity> extends AbstractProperty<E, Ar
         if (nbt.contains(name(), Tag.TAG_LIST)) {
             ListTag nbtList = nbt.getList(name(), Tag.TAG_STRING);
             ArrayList<String> list = new ArrayList<>();
-            for (int i = 0; i < nbtList.size(); i++) {
-                list.add(nbtList.getString(i));
-            }
+            for (int i = 0; i < nbtList.size(); i++) { list.add(nbtList.getString(i)); }
             setVal(list);
         } else {
             setVal(null);
@@ -31,9 +29,7 @@ public class StringListProperty<E extends Entity> extends AbstractProperty<E, Ar
     public void writeTo(CompoundTag nbt) {
         if (getVal() != null) {
             ListTag nbtList = new ListTag();
-            for (var e : getVal()) {
-                nbtList.add(StringTag.valueOf(e));
-            }
+            for (var e : getVal()) { nbtList.add(StringTag.valueOf(e)); }
             nbt.put(name(), nbtList);
         } else {
             nbt.put(name(), new CompoundTag());

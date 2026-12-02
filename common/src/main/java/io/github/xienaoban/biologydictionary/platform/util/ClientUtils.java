@@ -128,16 +128,12 @@ public final class ClientUtils {
 
     public static void sendTextBoxMessage(Component text) {
         LocalPlayer player = getClientPlayer();
-        if (player != null) {
-            player.displayClientMessage(text, false);
-        }
+        if (player != null) { player.displayClientMessage(text, false); }
     }
 
     public static void sendCenteredMessage(Component text) {
         LocalPlayer player = getClientPlayer();
-        if (player != null) {
-            PlayerUtils.showClientCenteredMessage(player, text);
-        }
+        if (player != null) { PlayerUtils.showClientCenteredMessage(player, text); }
     }
 
     public static void addToast(Toast toast) {
@@ -180,9 +176,7 @@ public final class ClientUtils {
             if ("data".equals(node.getName())) {
                 // Check if "get" exists as a child of "data"
                 for (var child : node.getChildren()) {
-                    if ("get".equals(child.getName())) {
-                        return true;
-                    }
+                    if ("get".equals(child.getName())) { return true; }
                 }
                 return false;
             }

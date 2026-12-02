@@ -99,22 +99,16 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
                     allNbts.put(entityClazz, collector);
                 } else if (line.startsWith(" - !")) {
                     Matcher matcher = patternBad.matcher(line);
-                    if (!matcher.find()) {
-                        throw new RuntimeException("Matcher not found!");
-                    }
+                    if (!matcher.find()) { throw new RuntimeException("Matcher not found!"); }
                     String nbtName = matcher.group(1);
                     Map<NbtTagInfo, NbtTagInfo> map = new HashMap<>();
                     Matcher matcher2 = NbtTagInfo.DE_PATTERN.matcher(matcher.group(2));
                     NbtTagInfo tag;
-                    while ((tag = NbtTagInfo.deserialize(matcher2)) != null) {
-                        map.put(tag, tag);
-                    }
+                    while ((tag = NbtTagInfo.deserialize(matcher2)) != null) { map.put(tag, tag); }
                     Objects.requireNonNull(collector).conflicts.put(nbtName, map);
                 } else if (line.startsWith(" - ")) {
                     Matcher matcher = patternGood.matcher(line);
-                    if (!matcher.find()) {
-                        throw new RuntimeException("Matcher not found!");
-                    }
+                    if (!matcher.find()) { throw new RuntimeException("Matcher not found!"); }
                     String nbtName = matcher.group(1);
                     Matcher matcher2 = NbtTagInfo.DE_PATTERN.matcher(matcher.group(2));
                     Objects.requireNonNull(collector).nbtTags.put(nbtName, NbtTagInfo.deserialize(matcher2));
@@ -378,9 +372,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
         private static final Pattern DE_PATTERN = Pattern.compile(DE_REGEX);
 
         private static NbtTagInfo deserialize(Matcher matcher) {
-            if (!matcher.find()) {
-                return null;
-            }
+            if (!matcher.find()) { return null; }
             String t = matcher.group(1);
             boolean isList = t.startsWith("[") && t.endsWith("]");
             TagMap type = TagMap.valueOf(isList ? t.substring(1, t.length() - 1) : t);
@@ -398,9 +390,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
         }
 
         public boolean isMorePreciseThan(NbtTagInfo that) {
-            if (this.list == that.list) {
-                return this.type.isMorePreciseThan(that.type);
-            }
+            if (this.list == that.list) { return this.type.isMorePreciseThan(that.type); }
             return !that.list && that.type == TagMap.ANY;
         }
 
@@ -434,9 +424,7 @@ public class NbtTagCollector extends AbstractVisitorWrapper<Void> {
         public int compareTo(NbtTagCollector.NbtTagInfo that) {
             int c = Integer.compare(this.type.getId(), that.type.getId());
             if (c == 0) {
-                if (this.list == that.list) {
-                    return 0;
-                }
+                if (this.list == that.list) { return 0; }
                 return this.list ? 1 : -1;
             }
             return c;

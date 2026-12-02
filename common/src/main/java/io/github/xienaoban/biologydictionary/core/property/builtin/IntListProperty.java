@@ -18,9 +18,7 @@ public class IntListProperty<E extends Entity> extends AbstractProperty<E, Array
         if (nbt.contains(name(), Tag.TAG_LIST)) {
             ListTag listTag = nbt.getList(name(), Tag.TAG_INT);
             ArrayList<Integer> list = new ArrayList<>();
-            for (int i = 0; i < listTag.size(); i++) {
-                list.add(listTag.getInt(i));
-            }
+            for (int i = 0; i < listTag.size(); i++) { list.add(listTag.getInt(i)); }
             setVal(list);
         } else {
             setVal(null);
@@ -31,9 +29,7 @@ public class IntListProperty<E extends Entity> extends AbstractProperty<E, Array
     public void writeTo(CompoundTag nbt) {
         if (getVal() != null) {
             ListTag listTag = new ListTag();
-            for (var e : getVal()) {
-                listTag.add(IntTag.valueOf(e));
-            }
+            for (var e : getVal()) { listTag.add(IntTag.valueOf(e)); }
             nbt.put(name(), listTag);
         } else {
             nbt.put(name(), new CompoundTag());
