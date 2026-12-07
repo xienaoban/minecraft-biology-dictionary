@@ -69,9 +69,7 @@ public class DiscoveryToast implements Toast {
         // ToastComponent does not bind one for us, so the background has to bind its own.
         RenderSystem.setShaderTexture(0, BACKGROUND_TEXTURE);
         GuiComponent.blit(poseStack, 0, 0, 0, 0, width(), height(), width(), height());
-        if (eggStack != null) {
-            ClientUtils.getClient().getItemRenderer().renderGuiItem(eggStack, 8, 8);
-        }
+        if (eggStack != null) { ClientUtils.getClient().getItemRenderer().renderGuiItem(eggStack, 8, 8); }
         Font font = ClientUtils.getClient().font;
         font.draw(poseStack, title, 30, 7, -256);
         font.draw(poseStack, entityName, 30, 18, -1);

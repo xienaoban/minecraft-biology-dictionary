@@ -29,9 +29,7 @@ public final class NbtUtils {
 
     public static Tag get(CompoundTag tag, String key) {
         Tag value = tag.get(key);
-        if (value == null) {
-            throw missing(key);
-        }
+        if (value == null) { throw missing(key); }
         return value;
     }
 
@@ -55,9 +53,7 @@ public final class NbtUtils {
     // ==================== Compound ====================
 
     public static CompoundTag getCompound(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_COMPOUND)) {
-            return tag.getCompound(key);
-        }
+        if (tag.contains(key, Tag.TAG_COMPOUND)) { return tag.getCompound(key); }
         throw missing(key);
     }
 
@@ -72,9 +68,7 @@ public final class NbtUtils {
     // ==================== String ====================
 
     public static String getString(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_STRING)) {
-            return tag.getString(key);
-        }
+        if (tag.contains(key, Tag.TAG_STRING)) { return tag.getString(key); }
         throw missing(key);
     }
 
@@ -89,16 +83,12 @@ public final class NbtUtils {
     // ==================== Numbers ====================
 
     public static byte getByte(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_BYTE)) {
-            return tag.getByte(key);
-        }
+        if (tag.contains(key, Tag.TAG_BYTE)) { return tag.getByte(key); }
         throw missing(key);
     }
 
     public static Byte getByteOr(CompoundTag tag, String key, Byte fallback) {
-        if (tag.contains(key, Tag.TAG_BYTE)) {
-            return tag.getByte(key);
-        }
+        if (tag.contains(key, Tag.TAG_BYTE)) { return tag.getByte(key); }
         return fallback;
     }
 
@@ -111,16 +101,12 @@ public final class NbtUtils {
     }
 
     public static short getShort(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_SHORT)) {
-            return tag.getShort(key);
-        }
+        if (tag.contains(key, Tag.TAG_SHORT)) { return tag.getShort(key); }
         throw missing(key);
     }
 
     public static Short getShortOr(CompoundTag tag, String key, Short fallback) {
-        if (tag.contains(key, Tag.TAG_SHORT)) {
-            return tag.getShort(key);
-        }
+        if (tag.contains(key, Tag.TAG_SHORT)) { return tag.getShort(key); }
         return fallback;
     }
 
@@ -133,16 +119,12 @@ public final class NbtUtils {
     }
 
     public static int getInt(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_INT)) {
-            return tag.getInt(key);
-        }
+        if (tag.contains(key, Tag.TAG_INT)) { return tag.getInt(key); }
         throw missing(key);
     }
 
     public static Integer getIntOr(CompoundTag tag, String key, Integer fallback) {
-        if (tag.contains(key, Tag.TAG_INT)) {
-            return tag.getInt(key);
-        }
+        if (tag.contains(key, Tag.TAG_INT)) { return tag.getInt(key); }
         return fallback;
     }
 
@@ -155,16 +137,12 @@ public final class NbtUtils {
     }
 
     public static long getLong(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_LONG)) {
-            return tag.getLong(key);
-        }
+        if (tag.contains(key, Tag.TAG_LONG)) { return tag.getLong(key); }
         throw missing(key);
     }
 
     public static Long getLongOr(CompoundTag tag, String key, Long fallback) {
-        if (tag.contains(key, Tag.TAG_LONG)) {
-            return tag.getLong(key);
-        }
+        if (tag.contains(key, Tag.TAG_LONG)) { return tag.getLong(key); }
         return fallback;
     }
 
@@ -177,16 +155,12 @@ public final class NbtUtils {
     }
 
     public static float getFloat(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_FLOAT)) {
-            return tag.getFloat(key);
-        }
+        if (tag.contains(key, Tag.TAG_FLOAT)) { return tag.getFloat(key); }
         throw missing(key);
     }
 
     public static Float getFloatOr(CompoundTag tag, String key, Float fallback) {
-        if (tag.contains(key, Tag.TAG_FLOAT)) {
-            return tag.getFloat(key);
-        }
+        if (tag.contains(key, Tag.TAG_FLOAT)) { return tag.getFloat(key); }
         return fallback;
     }
 
@@ -199,16 +173,12 @@ public final class NbtUtils {
     }
 
     public static double getDouble(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_DOUBLE)) {
-            return tag.getDouble(key);
-        }
+        if (tag.contains(key, Tag.TAG_DOUBLE)) { return tag.getDouble(key); }
         throw missing(key);
     }
 
     public static Double getDoubleOr(CompoundTag tag, String key, Double fallback) {
-        if (tag.contains(key, Tag.TAG_DOUBLE)) {
-            return tag.getDouble(key);
-        }
+        if (tag.contains(key, Tag.TAG_DOUBLE)) { return tag.getDouble(key); }
         return fallback;
     }
 
@@ -221,16 +191,12 @@ public final class NbtUtils {
     }
 
     public static boolean getBoolean(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_BYTE)) {
-            return tag.getBoolean(key);
-        }
+        if (tag.contains(key, Tag.TAG_BYTE)) { return tag.getBoolean(key); }
         throw missing(key);
     }
 
     public static Boolean getBooleanOr(CompoundTag tag, String key, Boolean fallback) {
-        if (tag.contains(key, Tag.TAG_BYTE)) {
-            return tag.getBoolean(key);
-        }
+        if (tag.contains(key, Tag.TAG_BYTE)) { return tag.getBoolean(key); }
         return fallback;
     }
 
@@ -245,9 +211,7 @@ public final class NbtUtils {
     // ==================== Arrays ====================
 
     public static byte[] getByteArray(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_BYTE_ARRAY)) {
-            return tag.getByteArray(key);
-        }
+        if (tag.contains(key, Tag.TAG_BYTE_ARRAY)) { return tag.getByteArray(key); }
         throw missing(key);
     }
 
@@ -260,9 +224,7 @@ public final class NbtUtils {
     }
 
     public static int[] getIntArray(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_INT_ARRAY)) {
-            return tag.getIntArray(key);
-        }
+        if (tag.contains(key, Tag.TAG_INT_ARRAY)) { return tag.getIntArray(key); }
         throw missing(key);
     }
 
@@ -275,9 +237,7 @@ public final class NbtUtils {
     }
 
     public static long[] getLongArray(CompoundTag tag, String key) {
-        if (tag.contains(key, Tag.TAG_LONG_ARRAY)) {
-            return tag.getLongArray(key);
-        }
+        if (tag.contains(key, Tag.TAG_LONG_ARRAY)) { return tag.getLongArray(key); }
         throw missing(key);
     }
 
@@ -293,9 +253,7 @@ public final class NbtUtils {
 
     public static ListTag getList(CompoundTag tag, String key) {
         Tag value = tag.get(key);
-        if (value instanceof ListTag list) {
-            return list;
-        }
+        if (value instanceof ListTag list) { return list; }
         throw missing(key);
     }
 
@@ -312,18 +270,14 @@ public final class NbtUtils {
 
     public static UUID getUuid(CompoundTag tag, String key) {
         int[] value = getIntArray(tag, key);
-        if (value.length != 4) {
-            throw missing(key);
-        }
+        if (value.length != 4) { throw missing(key); }
         return UUIDUtil.uuidFromIntArray(value);
     }
 
     public static UUID getUuidOr(CompoundTag tag, String key, UUID fallback) {
         if (tag.contains(key, Tag.TAG_INT_ARRAY)) {
             int[] value = tag.getIntArray(key);
-            if (value.length == 4) {
-                return UUIDUtil.uuidFromIntArray(value);
-            }
+            if (value.length == 4) { return UUIDUtil.uuidFromIntArray(value); }
         }
         return fallback;
     }
@@ -337,9 +291,7 @@ public final class NbtUtils {
         List<UUID> result = new ArrayList<>(list.size());
         for (int i = 0; i < list.size(); i++) {
             int[] value = list.getIntArray(i);
-            if (value.length != 4) {
-                throw missing(key);
-            }
+            if (value.length != 4) { throw missing(key); }
             result.add(UUIDUtil.uuidFromIntArray(value));
         }
         return result;
@@ -347,15 +299,11 @@ public final class NbtUtils {
 
     public static List<UUID> getUuidListOr(CompoundTag tag, String key, List<UUID> fallback) {
         Tag value = tag.get(key);
-        if (!(value instanceof ListTag list)) {
-            return fallback;
-        }
+        if (!(value instanceof ListTag list)) { return fallback; }
         List<UUID> result = new ArrayList<>(list.size());
         for (int i = 0; i < list.size(); i++) {
             int[] uuid = list.getIntArray(i);
-            if (uuid.length != 4) {
-                return fallback;
-            }
+            if (uuid.length != 4) { return fallback; }
             result.add(UUIDUtil.uuidFromIntArray(uuid));
         }
         return result;
@@ -363,9 +311,7 @@ public final class NbtUtils {
 
     public static void putUuidList(CompoundTag tag, String key, List<UUID> uuids) {
         ListTag list = new ListTag();
-        for (UUID uuid : uuids) {
-            list.add(new IntArrayTag(UUIDUtil.uuidToIntArray(uuid)));
-        }
+        for (UUID uuid : uuids) { list.add(new IntArrayTag(UUIDUtil.uuidToIntArray(uuid))); }
         tag.put(key, list);
     }
 
@@ -377,17 +323,13 @@ public final class NbtUtils {
 
     public static ResourceLocation getIdentifierOr(CompoundTag tag, String key, ResourceLocation fallback) {
         String value = getStringOr(tag, key, null);
-        if (value == null) {
-            return fallback;
-        }
+        if (value == null) { return fallback; }
         ResourceLocation id = IdentifierUtils.fromStringOrNull(value);
         return id != null ? id : fallback;
     }
 
     public static void putIdentifier(CompoundTag tag, String key, ResourceLocation id) {
-        if (id != null) {
-            tag.putString(key, IdentifierUtils.toString(id));
-        }
+        if (id != null) { tag.putString(key, IdentifierUtils.toString(id)); }
     }
 
     // ==================== Enum ====================
@@ -398,9 +340,7 @@ public final class NbtUtils {
 
     public static <E extends Enum<E>> E getEnumOr(CompoundTag tag, String key, Class<E> enumClass, E fallback) {
         String value = getStringOr(tag, key, null);
-        if (value == null) {
-            return fallback;
-        }
+        if (value == null) { return fallback; }
         try {
             return Enum.valueOf(enumClass, value);
         } catch (IllegalArgumentException e) {
@@ -409,8 +349,6 @@ public final class NbtUtils {
     }
 
     public static <E extends Enum<E>> void putEnum(CompoundTag tag, String key, E value) {
-        if (value != null) {
-            tag.putString(key, value.name());
-        }
+        if (value != null) { tag.putString(key, value.name()); }
     }
 }

@@ -84,27 +84,19 @@ public abstract class ScreenElement implements ScreenConsts {
     }
 
     public final void setParent(ScreenElement newParent) {
-        if (parent != null) {
-            parent.unregisterSubScreenElement(this);
-        }
+        if (parent != null) { parent.unregisterSubScreenElement(this); }
         parent = newParent;
-        if (parent != null) {
-            parent.registerSubScreenElement(this);
-        }
+        if (parent != null) { parent.registerSubScreenElement(this); }
     }
 
     public final void tick(int ticks) {
         onTick(ticks);
-        for (ScreenElement subEle : subScreenElements) {
-            subEle.tick(ticks);
-        }
+        for (ScreenElement subEle : subScreenElements) { subEle.tick(ticks); }
     }
 
     public final void resize(int width, int height) {
         onResize(width, height);
-        for (ScreenElement subEle : subScreenElements) {
-            subEle.resize(width, height);
-        }
+        for (ScreenElement subEle : subScreenElements) { subEle.resize(width, height); }
     }
 
     /**
@@ -135,9 +127,7 @@ public abstract class ScreenElement implements ScreenConsts {
                             0xFF7719AA, 0.5F, ctx.getZ(), box.getLeft() + 1, box.getTop() - 4.5F);
                 }
             }
-            for (ScreenElement subEle : subScreenElements) {
-                subEle.render(ctx);
-            }
+            for (ScreenElement subEle : subScreenElements) { subEle.render(ctx); }
         }
     }
 
@@ -166,9 +156,7 @@ public abstract class ScreenElement implements ScreenConsts {
     }
 
     public final boolean mouseDown(float mouseX, float mouseY, int button) {
-        if (isSelectable() && onMouseDown(mouseX, mouseY, button)) {
-            return true;
-        }
+        if (isSelectable() && onMouseDown(mouseX, mouseY, button)) { return true; }
         return getParent() != null && getParent().mouseDown(mouseX, mouseY, button);
     }
 
@@ -212,12 +200,8 @@ public abstract class ScreenElement implements ScreenConsts {
     }
 
     protected void updateSubScreenElement(ScreenElement prev, ScreenElement next) {
-        if (prev != null) {
-            prev.setParent(null);
-        }
-        if (next != null) {
-            next.setParent(this);
-        }
+        if (prev != null) { prev.setParent(null); }
+        if (next != null) { next.setParent(this); }
     }
 
     private void registerSubScreenElement(ScreenElement sub) {

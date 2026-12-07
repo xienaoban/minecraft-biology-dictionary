@@ -51,13 +51,9 @@ public final class AgeableMobGrowthWidget extends EntityPropertyStandardWidget<A
     protected void onTick(int ticks) {
         super.onTick(ticks);
         Integer ageOpt = ageProperty.getVal();
-        if (ageOpt == null) {
-            return;
-        }
+        if (ageOpt == null) { return; }
         int age = ageOpt;
-        if (age < ADULT_MIN_AGE) {
-            ageProperty.setVal(age + 1);
-        }
+        if (age < ADULT_MIN_AGE) { ageProperty.setVal(age + 1); }
     }
 
     @Override
@@ -122,9 +118,7 @@ public final class AgeableMobGrowthWidget extends EntityPropertyStandardWidget<A
         @Override
         protected boolean onMouseDown(float mouseX, float mouseY, int button) {
             Integer forcedAgeOpt = forcedAgeProperty.getVal();
-            if (forcedAgeOpt == null) {
-                return true;
-            }
+            if (forcedAgeOpt == null) { return true; }
             if (isAdultClient()) {
                 // Do nothing if it is an adult.
                 return true;

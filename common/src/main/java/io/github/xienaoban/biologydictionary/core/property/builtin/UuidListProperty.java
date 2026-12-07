@@ -19,9 +19,7 @@ public class UuidListProperty<E extends Entity> extends AbstractProperty<E, Arra
         if (nbt.contains(name(), Tag.TAG_LIST)) {
             ListTag listTag = nbt.getList(name(), Tag.TAG_INT_ARRAY);
             ArrayList<UUID> list = new ArrayList<>();
-            for (Tag tag : listTag) {
-                list.add(NbtUtils.loadUUID(tag));
-            }
+            for (Tag tag : listTag) { list.add(NbtUtils.loadUUID(tag)); }
             setVal(list);
         } else {
             setVal(null);
@@ -32,9 +30,7 @@ public class UuidListProperty<E extends Entity> extends AbstractProperty<E, Arra
     public void writeTo(CompoundTag nbt) {
         if (getVal() != null) {
             ListTag listTag = new ListTag();
-            for (var e : getVal()) {
-                listTag.add(NbtUtils.createUUID(e));
-            }
+            for (var e : getVal()) { listTag.add(NbtUtils.createUUID(e)); }
             nbt.put(name(), listTag);
         } else {
             nbt.put(name(), new CompoundTag());

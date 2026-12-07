@@ -51,9 +51,7 @@ public final class AnimalFoodWidget extends EntityPropertyStandardWidget<Animal>
             list.add(tooltipBody(Lang.TEXT_EMPTY_WITH_BRACKETS));
         } else {
             List<Component> itemNames = new ArrayList<>();
-            for (ItemStack food : foods) {
-                itemNames.add(food.getHoverName().copy().withStyle(ChatFormatting.WHITE));
-            }
+            for (ItemStack food : foods) { itemNames.add(food.getHoverName().copy().withStyle(ChatFormatting.WHITE)); }
             appendWrappedItems(list, ctx, itemNames);
         }
         renderTooltip(ctx, list);

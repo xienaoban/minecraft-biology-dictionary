@@ -39,13 +39,9 @@ public class DolphinMoistnessWidget extends EntityPropertyStandardWidget<Dolphin
     protected void onTick(int ticks) {
         super.onTick(ticks);
         Integer mL = moistnessProperty.getVal();
-        if (mL == null) {
-            return;
-        }
+        if (mL == null) { return; }
         int m = mL;
-        if (m > 0 && !e().isInWaterOrRain() && !e().isNoAi()) {
-            moistnessProperty.setVal(m - 1);
-        }
+        if (m > 0 && !e().isInWaterOrRain() && !e().isNoAi()) { moistnessProperty.setVal(m - 1); }
     }
 
     @Override

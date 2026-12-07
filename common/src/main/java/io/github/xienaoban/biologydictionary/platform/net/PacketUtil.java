@@ -19,9 +19,7 @@ public final class PacketUtil {
 
     public static <T extends Packet> ResourceLocation getId(Class<T> clazz) {
         ResourceLocation id = ID_CACHE.get(clazz);
-        if (id == null) {
-            throw new IllegalArgumentException("Packet id not registered: " + clazz.getName());
-        }
+        if (id == null) { throw new IllegalArgumentException("Packet id not registered: " + clazz.getName()); }
         return id;
     }
 

@@ -107,9 +107,7 @@ public class BdHomeScreen extends AbstractBiologyDictionaryScreen {
         selectedEntityTypes.clear();
         currentEntityEntries = entityEntries;
         List<Widget> widgets = getEntityWidgets(entityEntries, false);
-        if (widgets.isEmpty()) {
-            widgets = List.of(noEntitiesWidget());
-        }
+        if (widgets.isEmpty()) { widgets = List.of(noEntitiesWidget()); }
         resetAndAndWidgetsOneByOne(widgets);
         ClientDiscoveryCacheManager dcm = ClientWorldSession.get().getDiscoveryCacheManager();
         int total = entityEntries.size();
@@ -123,9 +121,7 @@ public class BdHomeScreen extends AbstractBiologyDictionaryScreen {
     }
 
     private List<Widget> getEntityWidgets(List<EntityManager.EntityDictionaryEntry> entries, boolean checkbox) {
-        if (!checkbox) {
-            return EntityActionCardWidget.createWidgets(entries, displayRotation);
-        }
+        if (!checkbox) { return EntityActionCardWidget.createWidgets(entries, displayRotation); }
         return EntitySelectionCardWidget.createWidgets(entries, displayRotation, selectedEntityTypes);
     }
 
@@ -134,9 +130,7 @@ public class BdHomeScreen extends AbstractBiologyDictionaryScreen {
         int pageIndex = getCurrPageIndex();
         List<Widget> widgets = getEntityWidgets(currentEntityEntries, true);
         int total = widgets.size();
-        if (widgets.isEmpty()) {
-            widgets = List.of(noEntitiesWidget());
-        }
+        if (widgets.isEmpty()) { widgets = List.of(noEntitiesWidget()); }
         resetAndAndWidgetsOneByOne(widgets);
 
         int discovered = 0;

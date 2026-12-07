@@ -83,25 +83,19 @@ public final class BiologySkills {
 
     public static GeneralSkill.Meta<?> getCommonSkillMeta(String key) {
         GeneralSkill.Meta<?> res = commonSkills.get(key);
-        if (res == null) {
-            throw new RuntimeException("No such key: " + key);
-        }
+        if (res == null) { throw new RuntimeException("No such key: " + key); }
         return res;
     }
 
     public static EntityTargetedSkill.Meta<?> getEntityTargetedSkillMeta(String key) {
         EntityTargetedSkill.Meta<?> res = entityTargetedSkills.get(key);
-        if (res == null) {
-            throw new RuntimeException("No such key: " + key);
-        }
+        if (res == null) { throw new RuntimeException("No such key: " + key); }
         return res;
     }
 
     public static Class<?> getSkillClass(String shortName) {
         Class<?> res = skillClasses.get(shortName);
-        if (res == null) {
-            throw new RuntimeException("No such short name: " + shortName);
-        }
+        if (res == null) { throw new RuntimeException("No such short name: " + shortName); }
         return res;
     }
 

@@ -29,9 +29,7 @@ public final class ClientMannequin extends AbstractClientPlayer {
         this.modelName = DefaultPlayerSkin.getSkinModelName(this.getUUID());
         if (profile != null) {
             ClientUtils.getClient().getSkinManager().registerSkins(profile, (type, location, texture) -> {
-                if (type == MinecraftProfileTexture.Type.SKIN) {
-                    this.skinLocation = location;
-                }
+                if (type == MinecraftProfileTexture.Type.SKIN) { this.skinLocation = location; }
             }, true);
         }
     }

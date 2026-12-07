@@ -24,9 +24,7 @@ public class VanillaEntityBehaviorTest {
         assertTrue(chicken.isBaby(), "setBaby() not work?");
 
         helper.getLevel().addFreshEntity(chicken);
-        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) {
-            chicken.aiStep();
-        }
+        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) { chicken.aiStep(); }
         assertFalse(chicken.isBaby(), "Not grown up?");
         helper.succeed();
     }
@@ -43,14 +41,10 @@ public class VanillaEntityBehaviorTest {
         assertTrue(tmp.getVal() == AgeableMob.BABY_START_AGE, "Fail to set NBT of forcedAge?");
 
         helper.getLevel().addFreshEntity(chicken);
-        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) {
-            chicken.aiStep();
-        }
+        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) { chicken.aiStep(); }
         assertTrue(chicken.isBaby(), "aiStep() should not grown up1!");
 
-        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) {
-            chicken.ageUp(100, true);
-        }
+        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) { chicken.ageUp(100, true); }
         assertTrue(chicken.isBaby(), "ageUp() should not grown up2!");
         helper.succeed();
     }

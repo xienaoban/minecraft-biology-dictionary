@@ -20,16 +20,12 @@ public final class ServerEventRegistrar {
         }
         for (ServerEvents.PlayerListener listener : ServerEvents.PLAYER_LOGGED_IN) {
             MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
-                if (event.getEntity() instanceof ServerPlayer player) {
-                    listener.run(player);
-                }
+                if (event.getEntity() instanceof ServerPlayer player) { listener.run(player); }
             });
         }
         // Architectury-era peers never answer the manifest, so they get a vanilla chat message.
         MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
-            if (event.getEntity() instanceof ServerPlayer player) {
-                LegacyClientNotice.notifyIfIncompatible(player);
-            }
+            if (event.getEntity() instanceof ServerPlayer player) { LegacyClientNotice.notifyIfIncompatible(player); }
         });
     }
 }

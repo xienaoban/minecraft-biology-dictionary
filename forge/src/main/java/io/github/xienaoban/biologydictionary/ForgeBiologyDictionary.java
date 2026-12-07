@@ -20,8 +20,6 @@ public final class ForgeBiologyDictionary {
 
         // Forge 1.20.1's @Mod has no dist attribute, so the client half is wired from here instead of
         // being a second entry point. The dist check keeps the client class off dedicated servers.
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            ForgeBiologyDictionaryClient.init(context);
-        }
+        if (FMLEnvironment.dist == Dist.CLIENT) { ForgeBiologyDictionaryClient.init(context); }
     }
 }

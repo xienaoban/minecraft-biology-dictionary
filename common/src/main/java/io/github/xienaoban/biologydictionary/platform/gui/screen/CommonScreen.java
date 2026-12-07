@@ -103,9 +103,7 @@ public abstract class CommonScreen extends Screen implements ScreenConsts {
             clearFocus();
             return true;
         }
-        if (super.mouseClicked(mouseX, mouseY, button)) {
-            return true;
-        }
+        if (super.mouseClicked(mouseX, mouseY, button)) { return true; }
         // The click hit nothing interactive (the book background, for instance), which
         // vanilla does not treat as a focus change by itself.
         clearFocus();
@@ -140,9 +138,7 @@ public abstract class CommonScreen extends Screen implements ScreenConsts {
      */
     public boolean isInputCaptured() {
         GuiEventListener element = getFocusedElement();
-        if (element instanceof EditBox editBox) {
-            return editBox.canConsumeInput();
-        }
+        if (element instanceof EditBox editBox) { return editBox.canConsumeInput(); }
         return element instanceof MultiLineEditBox editBox && editBox.visible && editBox.isFocused();
     }
 
@@ -212,17 +208,11 @@ public abstract class CommonScreen extends Screen implements ScreenConsts {
     private Screen resolveBackScreen() {
         final int level = navigationLevel();
         Screen parent = lastScreen;
-        if (level < 0) {
-            return parent;
-        }
+        if (level < 0) { return parent; }
         for (int guard = 0; parent != null && guard < MAX_BACK_CHAIN_LENGTH; ++guard) {
-            if (!(parent instanceof CommonScreen screen)) {
-                return parent;
-            }
+            if (!(parent instanceof CommonScreen screen)) { return parent; }
             int parentLevel = screen.navigationLevel();
-            if (parentLevel >= 0 && parentLevel < level) {
-                return parent;
-            }
+            if (parentLevel >= 0 && parentLevel < level) { return parent; }
             parent = screen.getLastScreen();
         }
         return null;

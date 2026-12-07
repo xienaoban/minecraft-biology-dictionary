@@ -77,9 +77,7 @@ public final class PlayerUtils {
 
     public static void giveOrDrop(Player player, ItemStack stack) {
         ItemStack copy = stack.copy();
-        if (!player.addItem(copy)) {
-            dropItem(player, copy);
-        }
+        if (!player.addItem(copy)) { dropItem(player, copy); }
     }
 
     public static void dropItem(Player player, ItemStack stack) {
@@ -120,9 +118,7 @@ public final class PlayerUtils {
         amount -= saturationIntPart;
 
         // If still need to consume, consume from food level
-        if (amount > 0) {
-            foodData.setFoodLevel(Math.max(0, foodLevel - amount));
-        }
+        if (amount > 0) { foodData.setFoodLevel(Math.max(0, foodLevel - amount)); }
 
         // Set saturation to the remaining fractional part
         foodData.setSaturation(saturationFracPart);
@@ -140,9 +136,7 @@ public final class PlayerUtils {
         amount -= (int) saturationToAdd;
 
         // If still have amount left, restore food level (max 20)
-        if (amount > 0) {
-            foodData.setFoodLevel(Math.min(20, foodLevel + (int) amount));
-        }
+        if (amount > 0) { foodData.setFoodLevel(Math.min(20, foodLevel + (int) amount)); }
     }
 
     public static void playLocalSound(Player player, SoundEvent soundEvent) {
@@ -168,9 +162,7 @@ public final class PlayerUtils {
      */
     public static int openContainerInventoryMenu(ServerPlayer player, MenuConstructor menuConstructor) {
         ServerPlayerIMixin mixinPlayer = (ServerPlayerIMixin) player;
-        if (player.containerMenu != player.inventoryMenu) {
-            player.closeContainer();
-        }
+        if (player.containerMenu != player.inventoryMenu) { player.closeContainer(); }
 
         mixinPlayer.biologydictionary$invokeNextContainerCounter();
         int counter = mixinPlayer.biologydictionary$getContainerCounter();
@@ -196,9 +188,7 @@ public final class PlayerUtils {
         Level level = player.level;
         Vec3 eyePos = player.getEyePosition(1.0F);
         double entityDistSq = eyePos.distanceToSqr(entity.getBoundingBox().getCenter());
-        if (entityDistSq > range * range) {
-            return false;
-        }
+        if (entityDistSq > range * range) { return false; }
         Vec3 viewVec = player.getViewVector(1.0F);
         Vec3 endPos = eyePos.add(viewVec.scale(range));
         BlockHitResult blockHit = level.clip(new ClipContext(eyePos, endPos,

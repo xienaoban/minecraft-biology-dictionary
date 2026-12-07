@@ -128,9 +128,7 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
 
     private void showPreview(EntityClassificationManager.Category category) {
         List<Widget> cards = EntityActionCardWidget.createWidgets(category.getEntities(), displayRotation);
-        if (cards.isEmpty()) {
-            cards = List.of(noEntitiesWidget());
-        }
+        if (cards.isEmpty()) { cards = List.of(noEntitiesWidget()); }
         resetAndAndWidgetsOneByOne(cards);
         setToolBars(null, null, null);
         updateBoxSizes();
@@ -138,9 +136,7 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
     }
 
     private void toggleCategory(EntityClassificationManager.Category category) {
-        if (!selectedCategories.remove(category)) {
-            selectedCategories.add(category);
-        }
+        if (!selectedCategories.remove(category)) { selectedCategories.add(category); }
         rebuildChips();
         rebuildCards(0);
     }
@@ -152,9 +148,7 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
     }
 
     private void rebuildChips() {
-        for (CategoryChip chip : chipChips) {
-            chip.setParent(null);
-        }
+        for (CategoryChip chip : chipChips) { chip.setParent(null); }
         chipChips.clear();
         if (selectedCategories.isEmpty()) { return; }
 
@@ -207,9 +201,7 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
                 ? EntitySelectionCardWidget.createWidgets(executedHits, displayRotation, selectedEntityTypes)
                 : EntityActionCardWidget.createWidgets(executedHits, displayRotation);
         listedCardTotal = cards.size();
-        if (cards.isEmpty()) {
-            cards = List.of(noEntitiesWidget());
-        }
+        if (cards.isEmpty()) { cards = List.of(noEntitiesWidget()); }
         resetAndAndWidgetsOneByOne(cards);
         setCurrPage(pageIndex);
         updateToolBars();
@@ -386,9 +378,7 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
             texts.add(tooltipTitle(isSelected()
                     ? Lang.WIDGET_SEARCH_FILTER_REMOVE_DESC
                     : Lang.WIDGET_SEARCH_FILTER_ADD_DESC));
-            if (category.getDescription() != null) {
-                texts.add(tooltipDescription(category.getDescription()));
-            }
+            if (category.getDescription() != null) { texts.add(tooltipDescription(category.getDescription())); }
             renderTooltipBelow(ctx, texts);
             return true;
         }

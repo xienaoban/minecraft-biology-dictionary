@@ -46,9 +46,7 @@ public class EntityProperties<E extends Entity> {
         Map<Class<? extends EntityProperty>, EntityProperty<?>> eMap = new HashMap<>();
         for (var clazz : EntityUtils.topDown(entity)) {
             VanillaEntityProperties.Creator vc = vReg.getOrDefault(clazz, null);
-            if (vc != null) {
-                vc.create(vMap);
-            }
+            if (vc != null) { vc.create(vMap); }
 
             for (EntityProperty.Factory ec : eReg.getOrDefault(clazz, Collections.emptyList())) {
                 EntityProperty<?> p = ec.create();
@@ -94,12 +92,8 @@ public class EntityProperties<E extends Entity> {
     }
 
     public void update(CompoundTag vanillaNbt, CompoundTag extraNbt) {
-        for (EntityProperty<?> property : vanillaProperties.values()) {
-            property.readFrom(vanillaNbt);
-        }
+        for (EntityProperty<?> property : vanillaProperties.values()) { property.readFrom(vanillaNbt); }
 
-        for (EntityProperty<?> property : extraProperties.values()) {
-            property.readFrom(extraNbt);
-        }
+        for (EntityProperty<?> property : extraProperties.values()) { property.readFrom(extraNbt); }
     }
 }

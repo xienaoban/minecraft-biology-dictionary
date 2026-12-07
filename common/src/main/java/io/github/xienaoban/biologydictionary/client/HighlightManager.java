@@ -38,14 +38,10 @@ public final class HighlightManager {
 
         Context ctx = new Context(level);
         for (Map.Entry<Entity, HighlightedEntity> entry : highlightedEntities.entrySet()) {
-            if (entry.getValue().checkEnd(ticks, ctx)) {
-                highlightedEntities.remove(entry.getKey());
-            }
+            if (entry.getValue().checkEnd(ticks, ctx)) { highlightedEntities.remove(entry.getKey()); }
         }
         highlightedBlocks.removeIf(h -> h.checkEnd(ticks, ctx));
-        if (highlightedEntities.isEmpty() && highlightedBlocks.isEmpty()) {
-            hasHighlighted = false;
-        }
+        if (highlightedEntities.isEmpty() && highlightedBlocks.isEmpty()) { hasHighlighted = false; }
     }
 
     public void clear() {
@@ -97,9 +93,7 @@ public final class HighlightManager {
         }
 
         public final boolean checkEnd(int ticks, Context ctx) {
-            if (endTicks < ticks || onCheckEnd(ctx)) {
-                ended = true;
-            }
+            if (endTicks < ticks || onCheckEnd(ctx)) { ended = true; }
             return ended;
         }
 

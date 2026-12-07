@@ -29,9 +29,7 @@ public record ReplyServerConfigsPacket(String serverConfigsYaml) implements Pack
         @ClientOnly final class CO { static void receive(ReplyServerConfigsPacket packet) {
             Configs.ServerConfigs remoteConfigs = new Configs.ServerConfigs();
             boolean success = ConfigsManager.deserializeConfigCategory(packet.serverConfigsYaml(), remoteConfigs);
-            if (!success) {
-                return;
-            }
+            if (!success) { return; }
             ConfigsManager.setRemoteServerConfigs(remoteConfigs);
             ConfigsManager.onUpdated();
         }}

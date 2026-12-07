@@ -76,13 +76,9 @@ public final class BiologyDictionaryDiscoveryStrategy implements DiscoveryStrate
 
     private boolean tryDiscover(ServerPlayer player, Entity entity, DiscoverySource source) {
         EntityType<?> entityType = EntityUtils.getEntityType(entity);
-        if (isDiscovered(player, entityType)) {
-            return false;
-        }
+        if (isDiscovered(player, entityType)) { return false; }
         DiscoveryRecord record = DiscoveryRecord.standard(player, entity, source);
-        if (!storage.put(player.getUUID(), entityType, record)) {
-            return false;
-        }
+        if (!storage.put(player.getUUID(), entityType, record)) { return false; }
         ServerNetManager.sendDiscoveryIncremental(player, entity, entityType, record);
         if (globalShared()) {
             DiscoveryRecord global = record.asGlobal();

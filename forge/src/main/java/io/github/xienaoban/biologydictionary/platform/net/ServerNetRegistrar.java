@@ -31,9 +31,7 @@ public final class ServerNetRegistrar {
     private static int nextIndex = 0;
 
     public static void register() {
-        for (PacketPayloads.Entry<?> payload : PacketPayloads.ENTRIES) {
-            registerPayload(payload);
-        }
+        for (PacketPayloads.Entry<?> payload : PacketPayloads.ENTRIES) { registerPayload(payload); }
     }
 
     private static <T extends Packet> void registerPayload(PacketPayloads.Entry<T> payload) {
@@ -44,9 +42,7 @@ public final class ServerNetRegistrar {
         // Ids are registered for every packet on both sides, so sending never depends on the receiver.
         PacketUtil.registerId(clazz);
 
-        if (!PacketUtil.hasServerReceiver(clazz) && !PacketUtil.hasClientReceiver(clazz)) {
-            return;
-        }
+        if (!PacketUtil.hasServerReceiver(clazz) && !PacketUtil.hasClientReceiver(clazz)) { return; }
 
         // Forge 1.20.1 keeps one handler per message class for the whole channel and takes that
         // handler at registration time, so the direction is left open here and resolved from the

@@ -56,9 +56,7 @@ public record ReplyHighlightEntitiesPacket(boolean allowed, EntityType<?> entity
             Entity first = null;
             for (Entity e : ClientUtils.getClientLevel().entitiesForRendering()) {
                 if (e.getType() != packet.entityType()) { continue; }
-                if (!PlayerUtils.isWithinInteractionRange(player, e, packet.radius())) {
-                    continue;
-                }
+                if (!PlayerUtils.isWithinInteractionRange(player, e, packet.radius())) { continue; }
                 if (first == null) { first = e; }
                 ++cnt;
                 cws.getHighlightManager().highlightEntity(e, HighlightEntitiesSkill.TICKS);

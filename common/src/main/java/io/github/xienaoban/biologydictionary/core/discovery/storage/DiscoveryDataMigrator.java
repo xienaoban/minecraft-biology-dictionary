@@ -52,9 +52,7 @@ public final class DiscoveryDataMigrator {
         for (int i = 0; i < players.size(); i++) {
             CompoundTag playerData = players.getCompound(i);
             UUID owner = NbtUtils.getUuidOr(playerData, "uuid", null);
-            if (owner == null) {
-                continue;
-            }
+            if (owner == null) { continue; }
             CompoundTag discoveries = NbtUtils.getCompoundOr(playerData, "discoveries", new CompoundTag());
             for (String typeKey : discoveries.getAllKeys()) {
                 changed |= migrateRecord(NbtUtils.getCompoundOr(discoveries, typeKey, new CompoundTag()), owner);

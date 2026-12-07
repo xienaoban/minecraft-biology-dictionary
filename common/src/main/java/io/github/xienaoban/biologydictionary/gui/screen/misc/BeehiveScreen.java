@@ -93,9 +93,7 @@ public class BeehiveScreen extends ElementScreen {
         if (lastBeeCnt > beeCnt) {
             lastBeeCnt = beeCnt;
             BeeAction tmp = actions[0];
-            for (int i = 1; i < MAX_BEE_CNT; ++i) {
-                actions[i - 1] = actions[i];
-            }
+            for (int i = 1; i < MAX_BEE_CNT; ++i) { actions[i - 1] = actions[i]; }
             actions[MAX_BEE_CNT - 1] = tmp;
         }
         else {
@@ -183,18 +181,14 @@ public class BeehiveScreen extends ElementScreen {
     @Override
     public void tick() {
         super.tick();
-        for (BeeInfo bee : bees) {
-            bee.tick();
-        }
+        for (BeeInfo bee : bees) { bee.tick(); }
         passedClientTickCount++;
         if (passedClientTickCount % 5 == 0) {
             if (!(level.getBlockState(pos).getBlock() instanceof BeehiveBlock)) {
                 onClose();
                 return;
             }
-            if (passedClientTickCount % 10 == 5) {
-                ClientNetManager.requestBeehiveInfo(pos);
-            }
+            if (passedClientTickCount % 10 == 5) { ClientNetManager.requestBeehiveInfo(pos); }
         }
     }
 
