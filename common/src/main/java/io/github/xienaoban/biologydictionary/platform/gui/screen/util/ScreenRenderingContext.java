@@ -9,6 +9,7 @@ import io.github.xienaoban.biologydictionary.platform.gui.TextureInfo;
 import io.github.xienaoban.biologydictionary.platform.gui.screen.CommonScreen;
 import io.github.xienaoban.biologydictionary.platform.gui.screen.ElementScreen;
 import io.github.xienaoban.biologydictionary.platform.util.ClientUtils;
+import io.github.xienaoban.biologydictionary.platform.util.EntityUtils;
 import io.github.xienaoban.biologydictionary.platform.util.RenderUtils;
 import io.github.xienaoban.biologydictionary.platform.util.TextUtils;
 import net.minecraft.client.Minecraft;
@@ -518,6 +519,9 @@ public final class ScreenRenderingContext {
                 ? cache.renderState
                 : RenderUtils.createRenderState(renderer);
         RenderUtils.extractRenderState(renderer, entity, renderState, tickDelta);
+        if (EntityUtils.isDetachedModel(entity)) {
+            RenderUtils.setupForDisplay(entity, renderState);
+        }
         RenderUtils.renderBodyOnly(renderState);
         renderState.outlineColor = silhouetteColor;
 

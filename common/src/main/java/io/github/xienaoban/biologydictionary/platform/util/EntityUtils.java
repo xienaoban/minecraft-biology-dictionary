@@ -108,8 +108,8 @@ public final class EntityUtils {
 
     public static <E extends Entity> E create(EntityType<E> entityType, Level level, EntitySpawnReason reason) {
         E entity = entityType.create(level, reason);
-        // All entities created in this mod are for rendering only.
-        assignRenderOnlyEntityId(entity);
+        // Everything this mod creates is a detached model, never an entity that lives in a level.
+        setAsDetachedModel(entity);
         return entity;
     }
 
@@ -124,16 +124,27 @@ public final class EntityUtils {
 
     public static Entity create(ValueInput valueInput, Level level, EntitySpawnReason reason) {
         Entity entity = EntityType.create(valueInput, level, new EntitySpawnRequest(reason, true)).orElse(null);
-        // All entities created in this mod are for rendering only.
-        assignRenderOnlyEntityId(entity);
+        // Everything this mod creates is a detached model, never an entity that lives in a level.
+        setAsDetachedModel(entity);
         return entity;
     }
 
     /**
+     * Marks the entity as a detached model: it never enters a level, so nothing ever updates its
+     * level dependent state (ground contact, fluid interaction, ...). Such entities exist to be read
+     * from (default properties, NBT) or rendered, never to be simulated.
+     *
      * @see net.minecraft.world.level.BaseSpawner#SET_DISPLAY_ENTITY_ID
      */
-    public static void assignRenderOnlyEntityId(Entity entity) {
+    public static void setAsDetachedModel(Entity entity) {
         if (entity != null) { entity.setId(-1); }
+    }
+
+    /**
+     * @see #setAsDetachedModel(Entity)
+     */
+    public static boolean isDetachedModel(Entity entity) {
+        return entity != null && entity.getId() == -1;
     }
 
     public static <E extends Entity> EntityType<E> getEntityType(E entity) {
@@ -347,9 +358,6 @@ public final class EntityUtils {
         // Display entities never enter a level, so nothing would ever ground them; without this,
         // animation packs play their airborne poses (e.g. the falling/limb-spread animation).
         entity.setOnGround(true);
-        if (entity instanceof WaterAnimal) {
-            setInWater(entity, true);
-        }
     }
 
     // ============================================================================ //
@@ -409,10 +417,6 @@ public final class EntityUtils {
      */
     public static boolean isBaby(AgeableMob entity) {
         return entity.isBaby();
-    }
-
-    public static void setInWater(Entity entity, boolean inWater) {
-        ((InWaterOverridable) entity).biologydictionary$setInWater(inWater);
     }
 
     public static GoalSelector getGoalSelector(Mob entity) {

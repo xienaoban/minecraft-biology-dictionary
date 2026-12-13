@@ -107,7 +107,7 @@ public final class EntityDisplay {
 
     private ClientMannequin createPlayerPlaceholder(Level level, Entity target) {
         ClientMannequin m = new ClientMannequin(level, ClientUtils.getClient().playerSkinRenderCache());
-        EntityUtils.assignRenderOnlyEntityId(m);
+        EntityUtils.setAsDetachedModel(m);
         EntityUtils.setupForDisplay(m);
         if (target != null) {
             CompoundTag nbt = new CompoundTag();

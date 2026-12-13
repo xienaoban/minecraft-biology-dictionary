@@ -168,6 +168,9 @@ public final class FirstPersonShoulderEntityRenderer {
     private void extract(int index) {
         EntityRenderState entityRenderState = entityRenderStates[index];
         RenderUtils.extractRenderState(entityRenderers[index], entities[index], entityRenderState);
+        if (EntityUtils.isDetachedModel(entities[index])) {
+            RenderUtils.setupForDisplay(entities[index], entityRenderState);
+        }
         RenderUtils.renderBodyOnly(entityRenderState);
     }
 
