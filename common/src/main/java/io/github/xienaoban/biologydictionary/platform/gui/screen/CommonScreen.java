@@ -60,9 +60,9 @@ public abstract class CommonScreen extends Screen implements ScreenConsts {
     protected void resize() {}
 
     @Override
-    public final void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float tickDelta) {
+    public final void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         ScreenRenderingContext ctx = screenRenderingContext;
-        ctx.update(guiGraphics, mouseX, mouseY, tickDelta);
+        ctx.update(guiGraphics);
         try (ScaleRAII ignored = ctx.scaleOnce(ctx.getScreenScale())) {
             beforeRender(ctx);
             render(ctx);
@@ -71,7 +71,7 @@ public abstract class CommonScreen extends Screen implements ScreenConsts {
     }
 
     @Override
-    public final void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float tickDelta) {}
+    public final void extractBackground(GuiGraphicsExtractor guiGraphics) {}
 
     public final void renderBlurredBackground(ScreenRenderingContext ctx) {
         try (ScaleRAII ignored = ctx.scaleToOriginalOnce()) {
@@ -91,8 +91,7 @@ public abstract class CommonScreen extends Screen implements ScreenConsts {
 
     protected void afterRender(ScreenRenderingContext ctx) {
         try (ScaleRAII ignored = ctx.scaleToOriginalOnce()) {
-            super.extractRenderState(
-                    ctx.getGuiGraphics(), (int) ctx.getRawMouseX(), (int) ctx.getRawMouseY(), ctx.getTickDelta());
+            super.extractRenderState(ctx.getGuiGraphics());
         }
     }
 
@@ -128,7 +127,7 @@ public abstract class CommonScreen extends Screen implements ScreenConsts {
         if (element instanceof EditBox editBox) {
             return editBox.canConsumeInput();
         }
-        return element instanceof MultiLineEditBox editBox && editBox.visible && editBox.isFocused();
+        return element instanceof MultiLineEditBox editBox && editBox.isVisible() && editBox.isFocused();
     }
 
     /**

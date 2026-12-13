@@ -1,6 +1,5 @@
 package io.github.xienaoban.biologydictionary.platform.gui.screen.util;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.xienaoban.biologydictionary.BiologyDictionaryClient;
 import io.github.xienaoban.biologydictionary.gui.util.Textures;
@@ -15,6 +14,7 @@ import io.github.xienaoban.biologydictionary.platform.util.TextUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -24,14 +24,13 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -98,22 +97,15 @@ public final class ScreenRenderingContext {
     }
 
     /**
-     * Used in render().
-     * We don't use the mouseX and mouseY parameters because they are int.
-     * @see net.minecraft.client.renderer.GameRenderer#render(net.minecraft.client.DeltaTracker, boolean)
-     *
-     * @param mouseX not used
-     * @param mouseY not used
+     * Used in extractRenderState().
+     * The extractor only carries truncated mouse coordinates, so read the raw ones from the handler.
+     * @see net.minecraft.client.gui.Gui#extractRenderState(net.minecraft.client.DeltaTracker, boolean, boolean)
      */
-    public void update(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float tickDelta) {
+    public void update(GuiGraphicsExtractor guiGraphics) {
         this.guiGraphics = guiGraphics;
-        this.tickDelta = tickDelta;
-        this.rawMouseX = (float) client.mouseHandler.xpos() * (float) client.getWindow().getGuiScaledWidth()
-                / (float) client.getWindow().getScreenWidth();
-        this.rawMouseY = (float) client.mouseHandler.ypos() * (float) client.getWindow().getGuiScaledHeight()
-                / (float) client.getWindow().getScreenHeight();
-        assert mouseX == (int) this.rawMouseX && mouseY == (int) this.rawMouseY;
-
+        this.tickDelta = guiGraphics.partialTicks();
+        this.rawMouseX = (float) client.mouseHandler.getScaledXPos(client.getWindow());
+        this.rawMouseY = (float) client.mouseHandler.getScaledYPos(client.getWindow());
         this.mouseX = calcScaledValue(this.rawMouseX);
         this.mouseY = calcScaledValue(this.rawMouseY);
     }
@@ -263,7 +255,7 @@ public final class ScreenRenderingContext {
      * But it only supports `int`.
      */
     public void renderRectangle(int color, float z, float left, float top, float right, float bottom) {
-        record RectangleState(RenderPipeline pipeline, TextureSetup textureSetup,
+        record RectangleState(GuiPipeline pipeline, TextureSetup textureSetup,
                               Matrix3x2f pose, ScreenRectangle scissorArea, ScreenRectangle bounds,
                               int color, float x0, float y0, float x1, float y1) implements GuiElementRenderState {
             @Override
@@ -280,7 +272,7 @@ public final class ScreenRenderingContext {
         ScreenRectangle scissorArea = guiGraphicsAccessor.biologydictionary$getScissorStack().peek();
         ScreenRectangle bounds = getBounds(left, top, right, bottom, pose, scissorArea);
         guiGraphicsAccessor.biologydictionary$getGuiRenderState().addGuiElement(new RectangleState(
-                RenderPipelines.GUI, TextureSetup.noTexture(),
+                GuiPipeline.DEFAULT, TextureSetup.noTexture(),
                 pose, scissorArea, bounds, color, left, top, right, bottom));
     }
 
@@ -291,7 +283,7 @@ public final class ScreenRenderingContext {
         int right = Math.round((left + width) * screenScale);
         int bottom = Math.round((top + height) * screenScale);
         try (ScaleRAII ignored = scaleToOriginalOnce()) {
-            getGuiGraphics().blitSprite(RenderPipelines.GUI_TEXTURED,
+            getGuiGraphics().blitSprite(GuiPipeline.TEXTURED,
                     highlighted ? BUTTON_HIGHLIGHTED : BUTTON, x, y, right - x, bottom - y);
         }
     }
@@ -301,11 +293,11 @@ public final class ScreenRenderingContext {
     }
 
     public void renderTexture(TextureInfo texture, float left, float top, float width, float height) {
-        renderTexture(texture, RenderPipelines.GUI_TEXTURED, left, top, width, height);
+        renderTexture(texture, GuiPipeline.TEXTURED, left, top, width, height);
     }
 
-    public void renderTexture(TextureInfo texture, RenderPipeline pipeline,
-                              float left, float top, float width, float height) {
+    private void renderTexture(TextureInfo texture, GuiPipeline pipeline,
+                               float left, float top, float width, float height) {
         renderTexture(texture, pipeline, 0.0F, 0.0F, texture.width(), texture.height(),
                 left, top, left + width, top + height);
     }
@@ -320,19 +312,19 @@ public final class ScreenRenderingContext {
     public void renderTexture(TextureInfo texture,
                               float textureLeft, float textureTop, float textureRight, float textureBottom,
                               float z, float left, float top, float right, float bottom) {
-        renderTexture(texture, RenderPipelines.GUI_TEXTURED, textureLeft, textureTop, textureRight, textureBottom,
+        renderTexture(texture, GuiPipeline.TEXTURED, textureLeft, textureTop, textureRight, textureBottom,
                 left, top, right, bottom);
     }
 
     public void renderTexture(TextureInfo texture, float left, float top, float u0, float v0, float u1, float v1) {
-        renderTexture(texture, RenderPipelines.GUI_TEXTURED, u0, v0, u1, v1,
+        renderTexture(texture, GuiPipeline.TEXTURED, u0, v0, u1, v1,
                 left, top, left + u1 - u0, top + v1 - v0);
     }
 
-    private void renderTexture(TextureInfo texture, RenderPipeline pipeline,
+    private void renderTexture(TextureInfo texture, GuiPipeline pipeline,
                                float textureLeft, float textureTop, float textureRight, float textureBottom,
                                float left, float top, float right, float bottom) {
-        record TextureState(RenderPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose,
+        record TextureState(GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose,
                             ScreenRectangle scissorArea, ScreenRectangle bounds,
                             float u0, float v0, float u1, float v1,
                             float x0, float y0, float x1, float y1) implements GuiElementRenderState {
@@ -345,9 +337,9 @@ public final class ScreenRenderingContext {
             }
         }
 
-        AbstractTexture abstractTexture = client.getTextureManager().getTexture(texture.location());
+        TextureHandle textureHandle = client.getTextureManager().getTexture(texture.location());
         TextureSetup textureSetup = TextureSetup.singleTexture(
-                abstractTexture.getTextureView(), abstractTexture.getSampler());
+                textureHandle.textureView(), textureHandle.sampler());
         float u0 = textureLeft / texture.width();
         float v0 = textureTop / texture.height();
         float u1 = textureRight / texture.width();
@@ -373,7 +365,7 @@ public final class ScreenRenderingContext {
 
     public void renderEffect(Holder<MobEffect> effect, float left, float top) {
         Identifier id = Hud.getMobEffectSprite(effect);
-        getGuiGraphics().blitSprite(RenderPipelines.GUI_TEXTURED, id, (int) left, (int) top, 18, 18);
+        getGuiGraphics().blitSprite(GuiPipeline.TEXTURED, id, (int) left, (int) top, 18, 18);
     }
 
     public void renderEffect(Holder<MobEffect> effect, float size, float left, float top) {
@@ -456,7 +448,7 @@ public final class ScreenRenderingContext {
                         (int) (getScreenWidth() / size), (int) (getScreenHeight() / size),
                         mouseX, mouseY, tooltipWidth, tooltipHeight);
         getGuiGraphics().tooltip(font, components, (int) (x / size - 8.0F), (int) (y / size + 16.0F),
-                positioner, Textures.BOOK_TOOLTIP, false);
+                positioner, Textures.BOOK_TOOLTIP, 0);
     }
 
     public void renderEntityBottomed(Entity entity, EntityRenderingCache cache,

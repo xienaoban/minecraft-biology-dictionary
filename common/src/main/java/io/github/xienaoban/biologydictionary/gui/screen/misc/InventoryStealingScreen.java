@@ -11,17 +11,16 @@ import io.github.xienaoban.biologydictionary.platform.util.PlayerUtils;
 import io.github.xienaoban.biologydictionary.platform.util.TextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerInput;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -31,8 +30,6 @@ import net.minecraft.world.phys.Vec3;
 public class InventoryStealingScreen extends AbstractContainerScreen<InventoryStealingMenu> {
     private final LivingEntity entity;
     private final int containerSize;
-    private float xMouse;
-    private float yMouse;
 
     private int tickCounter;
     private boolean hasDetected;
@@ -50,36 +47,29 @@ public class InventoryStealingScreen extends AbstractContainerScreen<InventorySt
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float tickDelta) {
-        this.xMouse = mouseX;
-        this.yMouse = mouseY;
-        super.extractRenderState(guiGraphics, mouseX, mouseY, tickDelta);
-    }
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
 
-    @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float tickDelta) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, tickDelta);
-
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Textures.STEALING_INVENTORY.location(), leftPos, topPos,
+        guiGraphics.blit(GuiPipeline.TEXTURED, Textures.STEALING_INVENTORY.location(), leftPos, topPos,
                 0, 0, imageWidth, imageHeight, (int) Textures.STEALING_INVENTORY.width(),
                 (int) Textures.STEALING_INVENTORY.height());
 
         final int wh = 18;
         final int mod = InventoryStealingMenu.calculateMod(containerSize);
         for (int i = 0; i < containerSize; i++) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Textures.STEALING_INVENTORY.location(),
+            guiGraphics.blit(GuiPipeline.TEXTURED, Textures.STEALING_INVENTORY.location(),
                     leftPos + 65 + (i % mod) * wh, topPos + 17 + (i / mod) * wh,
                     (int) Textures.STEALING_INVENTORY.width() - wh,
                     (int) Textures.STEALING_INVENTORY.height() - wh, wh, wh,
                     (int) Textures.STEALING_INVENTORY.width(), (int) Textures.STEALING_INVENTORY.height());
         }
 
-        InventoryScreen.extractEntityInInventoryFollowsMouse(guiGraphics, leftPos + 8, topPos + 18,
-                leftPos + 60, topPos + 88, 17, 0.25F, xMouse, yMouse, entity);
+        EntityPortraitWidget.extractEntityInInventoryFollowsMouse(guiGraphics, leftPos + 8, topPos + 18,
+                leftPos + 60, topPos + 88, 17, 0.25F, entity);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.text(font, title, titleLabelX, titleLabelY, 0x88FFFFFF, false);
         extractScreenMessage(guiGraphics);
     }
@@ -105,7 +95,7 @@ public class InventoryStealingScreen extends AbstractContainerScreen<InventorySt
     }
 
     @Override
-    protected void slotClicked(Slot slot, int slotId, int buttonNum, ContainerInput containerInput) {
+    protected void slotClicked(SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput) {
         if (slotId >= 0 && slotId < InventoryStealingMenu.EQUIPMENT_SLOTS) {
             Player player = getMenu().getPlayer();
             if (!getMenu().canModifyEquipment(player)) {
@@ -122,7 +112,7 @@ public class InventoryStealingScreen extends AbstractContainerScreen<InventorySt
                 }
             }
         }
-        super.slotClicked(slot, slotId, buttonNum, containerInput);
+        super.slotClicked(slotWidget, slotId, buttonNum, containerInput);
     }
 
     @Override
@@ -167,7 +157,7 @@ public class InventoryStealingScreen extends AbstractContainerScreen<InventorySt
 
         // Calculate the horizontal angle between entity's look direction and direction to player.
         double dotProduct = entityLookHorizontal.dot(toPlayerHorizontal);
-        double angle = Math.acos(Mth.clamp(dotProduct, -1D, 1D));
+        double angle = Math.acos(Math.clamp(dotProduct, -1D, 1D));
         double angleDegrees = Math.toDegrees(angle);
 
         // If the horizontal angle is within 66 degrees, consider the entity is looking at the player.

@@ -9,7 +9,7 @@ import io.github.xienaoban.biologydictionary.platform.util.TextUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -78,7 +78,7 @@ public final class TelescopeDiscoveryIndicatorRenderer {
     }
 
     private static void blitGene(GuiGraphicsExtractor guiGraphics, int x, int y, int u, int v, int width, int height) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Textures.GENE.location(), x, y, u, v, width, height,
+        guiGraphics.blit(GuiPipeline.TEXTURED, Textures.GENE.location(), x, y, u, v, width, height,
                 (int) Textures.GENE.width(), (int) Textures.GENE.height());
     }
 }
