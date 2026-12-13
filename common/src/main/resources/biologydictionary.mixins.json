@@ -1,0 +1,53 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "io.github.xienaoban.biologydictionary.mixin",
+    "compatibilityLevel": "JAVA_25",
+    "mixins": [
+        "MobEffectInstanceIMixin",
+        "TemptGoalIMixin",
+        "entity.AbstractHorseIMixin",
+        "entity.AgeableMobMixin",
+        "entity.AnimalIMixin",
+        "entity.AnimalMixin",
+        "entity.ArmadilloStateIMixin",
+        "entity.EntityIMixin",
+        "entity.EntityMixin",
+        "entity.FoxIMixin",
+        "entity.HorseIMixin",
+        "entity.LivingEntityIMixin",
+        "entity.MannequinIMixin",
+        "entity.MobIMixin",
+        "entity.PlayerMixin",
+        "entity.ServerPlayerIMixin",
+        "entity.ServerPlayerMixin",
+        "entity.VillagerMixin",
+        "entity.WanderingTraderMixin",
+        "loot.CompositeEntryBaseIMixin",
+        "loot.CompositeLootItemConditionIMixin",
+        "loot.LootItemIMixin",
+        "loot.LootPoolEntryContainerIMixin",
+        "loot.LootPoolIMixin",
+        "loot.UniformContainerBaseIMixin",
+        "loot.LootTableIMixin",
+        "loot.NestedLootTableIMixin",
+        "loot.SequenceFunctionIMixin",
+        "loot.SetItemCountFunctionIMixin",
+        "loot.TagEntryIMixin"
+    ],
+    "client": [
+        "MinecraftMixin",
+        "rendering.GuiGraphicsExtractorIMixin",
+        "rendering.HudMixin",
+        "rendering.FirstPersonHandsAndItemsRendererMixin",
+        "rendering.LevelRendererIMixin",
+        "rendering.LevelRendererMixin",
+        "rendering.PictureInPictureRendererMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "overwrites": {
+        "requireAnnotations": true
+    }
+}
