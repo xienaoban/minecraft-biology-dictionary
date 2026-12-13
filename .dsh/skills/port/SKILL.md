@@ -254,14 +254,15 @@ MC 第一方源码：`mc-source/<MC 版本>/`，可供查询。
 | `Mth.clamp(double, double, double)` | 删除，用 `Math.clamp` | 存在 |
 | 声音事件类型 | `SoundEvents.*` 是 `Holder<SoundEvent>`，`SimpleSoundInstance#forUI` 只收 `Holder` | 裸 `SoundEvent` |
 | `Consumable.OverrideConsumeSound` | 删除 | 存在 |
-| 实体水域状态 | `EntityFluidInteraction`（只读，由 tick 与方块推导），`wasTouchingWater` 字段删除 | `Entity#wasTouchingWater` 可写 |
+| 实体水域状态 | `wasTouchingWater` 字段删除，`EntityFluidInteraction` 只读；展示实体改为在 `LivingEntityRenderState#isInWater` 上补 | `Entity#wasTouchingWater` 可写 |
 | 命令权限谓词 | `requires` 必须是 `PermissionProviderCheck`，普通 lambda 在注册时抛 `UnsupportedOperationException` | 任意 `Predicate` |
 | 新增实体 | `RangedZombie`（抽象）与 `Frostbite`（`EntityTypes.FROSTBITE`） | 无 |
 
 几处容易漏的坑：
 
 - **Mixin 描述符编译期不校验**：`Hud#extractCrosshair` 这类方法签名变化，编译照过、启动才炸。移植后必须对每个 `method = "..."` 在目标源码里核一遍描述符，跑一次 `runTestServer` 才算过。
-- **`wasTouchingWater` 的替代**：GUI 展示实体不进世界、不 tick，`fluidInteraction` 永远没有 tracker，`isInWater()` 恒为 false（鱼会摆成搁浅姿势）。26.4 起靠 `EntityMixin` 的 `@Unique` 标记 + 注入 `isInWater()Z` 的 HEAD 来伪造，不要试图去写 `EntityFluidInteraction`（tracker 是私有嵌套类，且依赖世界方块）。
+- **展示实体的水域状态**：GUI 展示实体不进世界、不 tick，`fluidInteraction` 永远没有 tracker，`isInWater()` 恒为 false（鱼会摆成搁浅姿势）。26.4 起实体级没有可写入口（`wasTouchingWater` 已删，`EntityFluidInteraction` 的 tracker 是私有嵌套类且依赖世界方块），正确做法是在 `RenderUtils#extractRenderState` 里把 `LivingEntityRenderState#isInWater` 补成 `true`——该方法的调用点只有展示模型。**不要**注入 `Entity#isInWater()`：既为渲染临时实体污染全局实体，又会漏掉 NeoForge 的读取路径（见下一条）。
+- **NeoForge 会改 vanilla 方法体，不只是加钩子**：例如 `LivingEntityRenderer#createRenderState` 在 NeoForge 上填 `state.isInWater` 用的是 `entity.isInSwimmableLiquid()` 而不是 `isInWater()`。凡是"在实体上打标记、交给渲染层消费"的注入，Fabric 通过不代表 NeoForge 通过，必须两端各进一次游戏核对；能被两端共用的写法优先放在平台封装层的渲染状态出口。
 - **新增实体要同步两张表**：`EntityOrder`（`registerBuiltIn` 与 `registerVanilla` 都要加）与 `EntityVanillaDeobfuscation`，否则 `runTestServer` 的两个 gametest 会失败；失败时 testServer 运行目录会生成 `deobfuscation.txt`，其中就是可直接粘贴的正确条目与缩进。
 
 ### 26.3 → 26.2
