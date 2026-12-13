@@ -237,7 +237,32 @@ MC 第一方源码：`mc-source/<MC 版本>/`，可供查询。
 
 构建层（已在 26.4 空项目上实测）：Gradle 9.8.2、`net.fabricmc.fabric-loom` 1.19-SNAPSHOT、MDG 2.0.150、fabric-loader 0.20.1、fabric-api 0.169.3+26.4、NeoForge 26.4.0.25-beta、Cloth Config 26.4.173、JEI 32.3.0.7、Java 25。数据包 `data_major` 129 / `resource_major` 104。
 
-MC API 与数据层差异尚未梳理，26.3 → 26.4 移植时逐条补充。
+| 方面 | 26.4 | 26.3 |
+|------|------|------|
+| 渲染管线包名 | `com.mojang.blaze3d.pipeline.RenderPipeline` | `com.mojang.renderpearl.api.pipeline.RenderPipeline` |
+| 管线常量包名 | `client.renderer.pipeline.RenderPipelines` | `client.renderer.RenderPipelines` |
+| GUI 绘制的管线类型 | `GuiPipeline`（`GuiPipeline.DEFAULT` / `TEXTURED`） | `RenderPipeline`（`RenderPipelines.GUI` / `GUI_TEXTURED`） |
+| GUI 贴图 | `TextureManager#getTexture` 返回 `TextureHandle`（`textureView()` / `sampler()`） | `AbstractTexture`（`getTextureView()` / `getSampler()`） |
+| `Screen` / `Renderable` 渲染入口 | `extractRenderState(GuiGraphicsExtractor)`，鼠标与 tick 由 extractor 提供 | `(GuiGraphicsExtractor, int mouseX, int mouseY, float partialTick)` |
+| 鼠标坐标来源 | `MouseHandler#getScaledXPos/YPos(window)` | `MouseHandler#xpos()/ypos()` 手动按 GUI 缩放换算 |
+| `Hud#extractCrosshair` | `(GuiGraphicsExtractor)` | `(GuiGraphicsExtractor, DeltaTracker)` |
+| GUI tooltip 末参 | `int linesBeforeExtraSpace` | `boolean extraSpaceAfterFirstLine` |
+| 实体预览 | `EntityPortraitWidget#extractEntityInInventoryFollowsMouse` | `InventoryScreen#extractEntityInInventoryFollowsMouse` |
+| `Slot` 构造 | 需要 `Slot.Section`（`CONTAINER` / `EQUIPMENT`） | 无该参数 |
+| `slotClicked` 参数 | `SlotWidget` | `Slot` |
+| `AbstractWidget#visible` | `protected`，用 `isVisible()` | 直接可见 |
+| `Mth.clamp(double, double, double)` | 删除，用 `Math.clamp` | 存在 |
+| 声音事件类型 | `SoundEvents.*` 是 `Holder<SoundEvent>`，`SimpleSoundInstance#forUI` 只收 `Holder` | 裸 `SoundEvent` |
+| `Consumable.OverrideConsumeSound` | 删除 | 存在 |
+| 实体水域状态 | `EntityFluidInteraction`（只读，由 tick 与方块推导），`wasTouchingWater` 字段删除 | `Entity#wasTouchingWater` 可写 |
+| 命令权限谓词 | `requires` 必须是 `PermissionProviderCheck`，普通 lambda 在注册时抛 `UnsupportedOperationException` | 任意 `Predicate` |
+| 新增实体 | `RangedZombie`（抽象）与 `Frostbite`（`EntityTypes.FROSTBITE`） | 无 |
+
+几处容易漏的坑：
+
+- **Mixin 描述符编译期不校验**：`Hud#extractCrosshair` 这类方法签名变化，编译照过、启动才炸。移植后必须对每个 `method = "..."` 在目标源码里核一遍描述符，跑一次 `runTestServer` 才算过。
+- **`wasTouchingWater` 的替代**：GUI 展示实体不进世界、不 tick，`fluidInteraction` 永远没有 tracker，`isInWater()` 恒为 false（鱼会摆成搁浅姿势）。26.4 起靠 `EntityMixin` 的 `@Unique` 标记 + 注入 `isInWater()Z` 的 HEAD 来伪造，不要试图去写 `EntityFluidInteraction`（tracker 是私有嵌套类，且依赖世界方块）。
+- **新增实体要同步两张表**：`EntityOrder`（`registerBuiltIn` 与 `registerVanilla` 都要加）与 `EntityVanillaDeobfuscation`，否则 `runTestServer` 的两个 gametest 会失败；失败时 testServer 运行目录会生成 `deobfuscation.txt`，其中就是可直接粘贴的正确条目与缩进。
 
 ### 26.3 → 26.2
 
