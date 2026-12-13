@@ -40,7 +40,7 @@ public record WanderingTraderRetainSkill() implements EntityTargetedSkill<Wander
         if (!PlayerUtils.isCreative(ctx.player())) {
             PlayerUtils.getInventory(ctx.player()).add(new ItemStack(Items.BUCKET, 1));
         }
-        EntityUtils.playSound(ctx.entity(), SoundEvents.WANDERING_TRADER_DRINK_MILK);
+        EntityUtils.playSound(ctx.entity(), SoundEvents.WANDERING_TRADER_DRINK_MILK.value());
 
         IntProperty<WanderingTrader> property = VanillaEntityProperties.OfWanderingTrader.createDespawnDelayProperty();
         property.getFrom(ctx.entity());

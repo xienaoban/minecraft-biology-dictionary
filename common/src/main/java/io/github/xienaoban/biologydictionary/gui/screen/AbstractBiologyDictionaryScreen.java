@@ -575,7 +575,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
         @Override
         protected boolean onMouseDown(float mouseX, float mouseY, int button) {
             if (isMouseLeft(button)) {
-                ClientUtils.playScreenSound(client, SoundEvents.BOOK_PAGE_TURN, 1.0F, 0.8F);
+                ClientUtils.playScreenSound(client, SoundEvents.BOOK_PAGE_TURN.value(), 1.0F, 0.8F);
                 turn();
                 return true;
             }

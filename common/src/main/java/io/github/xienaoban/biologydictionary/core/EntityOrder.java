@@ -84,6 +84,7 @@ public final class EntityOrder {
         registrar.register(EntityTypes.ZOMBIE_VILLAGER);
         registrar.register(EntityTypes.HUSK);
         registrar.register(EntityTypes.DROWNED);
+        registrar.register(EntityTypes.FROSTBITE);
         registrar.register(EntityTypes.CREEPER);
         registrar.register(EntityTypes.SKELETON);
         registrar.register(EntityTypes.STRAY);
@@ -175,6 +176,7 @@ public final class EntityOrder {
         registrar.register(EntityTypes.BOGGED);
         registrar.register(EntityTypes.CAMEL_HUSK);
         registrar.register(EntityTypes.DROWNED);
+        registrar.register(EntityTypes.FROSTBITE);
         registrar.register(EntityTypes.HUSK);
         registrar.register(EntityTypes.PARCHED);
         registrar.register(EntityTypes.SKELETON);

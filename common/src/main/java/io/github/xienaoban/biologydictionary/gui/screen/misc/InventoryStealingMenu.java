@@ -95,7 +95,7 @@ public class InventoryStealingMenu extends AbstractContainerMenu {
         final int size = Math.min(container.getContainerSize(), MAX_SLOTS);
         final int mod = calculateMod(size);
         for (int i = 0; i < size; ++i) {
-            this.addSlot(new Slot(container, i, 66 + (i % mod) * wh, 18 + (i / mod) * wh));
+            this.addSlot(new Slot(container, i, 66 + (i % mod) * wh, 18 + (i / mod) * wh, Slot.Section.CONTAINER));
         }
 
         this.addStandardInventorySlots(inventory, 66, 112);
@@ -226,7 +226,7 @@ public class InventoryStealingMenu extends AbstractContainerMenu {
         private final Identifier emptyIcon;
 
         EntityEquipmentSlot(EquipmentSlot equipmentSlot, int x, int y, Identifier emptyIcon) {
-            super(new EntityEquipmentContainer(equipmentSlot), 0, x, y);
+            super(new EntityEquipmentContainer(equipmentSlot), 0, x, y, Slot.Section.EQUIPMENT);
             this.equipmentSlot = equipmentSlot;
             this.emptyIcon = emptyIcon;
         }

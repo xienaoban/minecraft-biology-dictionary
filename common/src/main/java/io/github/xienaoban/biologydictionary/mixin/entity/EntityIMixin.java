@@ -11,7 +11,4 @@ import java.util.List;
 public interface EntityIMixin {
     @Accessor("TAG_LIST_CODEC")
     static Codec<List<String>> biologydictionary$getTagListCodec() { throw new AssertionError(); }
-
-    @Accessor("wasTouchingWater")
-    void biologydictionary$setWasTouchingWater(boolean touchingWater);
 }

@@ -10,6 +10,7 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.sounds.SoundEvent;
@@ -141,7 +142,7 @@ public final class ClientUtils {
      *          net.minecraft.client.sounds.SoundManager)
      */
     public static void playScreenSound(Minecraft client, SoundEvent sound, float volume, float pitch) {
-        client.getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume));
+        client.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(sound), pitch, volume));
     }
 
     /**

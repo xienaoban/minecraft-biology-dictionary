@@ -19,6 +19,7 @@ import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 
 import net.minecraft.world.entity.EntityType;
@@ -33,8 +34,8 @@ public final class Commands {
             net.minecraft.commands.Commands.literal(BiologyDictionary.MOD_ID)
                 .then(net.minecraft.commands.Commands.literal("config")
                         .then(net.minecraft.commands.Commands.literal("reload")
-                                .requires(source -> source.permissions()
-                                        .hasPermission(Permissions.COMMANDS_ADMIN))
+                                .requires(net.minecraft.commands.Commands.hasPermission(
+                                        new PermissionCheck.Require(Permissions.COMMANDS_ADMIN)))
                                 .executes(Commands::reloadConfig)))
                 .then(net.minecraft.commands.Commands.literal("overview")
                         .then(net.minecraft.commands.Commands.argument("entity_type", IdentifierArgument.id())

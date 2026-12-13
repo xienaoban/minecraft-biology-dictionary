@@ -140,6 +140,8 @@ final class EntityVanillaDeobfuscation {
         /*----------*/ r(net.minecraft.world.entity.monster.zombie.Zombie.class, "net.minecraft.world.entity.monster.zombie.Zombie");
         /*------------*/ r(net.minecraft.world.entity.monster.zombie.Drowned.class, "net.minecraft.world.entity.monster.zombie.Drowned");
         /*------------*/ r(net.minecraft.world.entity.monster.zombie.Husk.class, "net.minecraft.world.entity.monster.zombie.Husk");
+        /*------------*/ r(net.minecraft.world.entity.monster.zombie.RangedZombie.class, "net.minecraft.world.entity.monster.zombie.RangedZombie");
+        /*--------------*/ r(net.minecraft.world.entity.monster.zombie.Frostbite.class, "net.minecraft.world.entity.monster.zombie.Frostbite");
         /*------------*/ r(net.minecraft.world.entity.monster.zombie.ZombieVillager.class, "net.minecraft.world.entity.monster.zombie.ZombieVillager");
         /*------------*/ r(net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.class, "net.minecraft.world.entity.monster.zombie.ZombifiedPiglin");
         /*------*/ r(net.minecraft.world.entity.ambient.AmbientCreature.class, "net.minecraft.world.entity.ambient.AmbientCreature");
@@ -178,7 +180,6 @@ final class EntityVanillaDeobfuscation {
         r(net.minecraft.world.entity.npc.InventoryCarrier.class, "net.minecraft.world.entity.npc.InventoryCarrier");
         r(net.minecraft.world.entity.npc.Npc.class, "net.minecraft.world.entity.npc.Npc");
         r(net.minecraft.world.entity.npc.villager.VillagerDataHolder.class, "net.minecraft.world.entity.npc.villager.VillagerDataHolder");
-        r(net.minecraft.world.item.component.Consumable.OverrideConsumeSound.class, "net.minecraft.world.item.component.Consumable$OverrideConsumeSound");
         r(net.minecraft.world.item.trading.Merchant.class, "net.minecraft.world.item.trading.Merchant");
         r(net.minecraft.world.level.entity.EntityAccess.class, "net.minecraft.world.level.entity.EntityAccess");
         r(net.minecraft.world.level.gameevent.vibrations.VibrationSystem.class, "net.minecraft.world.level.gameevent.vibrations.VibrationSystem");

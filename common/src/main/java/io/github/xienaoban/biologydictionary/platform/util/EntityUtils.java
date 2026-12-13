@@ -1,6 +1,5 @@
 package io.github.xienaoban.biologydictionary.platform.util;
 
-import io.github.xienaoban.biologydictionary.mixin.entity.EntityIMixin;
 import io.github.xienaoban.biologydictionary.mixin.entity.HorseIMixin;
 import io.github.xienaoban.biologydictionary.mixin.entity.LivingEntityIMixin;
 import io.github.xienaoban.biologydictionary.mixin.entity.MobIMixin;
@@ -413,7 +412,7 @@ public final class EntityUtils {
     }
 
     public static void setInWater(Entity entity, boolean inWater) {
-        ((EntityIMixin) entity).biologydictionary$setWasTouchingWater(inWater);
+        ((InWaterOverridable) entity).biologydictionary$setInWater(inWater);
     }
 
     public static GoalSelector getGoalSelector(Mob entity) {

@@ -95,7 +95,7 @@ public final class BiologyDictionaryEvent {
             if (blockState.getBlock() instanceof BeehiveBlock) {
                 ClientNetManager.requestBeehiveInfo(pos);
                 ClientUtils.setScreen(client, new BeehiveScreen(pos));
-                ClientUtils.playScreenSound(client, SoundEvents.HONEYCOMB_WAX_ON, 1.0F, 0.8F);
+                ClientUtils.playScreenSound(client, SoundEvents.HONEYCOMB_WAX_ON.value(), 1.0F, 0.8F);
                 return;
             }
             target = null;
@@ -118,7 +118,7 @@ public final class BiologyDictionaryEvent {
                     DiscoverySources.ENTITY_DETAIL_SCREEN, player, target);
             ClientUtils.setScreen(client, new BdEntityDetailScreen(properties));
         }
-        ClientUtils.playScreenSound(client, SoundEvents.BOOK_PAGE_TURN, 1.0F, 0.8F);
+        ClientUtils.playScreenSound(client, SoundEvents.BOOK_PAGE_TURN.value(), 1.0F, 0.8F);
     }
 
     private static void resetHit() {
