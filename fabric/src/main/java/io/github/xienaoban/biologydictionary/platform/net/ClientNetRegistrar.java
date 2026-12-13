@@ -11,9 +11,7 @@ public final class ClientNetRegistrar {
     private ClientNetRegistrar() {}
 
     public static void registerClientReceivers() {
-        for (PacketPayloads.Entry<?> payload : PacketPayloads.ENTRIES) {
-            registerClientReceiver(payload);
-        }
+        for (PacketPayloads.Entry<?> payload : PacketPayloads.ENTRIES) { registerClientReceiver(payload); }
     }
 
     private static <T extends Packet> void registerClientReceiver(PacketPayloads.Entry<T> payload) {

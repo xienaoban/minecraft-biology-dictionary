@@ -28,9 +28,7 @@ public class TextUtilsTest {
 
                 String key = (String) field.get(null);
                 checked++;
-                if (!TextUtils.hasTranslation(key)) {
-                    missing.add(name + " = \"" + key + "\"");
-                }
+                if (!TextUtils.hasTranslation(key)) { missing.add(name + " = \"" + key + "\""); }
             }
 
             if (!missing.isEmpty()) {

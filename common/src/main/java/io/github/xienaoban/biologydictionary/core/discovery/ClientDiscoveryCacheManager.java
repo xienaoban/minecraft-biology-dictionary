@@ -33,9 +33,7 @@ public final class ClientDiscoveryCacheManager implements ConfigsUpdateCallback 
     public void onConfigsUpdate(Configs.ClientConfigs clientConfigs, Configs.ServerConfigs serverConfigs) {
         Configs.ServerConfigs.DiscoveryStrategyMode newMode = serverConfigs.getDiscoveryStrategy();
         boolean newShared = serverConfigs.isDiscoveryGlobalShared();
-        if (newMode == mode && newShared == globalShared) {
-            return;
-        }
+        if (newMode == mode && newShared == globalShared) { return; }
         mode = newMode;
         globalShared = newShared;
         delegate = switch (newMode) {

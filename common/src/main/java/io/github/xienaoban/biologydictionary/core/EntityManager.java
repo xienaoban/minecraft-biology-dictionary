@@ -46,9 +46,7 @@ public final class EntityManager {
             EntityDictionaryEntry entry;
             try {
                 Entity entity = entityType.create(level, EntitySpawnReason.LOAD);
-                if (entity == null) {
-                    throw new IllegalStateException("Entity type returned null from create().");
-                }
+                if (entity == null) { throw new IllegalStateException("Entity type returned null from create()."); }
                 if (!(entity instanceof LivingEntity)) { continue; }
                 entry = new EntityDictionaryEntry(entityType, entity.getClass());
             } catch (Throwable e) {
@@ -76,19 +74,13 @@ public final class EntityManager {
             if (oa != null && ob != null) {
                 return Integer.compare(oa, ob);
             }
-            else if (oa != null || ob != null) {
-                return oa == null ? 1 : -1;
-            }
+            else if (oa != null || ob != null) { return oa == null ? 1 : -1; }
             Identifier ia = a.getId();
             Identifier ib = b.getId();
             int cmp = ia.getNamespace().compareTo(ib.getNamespace());
             if (cmp != 0) {
-                if (IdentifierUtils.isMc(ia)) {
-                    return 1;
-                }
-                if (IdentifierUtils.isMc(ib)) {
-                    return -1;
-                }
+                if (IdentifierUtils.isMc(ia)) { return 1; }
+                if (IdentifierUtils.isMc(ib)) { return -1; }
                 return cmp;
             }
             int failedCmp = Boolean.compare(a.isInstanceCreationFailed(), b.isInstanceCreationFailed());
@@ -96,15 +88,11 @@ public final class EntityManager {
             String pa = ia.getPath(), pb = ib.getPath();
             return new StringBuilder(pa).reverse().compareTo(new StringBuilder(pb).reverse());
         });
-        for (int i = sortedEntries.size() - 1; i >= 0; --i) {
-            sortedEntries.get(i).setSortId(i);
-        }
+        for (int i = sortedEntries.size() - 1; i >= 0; --i) { sortedEntries.get(i).setSortId(i); }
     }
 
     private void initEntitiesSortTreeNode() {
-        for (EntityTreeNode node : tree.values()) {
-            node.sortSons();
-        }
+        for (EntityTreeNode node : tree.values()) { node.sortSons(); }
     }
 
     private EntityTreeNode getOrCreateEntityTreeNode(Class<? extends Entity> clazz) {
@@ -168,9 +156,7 @@ public final class EntityManager {
             dfsEntityTreePrivate(root, 0, frontVisitor, rearVisitor);
         }
         else {
-            for (var son : root.getSons()) {
-                dfsEntityTreePrivate(son, 1, frontVisitor, rearVisitor);
-            }
+            for (var son : root.getSons()) { dfsEntityTreePrivate(son, 1, frontVisitor, rearVisitor); }
         }
     }
 
@@ -178,9 +164,7 @@ public final class EntityManager {
                                       TreeNodeVisitor<EntityTreeNode> rearVisitor) {
         if (frontVisitor.execute(root, depth)) {
             int d2 = depth + 1;
-            for (var son : root.getSons()) {
-                dfsEntityTreePrivate(son, d2, frontVisitor, rearVisitor);
-            }
+            for (var son : root.getSons()) { dfsEntityTreePrivate(son, d2, frontVisitor, rearVisitor); }
         }
         rearVisitor.execute(root, depth);
     }

@@ -149,9 +149,7 @@ public final class EntityVariantPropertyBundle {
                  clazz = clazz.getSuperclass()) {
                 try {
                     Method method = clazz.getDeclaredMethod("getVariant");
-                    if (method.getParameterCount() == 0) {
-                        return method;
-                    }
+                    if (method.getParameterCount() == 0) { return method; }
                 } catch (NoSuchMethodException ignored) {
                 }
             }
@@ -164,9 +162,7 @@ public final class EntityVariantPropertyBundle {
                  clazz = clazz.getSuperclass()) {
                 for (Method method : clazz.getDeclaredMethods()) {
                     if (!method.getName().equals("setVariant") || method.getParameterCount() != 1) { continue; }
-                    if (method.getParameterTypes()[0].isAssignableFrom(variantClass)) {
-                        return method;
-                    }
+                    if (method.getParameterTypes()[0].isAssignableFrom(variantClass)) { return method; }
                 }
             }
             return null;
@@ -314,9 +310,7 @@ public final class EntityVariantPropertyBundle {
             if (name == null) { return null; }
 
             for (Enum<?> variant : variantClazz.getEnumConstants()) {
-                if (variant.name().equals(name)) {
-                    return variant;
-                }
+                if (variant.name().equals(name)) { return variant; }
             }
             return null;
         }

@@ -77,9 +77,7 @@ public class InventoryStealingScreen extends AbstractContainerScreen<InventorySt
     @Override
     protected void containerTick() {
         // Only check in survival mode and not already detected.
-        if (hasDetected) {
-            return;
-        }
+        if (hasDetected) { return; }
 
         tickCounter++;
         if (tickCounter % 10 == 0) {
@@ -107,9 +105,7 @@ public class InventoryStealingScreen extends AbstractContainerScreen<InventorySt
             if (!warnedEquipmentSwallow) {
                 warnedEquipmentSwallow = true;
                 sendScreenWarning(TextUtils.translate(Lang.TEXT_EQUIPMENT_MAY_BE_SWALLOWED));
-                if (!PlayerUtils.isCreative(player)) {
-                    return;
-                }
+                if (!PlayerUtils.isCreative(player)) { return; }
             }
         }
         super.slotClicked(slotWidget, slotId, buttonNum, containerInput);
@@ -135,9 +131,7 @@ public class InventoryStealingScreen extends AbstractContainerScreen<InventorySt
      */
     public static boolean isEntityDetectedBy(LivingEntity entity, Player player) {
         // First check line of sight.
-        if (!entity.hasLineOfSight(player)) {
-            return false;
-        }
+        if (!entity.hasLineOfSight(player)) { return false; }
 
         // Then check if the entity is looking towards the player horizontally.
         Vec3 entityEyePos = entity.getEyePosition(1F);
@@ -173,9 +167,7 @@ public class InventoryStealingScreen extends AbstractContainerScreen<InventorySt
      * @return true if the player is in survival mode and the entity detected them
      */
     public static boolean isPlayerCaughtByEntity(LivingEntity entity, Player player) {
-        if (PlayerUtils.isCreative(player)) {
-            return false;
-        }
+        if (PlayerUtils.isCreative(player)) { return false; }
         return isEntityDetectedBy(entity, player);
     }
 

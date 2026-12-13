@@ -93,9 +93,7 @@ public class RegistrarsTest {
 
         public void validate(Class<?> clazz) {
             String className = clazz.getName();
-            if (!seenClasses.add(className)) {
-                throw new AssertionError("Duplicate class: " + className);
-            }
+            if (!seenClasses.add(className)) { throw new AssertionError("Duplicate class: " + className); }
         }
 
         public int getCount() {
@@ -120,9 +118,7 @@ public class RegistrarsTest {
                 String clazzSimpleName = clazz.getSimpleName();
 
                 // TurnPageCommonWidget is an exception
-                if (clazzSimpleName.startsWith("TurnPage")) {
-                    return;
-                }
+                if (clazzSimpleName.startsWith("TurnPage")) { return; }
 
                 if (!clazzSimpleName.startsWith(entitySimpleName)) {
                     throw new AssertionError(clazz.getName() + " must start with \"" + entitySimpleName +

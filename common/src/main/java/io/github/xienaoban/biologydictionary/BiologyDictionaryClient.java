@@ -123,9 +123,7 @@ public final class BiologyDictionaryClient {
         if (ClientWorldSession.get() == null) { return; }
 
         Component text;
-        while ((text = pendingTextBoxLogs.poll()) != null) {
-            printLogToTextBox(text, null);
-        }
+        while ((text = pendingTextBoxLogs.poll()) != null) { printLogToTextBox(text, null); }
     }
 
     public static boolean shouldShowOnlyDiscoveredEntities() {

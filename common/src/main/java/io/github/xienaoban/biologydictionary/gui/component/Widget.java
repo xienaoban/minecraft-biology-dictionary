@@ -27,12 +27,8 @@ public abstract class Widget extends ScreenElement {
     private final int rows, columns;
 
     public Widget(int rows, int columns) {
-        if (rows <= 0 || rows > Page.ROWS) {
-            throw new IllegalStateException("Unexpected value: " + rows);
-        }
-        if (columns <= 0 || columns > Page.COLUMNS) {
-            throw new IllegalStateException("Unexpected value: " + columns);
-        }
+        if (rows <= 0 || rows > Page.ROWS) { throw new IllegalStateException("Unexpected value: " + rows); }
+        if (columns <= 0 || columns > Page.COLUMNS) { throw new IllegalStateException("Unexpected value: " + columns); }
         this.rows = rows;
         this.columns = columns;
         getBox().setSize(calcWidth(columns), calcHeight(rows));
@@ -67,8 +63,6 @@ public abstract class Widget extends ScreenElement {
             lineWidth += (currentLine.size() > 1 ? separatorWidth : 0) + itemWidth;
         }
 
-        if (!currentLine.isEmpty()) {
-            tooltip.add(TextUtils.concat(currentLine, separator));
-        }
+        if (!currentLine.isEmpty()) { tooltip.add(TextUtils.concat(currentLine, separator)); }
     }
 }

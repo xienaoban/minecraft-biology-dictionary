@@ -58,9 +58,7 @@ public class WarningDialog extends Dialog {
     public WarningDialog addButton(Component label, int style, Runnable action) {
         LongButton btn = new LongButton(label, style, () -> {
             close();
-            if (action != null) {
-                action.run();
-            }
+            if (action != null) { action.run(); }
         });
         btn.setParent(this);
         buttons.add(btn);
@@ -83,9 +81,7 @@ public class WarningDialog extends Dialog {
 
         if (buttons.isEmpty()) { return; }
         float totalW = 0;
-        for (LongButton b : buttons) {
-            totalW += b.getBox().getWidth();
-        }
+        for (LongButton b : buttons) { totalW += b.getBox().getWidth(); }
         totalW += BUTTON_GAP * (buttons.size() - 1);
         float bx = panelBox.getLeft() + (panelBox.getWidth() - totalW) / 2F;
         float by = panelBox.getBottom() - LongButton.HEIGHT - 8;

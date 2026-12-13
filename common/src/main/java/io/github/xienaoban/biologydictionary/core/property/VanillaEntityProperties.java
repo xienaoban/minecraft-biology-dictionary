@@ -132,16 +132,12 @@ public final class VanillaEntityProperties {
 
     private static <EP extends EntityProperty<?>> EP g(EntityProperties<?> ep, String key) {
         EP val = ep.getVanilla(key);
-        if (val == null) {
-            throw new RuntimeException("Vanilla entity property \"" + key + "\" not found!");
-        }
+        if (val == null) { throw new RuntimeException("Vanilla entity property \"" + key + "\" not found!"); }
         return val;
     }
 
     private static void p(Map<String, EntityProperty<?>> map, EntityProperty<?>... properties) {
-        for (EntityProperty<?> property : properties) {
-            map.put(property.name(), property);
-        }
+        for (EntityProperty<?> property : properties) { map.put(property.name(), property); }
     }
 
     static void init() {

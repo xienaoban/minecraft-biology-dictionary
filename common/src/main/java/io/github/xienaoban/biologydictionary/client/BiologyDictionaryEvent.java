@@ -53,13 +53,9 @@ public final class BiologyDictionaryEvent {
 
     public static void stealInventoryFromCrosshair(Minecraft client) {
         LocalPlayer player = ClientUtils.getClientPlayer(client);
-        if (player == null || !(client.hitResult instanceof EntityHitResult entityHit)) {
-            return;
-        }
+        if (player == null || !(client.hitResult instanceof EntityHitResult entityHit)) { return; }
         Entity target = entityHit.getEntity();
-        if (!(target instanceof LivingEntity livingEntity)) {
-            return;
-        }
+        if (!(target instanceof LivingEntity livingEntity)) { return; }
         if (InventoryStealingScreen.isPlayerCaughtByEntity(livingEntity, player)) {
             BiologyDictionaryClient.sendCenteredWarning(TextUtils.translate(Lang.TEXT_ENTITY_LOOKING_AT_YOU));
             return;

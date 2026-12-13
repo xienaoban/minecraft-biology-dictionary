@@ -55,9 +55,7 @@ public final class EntitySelectionCardWidget extends EntityCardWidget {
     protected boolean onMouseDown(float mouseX, float mouseY, int button) {
         if (!isMouseLeft(button)) { return super.onMouseDown(mouseX, mouseY, button); }
         boolean selected = selection.add(entry.getType());
-        if (!selected) {
-            selection.remove(entry.getType());
-        }
+        if (!selected) { selection.remove(entry.getType()); }
         ClientUtils.playScreenSound(
                 selected ? SoundEvents.WOODEN_BUTTON_CLICK_ON : SoundEvents.WOODEN_BUTTON_CLICK_OFF,
                 1.0F, 0.8F);

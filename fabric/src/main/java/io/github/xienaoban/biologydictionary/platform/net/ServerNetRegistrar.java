@@ -11,9 +11,7 @@ public final class ServerNetRegistrar {
     private ServerNetRegistrar() {}
 
     public static void registerCommonPayloads() {
-        for (PacketPayloads.Entry<?> payload : PacketPayloads.ENTRIES) {
-            registerCommonPayload(payload);
-        }
+        for (PacketPayloads.Entry<?> payload : PacketPayloads.ENTRIES) { registerCommonPayload(payload); }
     }
 
     private static <T extends Packet> void registerCommonPayload(PacketPayloads.Entry<T> payload) {

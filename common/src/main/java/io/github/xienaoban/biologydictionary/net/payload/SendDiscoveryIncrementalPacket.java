@@ -75,15 +75,11 @@ public record SendDiscoveryIncrementalPacket(int entityId, EntityType<?> entityT
             ClientUtils.addToast(DiscoveryToast.bySelf(packet.entityType));
 
             // Swing if INTERACT
-            if (packet.record.source() == DiscoverySources.INTERACT) {
-                PlayerUtils.swingMainHand(player);
-            }
+            if (packet.record.source() == DiscoverySources.INTERACT) { PlayerUtils.swingMainHand(player); }
 
             // Highlight the discovered entity for 4 seconds
             Entity target = level != null ? level.getEntity(packet.entityId) : null;
-            if (target != null) {
-                cws.getHighlightManager().highlightEntity(target, 4 * 20);
-            }
+            if (target != null) { cws.getHighlightManager().highlightEntity(target, 4 * 20); }
         }}
         CO.receive(this, ctx);
     }

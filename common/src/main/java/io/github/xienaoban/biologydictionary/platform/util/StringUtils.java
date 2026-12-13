@@ -2,9 +2,7 @@ package io.github.xienaoban.biologydictionary.platform.util;
 
 public class StringUtils {
     public static String camelToSnake(String camelCase) {
-        if (camelCase == null || camelCase.isEmpty()) {
-            return camelCase;
-        }
+        if (camelCase == null || camelCase.isEmpty()) { return camelCase; }
         String regex = "([a-z0-9])([A-Z])";
         String replacement = "$1_$2";
         return camelCase.replaceAll(regex, replacement).toLowerCase();
@@ -19,9 +17,7 @@ public class StringUtils {
     }
 
     public static String snakeToCamel(String snakeCase, boolean lowerFalseUpperTrue) {
-        if (snakeCase == null || snakeCase.isEmpty()) {
-            return snakeCase;
-        }
+        if (snakeCase == null || snakeCase.isEmpty()) { return snakeCase; }
         StringBuilder sb = new StringBuilder();
         boolean nextUpperCase = lowerFalseUpperTrue;
         for (int i = 0; i < snakeCase.length(); i++) {

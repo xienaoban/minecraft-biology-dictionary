@@ -37,23 +37,15 @@ public class LootTableUtilsTest {
                 List<LootTableUtils.LootEntry> entries = LootTableUtils.parseLootEntries(lootTable);
 
                 for (LootTableUtils.LootEntry entry : entries) {
-                    if (entry.item() == null) {
-                        throw new AssertionError("Loot entry has null item");
-                    }
+                    if (entry.item() == null) { throw new AssertionError("Loot entry has null item"); }
                     if (entry.minCount() < 1 || entry.maxCount() < entry.minCount()) {
                         throw new AssertionError("Invalid count range: " + entry.minCount() + ".." + entry.maxCount());
                     }
-                    if (Float.isNaN(entry.dropChance())) {
-                        throw new AssertionError("Drop chance is NaN");
-                    }
-                    if (entry.conditions() == null) {
-                        throw new AssertionError("Conditions are null");
-                    }
+                    if (Float.isNaN(entry.dropChance())) { throw new AssertionError("Drop chance is NaN"); }
+                    if (entry.conditions() == null) { throw new AssertionError("Conditions are null"); }
                 }
 
-                if (!entries.isEmpty()) {
-                    nonEmptyTables++;
-                }
+                if (!entries.isEmpty()) { nonEmptyTables++; }
                 parsedEntries += entries.size();
             } catch (Throwable throwable) {
                 failures.add(key + ": " + throwable);

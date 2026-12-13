@@ -39,9 +39,7 @@ public final class SavedDataDiscoveryStorage extends SavedData {
             return Packed.CODEC.decode(ops, input)
                     .map(pair -> {
                         SavedDataDiscoveryStorage storage = new SavedDataDiscoveryStorage(pair.getFirst());
-                        if (migrated) {
-                            storage.setDirty();
-                        }
+                        if (migrated) { storage.setDirty(); }
                         return new Pair<>(storage, pair.getSecond());
                     });
         }
@@ -69,9 +67,7 @@ public final class SavedDataDiscoveryStorage extends SavedData {
             Map<EntityType<?>, DiscoveryRecord> entityMap = new HashMap<>();
             for (var discoveryEntry : entry.getValue().entrySet()) {
                 EntityType<?> type = EntityUtils.getEntityType(discoveryEntry.getKey());
-                if (type != null) {
-                    entityMap.put(type, discoveryEntry.getValue());
-                }
+                if (type != null) { entityMap.put(type, discoveryEntry.getValue()); }
             }
             data.put(entry.getKey(), entityMap);
         }
@@ -107,12 +103,8 @@ public final class SavedDataDiscoveryStorage extends SavedData {
 
     public boolean put(UUID playerUUID, EntityType<?> entityType, DiscoveryRecord record) {
         Map<EntityType<?>, DiscoveryRecord> playerData = data.computeIfAbsent(playerUUID, key -> new HashMap<>());
-        if (playerData.putIfAbsent(entityType, record) != null) {
-            return false;
-        }
-        if (record.discoverer().equals(playerUUID)) {
-            stats.append(entityType, record);
-        }
+        if (playerData.putIfAbsent(entityType, record) != null) { return false; }
+        if (record.discoverer().equals(playerUUID)) { stats.append(entityType, record); }
         setDirty();
         return true;
     }

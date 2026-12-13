@@ -27,9 +27,7 @@ public record ReplyPlayerNamesPacket(Map<UUID, String> names) implements Packet 
     private static Map<UUID, String> readNames(FriendlyByteBuf buf) {
         int size = buf.readVarInt();
         Map<UUID, String> names = new HashMap<>(size);
-        for (int i = 0; i < size; i++) {
-            names.put(buf.readUUID(), buf.readUtf());
-        }
+        for (int i = 0; i < size; i++) { names.put(buf.readUUID(), buf.readUtf()); }
         return names;
     }
 

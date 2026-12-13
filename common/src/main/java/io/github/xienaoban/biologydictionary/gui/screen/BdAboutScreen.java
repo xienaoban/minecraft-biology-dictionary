@@ -85,9 +85,7 @@ public class BdAboutScreen extends AbstractBiologyDictionaryScreen {
             super(1, Page.COLUMNS);
             List<EntityManager.EntityDictionaryEntry> failedEntries = new ArrayList<>();
             for (EntityManager.EntityDictionaryEntry entry : WorldSession.get().getEntityManager().getEntityEntries()) {
-                if (entry.isInstanceCreationFailed()) {
-                    failedEntries.add(entry);
-                }
+                if (entry.isInstanceCreationFailed()) { failedEntries.add(entry); }
             }
             failedEntries.sort(Comparator.comparing(entry -> EntityUtils.getEntityTypeIdName(entry.getType())));
 

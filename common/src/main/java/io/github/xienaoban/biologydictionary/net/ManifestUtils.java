@@ -106,9 +106,7 @@ public final class ManifestUtils {
         }
 
         String serverVersion = server == null ? "" : server.modVersion();
-        if (serverVersion.isEmpty()) {
-            serverVersion = "?";
-        }
+        if (serverVersion.isEmpty()) { serverVersion = "?"; }
         ClientUtils.sendTextBoxMessage(TextUtils.modLog(TextUtils.translate(
                 Lang.TEXT_SERVER_MANIFEST_MISMATCH, DevUtils.getModVersion(), serverVersion)));
     }
@@ -119,9 +117,7 @@ public final class ManifestUtils {
      * @return the manifest, or null when the document is not a mapping
      */
     private static Manifest parse(String manifestYaml) {
-        if (!(LOADER.load(manifestYaml) instanceof Map<?, ?> map)) {
-            return null;
-        }
+        if (!(LOADER.load(manifestYaml) instanceof Map<?, ?> map)) { return null; }
         String modVersion = Objects.toString(map.get(KEY_MOD_VERSION), "");
         int protocolVersion = map.get(KEY_PROTOCOL_VERSION) instanceof Number number
                 ? number.intValue() : Integer.MIN_VALUE;
@@ -146,9 +142,7 @@ public final class ManifestUtils {
         Set<String> set = new HashSet<>();
         if (value instanceof Iterable<?> list) {
             for (Object element : list) {
-                if (element != null) {
-                    set.add(element.toString());
-                }
+                if (element != null) { set.add(element.toString()); }
             }
         }
         return set;

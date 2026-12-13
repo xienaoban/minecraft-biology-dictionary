@@ -22,9 +22,7 @@ public final class PacketUtil {
     @SuppressWarnings("unchecked")
     public static <T extends Packet> CustomPacketPayload.Type<T> getType(Class<T> clazz) {
         CustomPacketPayload.Type<?> type = TYPE_CACHE.get(clazz);
-        if (type == null) {
-            throw new IllegalArgumentException("Packet type not registered: " + clazz.getName());
-        }
+        if (type == null) { throw new IllegalArgumentException("Packet type not registered: " + clazz.getName()); }
         return (CustomPacketPayload.Type<T>) type;
     }
 

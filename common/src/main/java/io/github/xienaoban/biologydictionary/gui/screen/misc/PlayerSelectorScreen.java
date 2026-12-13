@@ -55,9 +55,7 @@ public class PlayerSelectorScreen extends AbstractBiologyDictionaryScreen {
 
         @Override
         protected boolean onMouseDown(float mouseX, float mouseY, int button) {
-            if (isMouseLeft(button)) {
-                onClose();
-            }
+            if (isMouseLeft(button)) { onClose(); }
             return true;
         }
     }

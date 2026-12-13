@@ -22,8 +22,6 @@ public abstract class EntityPropertyIconWidget<E extends Entity> extends EntityP
     @Override
     protected void onResize(int width, int height) {
         super.onResize(width, height);
-        if (icon != null) {
-            icon.getBox().setPosition(getBox().getLeft(), getBox().getTop());
-        }
+        if (icon != null) { icon.getBox().setPosition(getBox().getLeft(), getBox().getTop()); }
     }
 }

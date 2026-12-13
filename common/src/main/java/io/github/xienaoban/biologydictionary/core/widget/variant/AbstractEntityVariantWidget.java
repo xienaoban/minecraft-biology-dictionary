@@ -63,17 +63,13 @@ public abstract class AbstractEntityVariantWidget<E extends Entity, V> extends E
 
         size = variantCnt;
         List<V> variants = getAllVariants();
-        if (variantCnt != variants.size()) {
-            throw new RuntimeException("mismatch");
-        }
+        if (variantCnt != variants.size()) { throw new RuntimeException("mismatch"); }
 
         int lines = (variantCnt + maxDisplayCntPerLine - 1) / maxDisplayCntPerLine;
         int minCnt = variantCnt / lines;
         int mod = variantCnt % lines;
         displayCntPerRow = new int[lines];
-        for (int i = 0; i < lines; ++i, --mod) {
-            displayCntPerRow[i] = minCnt + (mod > 0 ? 1 : 0);
-        }
+        for (int i = 0; i < lines; ++i, --mod) { displayCntPerRow[i] = minCnt + (mod > 0 ? 1 : 0); }
         variantWidth = getBox().getWidth() / displayCntPerRow[0] - 1;
         variantHeight = getBox().getHeight() / lines - 1;
         variantElements = new ArrayList<>(size());
@@ -152,21 +148,15 @@ public abstract class AbstractEntityVariantWidget<E extends Entity, V> extends E
     }
 
     protected final void setVariantElementWidthFix(float widthFix) {
-        for (VariantElement ve : variantElements) {
-            ve.setWidthFix(widthFix);
-        }
+        for (VariantElement ve : variantElements) { ve.setWidthFix(widthFix); }
     }
 
     protected final void setVariantElementHeightFix(float heightFix) {
-        for (VariantElement ve : variantElements) {
-            ve.setHeightFix(heightFix);
-        }
+        for (VariantElement ve : variantElements) { ve.setHeightFix(heightFix); }
     }
 
     protected final void setBackgroundBars(TextureInfo texture, int textureLeft, int textureTop) {
-        for (BackgroundBar bar : backgroundBars) {
-            bar.setParent(null);
-        }
+        for (BackgroundBar bar : backgroundBars) { bar.setParent(null); }
         backgroundBars.clear();
         for (int i = 0; i < displayCntPerRow.length; ++i) {
             BackgroundBar bar = new BackgroundBar(texture, textureLeft, textureTop);
@@ -180,9 +170,7 @@ public abstract class AbstractEntityVariantWidget<E extends Entity, V> extends E
     private void checkChosenVariant() {
         V curr = getVariantClient(e());
         V last = getChosenVariant();
-        if (equals(curr, last)) {
-            return;
-        }
+        if (equals(curr, last)) { return; }
         chosenIndex = getVariantIndex(curr);
     }
 
@@ -191,9 +179,7 @@ public abstract class AbstractEntityVariantWidget<E extends Entity, V> extends E
         boolean hit = false;
         for (int i = 0; i < size; ++i) {
             if (equals(variant, variantElements.get(i).variant)) {
-                if (hit) {
-                    throw new RuntimeException("Multiple hit variants!");
-                }
+                if (hit) { throw new RuntimeException("Multiple hit variants!"); }
                 hit = true;
                 idx = i;
             }
@@ -204,9 +190,7 @@ public abstract class AbstractEntityVariantWidget<E extends Entity, V> extends E
     @Override
     protected void onTick(int ticks) {
         super.onTick(ticks);
-        if (ticks % 10 == 5) {
-            checkChosenVariant();
-        }
+        if (ticks % 10 == 5) { checkChosenVariant(); }
     }
 
     @Override
@@ -327,9 +311,7 @@ public abstract class AbstractEntityVariantWidget<E extends Entity, V> extends E
         protected void onRender(ScreenRenderingContext ctx) {
             super.onRender(ctx);
 
-            if (nameWidth == -1) {
-                nameWidth = ctx.calcTextWidth(name) * FONT_SIZE;
-            }
+            if (nameWidth == -1) { nameWidth = ctx.calcTextWidth(name) * FONT_SIZE; }
 
             renderEntity(ctx);
 
@@ -341,9 +323,7 @@ public abstract class AbstractEntityVariantWidget<E extends Entity, V> extends E
                     renderVariantNameAuto(ctx);
                 }
             } else if (isInBox(ctx.getElementScreen().getHoveredElement())) {
-                if (isAllowedToChoose()) {
-                    renderCheckMark(ctx, false);
-                }
+                if (isAllowedToChoose()) { renderCheckMark(ctx, false); }
                 renderVariantName(ctx);
             } else {
                 renderVariantNameAuto(ctx);

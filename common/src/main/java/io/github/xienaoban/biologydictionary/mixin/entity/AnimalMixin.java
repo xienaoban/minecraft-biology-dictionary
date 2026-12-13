@@ -29,19 +29,13 @@ public class AnimalMixin {
     private void biologydictionary$inheritSilentFromParents(ServerLevel serverLevel, Animal otherParent,
                                                             CallbackInfo ci, @Local AgeableMob ageableMob) {
         // Check if the config is enabled
-        if (!ConfigsManager.getServer().isInheritSilentFromParents()) {
-            return;
-        }
+        if (!ConfigsManager.getServer().isInheritSilentFromParents()) { return; }
 
         // Check if both parents are silent
         Animal self = (Animal) (Object) this;
-        if (!self.isSilent() || !otherParent.isSilent()) {
-            return;
-        }
+        if (!self.isSilent() || !otherParent.isSilent()) { return; }
 
         // Check if baby exists and set it to silent
-        if (ageableMob != null) {
-            ageableMob.setSilent(true);
-        }
+        if (ageableMob != null) { ageableMob.setSilent(true); }
     }
 }

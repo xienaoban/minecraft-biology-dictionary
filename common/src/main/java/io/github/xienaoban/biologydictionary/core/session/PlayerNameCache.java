@@ -35,17 +35,11 @@ public final class PlayerNameCache {
      * Returns {@code null} when the name is unknown; never touches the network.
      */
     private String get(UUID playerId) {
-        if (playerId == null) {
-            return null;
-        }
+        if (playerId == null) { return null; }
         String cached = names.get(playerId);
-        if (cached != null) {
-            return cached;
-        }
+        if (cached != null) { return cached; }
         String local = ClientUtils.getPlayerName(playerId);
-        if (local != null) {
-            names.put(playerId, local);
-        }
+        if (local != null) { names.put(playerId, local); }
         return local;
     }
 
@@ -53,9 +47,7 @@ public final class PlayerNameCache {
      * Display name from the local cache/connection, or the UUID itself; never requests.
      */
     public String getDisplayName(UUID playerId) {
-        if (playerId == null) {
-            return "";
-        }
+        if (playerId == null) { return ""; }
         String name = get(playerId);
         return name != null ? name : playerId.toString();
     }
@@ -66,21 +58,15 @@ public final class PlayerNameCache {
      * reply overwrites it with the real name.
      */
     public String getDisplayNameOrRequest(UUID playerId) {
-        if (playerId == null) {
-            return "";
-        }
+        if (playerId == null) { return ""; }
         String name = get(playerId);
-        if (name != null) {
-            return name;
-        }
+        if (name != null) { return name; }
         boolean[] inserted = {false};
         String value = names.computeIfAbsent(playerId, id -> {
             inserted[0] = true;
             return id.toString();
         });
-        if (inserted[0]) {
-            ClientNetManager.requestPlayerNames(Set.of(playerId));
-        }
+        if (inserted[0]) { ClientNetManager.requestPlayerNames(Set.of(playerId)); }
         return value;
     }
 
@@ -96,8 +82,6 @@ public final class PlayerNameCache {
                 missing.add(playerId);
             }
         }
-        if (!missing.isEmpty()) {
-            ClientNetManager.requestPlayerNames(missing);
-        }
+        if (!missing.isEmpty()) { ClientNetManager.requestPlayerNames(missing); }
     }
 }

@@ -37,13 +37,9 @@ public final class ServerUtils {
      */
     @ClientAndServer
     public static Optional<String> getPlayerName(MinecraftServer server, UUID playerId) {
-        if (playerId == null) {
-            return Optional.empty();
-        }
+        if (playerId == null) { return Optional.empty(); }
         ServerPlayer online = server.getPlayerList().getPlayer(playerId);
-        if (online != null) {
-            return Optional.of(PlayerUtils.getGameProfileName(online.getGameProfile()));
-        }
+        if (online != null) { return Optional.of(PlayerUtils.getGameProfileName(online.getGameProfile())); }
         return server.services().nameToIdCache().get(playerId).map(NameAndId::name);
     }
 }

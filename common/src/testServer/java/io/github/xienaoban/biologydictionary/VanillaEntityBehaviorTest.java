@@ -21,9 +21,7 @@ public class VanillaEntityBehaviorTest {
         helper.assertTrue(chicken.isBaby(), TextUtils.literal("setBaby() not work?"));
 
         helper.getLevel().addFreshEntity(chicken);
-        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) {
-            chicken.aiStep();
-        }
+        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) { chicken.aiStep(); }
         helper.assertFalse(chicken.isBaby(), TextUtils.literal("Not grown up?"));
         helper.succeed();
     }
@@ -39,9 +37,7 @@ public class VanillaEntityBehaviorTest {
         helper.assertTrue(Boolean.TRUE.equals(ageLocked), TextUtils.literal("Fail to set NBT of ageLocked?"));
 
         helper.getLevel().addFreshEntity(chicken);
-        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) {
-            chicken.aiStep();
-        }
+        for (int i = AgeableMob.BABY_START_AGE; i < 0; ++i) { chicken.aiStep(); }
         helper.assertTrue(chicken.isBaby(), TextUtils.literal("AgeLocked should block natural growth!"));
         helper.succeed();
     }

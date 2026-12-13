@@ -100,9 +100,7 @@ public class ClassTypeCollector extends AbstractVisitorWrapper<Void> {
     }
 
     public String getFullyQualifiedType(String type) {
-        if (type == null) {
-            return null;
-        }
+        if (type == null) { return null; }
         StringBuilder res = new StringBuilder();
         StringBuilder currType = new StringBuilder();
         boolean skipChars = false;
@@ -123,18 +121,14 @@ public class ClassTypeCollector extends AbstractVisitorWrapper<Void> {
                 throw new AssertionError(type + " -> " + c);
             }
         }
-        if (!currType.isEmpty()) {
-            res.append(getFullyQualifiedType0(currType.toString()));
-        }
+        if (!currType.isEmpty()) { res.append(getFullyQualifiedType0(currType.toString())); }
         return res.toString();
     }
 
     private String getFullyQualifiedType0(String type) {
         return fullyQualifiedTypes.computeIfAbsent(type, t -> {
             String inheritedInnerType = findInheritedInnerType(t);
-            if (inheritedInnerType != null) {
-                return inheritedInnerType;
-            }
+            if (inheritedInnerType != null) { return inheritedInnerType; }
             addImport(t, currPackageName + '.' + t);
             return t;
         });
@@ -146,9 +140,7 @@ public class ClassTypeCollector extends AbstractVisitorWrapper<Void> {
         enqueueParents(entityClazz, queue);
         while (!queue.isEmpty()) {
             Class<?> clazz = queue.remove();
-            if (!visited.add(clazz)) {
-                continue;
-            }
+            if (!visited.add(clazz)) { continue; }
             for (Class<?> declaredClazz : clazz.getDeclaredClasses()) {
                 if (type.equals(declaredClazz.getSimpleName())) {
                     addImport(clazz.getSimpleName(), clazz.getName());
@@ -162,9 +154,7 @@ public class ClassTypeCollector extends AbstractVisitorWrapper<Void> {
 
     private static void enqueueParents(Class<?> clazz, Queue<Class<?>> queue) {
         Class<?> superclass = clazz.getSuperclass();
-        if (superclass != null && superclass != Object.class) {
-            queue.add(superclass);
-        }
+        if (superclass != null && superclass != Object.class) { queue.add(superclass); }
         Collections.addAll(queue, clazz.getInterfaces());
     }
 
@@ -197,9 +187,7 @@ public class ClassTypeCollector extends AbstractVisitorWrapper<Void> {
      * AST imports are used to turn simple names into fully qualified candidates.
      */
     public Class<?> resolveClass(String name) {
-        if (name == null || name.isBlank()) {
-            return null;
-        }
+        if (name == null || name.isBlank()) { return null; }
         String trimmed = name.trim();
         if (trimmed.equals("this") || trimmed.equals(entityClazz.getSimpleName())
                 || trimmed.equals(entityClazz.getName())) {
@@ -212,17 +200,13 @@ public class ClassTypeCollector extends AbstractVisitorWrapper<Void> {
 
         List<String> candidates = new ArrayList<>();
         String imported = importedClasses.get(first);
-        if (imported != null) {
-            candidates.add(imported + nestedSuffix);
-        }
+        if (imported != null) { candidates.add(imported + nestedSuffix); }
         candidates.add(entityClazz.getName() + '$' + trimmed.replace('.', '$'));
         candidates.add(entityClazz.getPackageName() + '.' + trimmed.replace('.', '$'));
 
         for (String candidate : candidates.stream().distinct().toList()) {
             Class<?> resolved = loadClass(candidate);
-            if (resolved != null) {
-                return resolved;
-            }
+            if (resolved != null) { return resolved; }
         }
         return null;
     }
@@ -245,9 +229,7 @@ public class ClassTypeCollector extends AbstractVisitorWrapper<Void> {
     public void visit(ImportDeclaration n, Void arg) {
         String type = n.getName().getIdentifier();
         String fullyQualifiedType = n.getNameAsString();
-        if (!n.isStatic() && !n.isAsterisk()) {
-            importedClasses.put(type, fullyQualifiedType);
-        }
+        if (!n.isStatic() && !n.isAsterisk()) { importedClasses.put(type, fullyQualifiedType); }
         if (fullyQualifiedTypes.containsKey(type)) {
             throw new RuntimeException("Duplicated fields? Field: \"" + n + "\".");
         }
@@ -279,32 +261,24 @@ public class ClassTypeCollector extends AbstractVisitorWrapper<Void> {
         String name = n.getNameAsString();
         String retType = n.getTypeAsString();
         List<String> argTypes = n.getParameters().stream().map(p -> p.getType().asString()).toList();
-        if (methodTypes.containsKey(name)) {
-            methodTypes.put(name, new MethodTypes("DUP", Collections.emptyList()));
-        }
+        if (methodTypes.containsKey(name)) { methodTypes.put(name, new MethodTypes("DUP", Collections.emptyList())); }
         methodTypes.put(name, new MethodTypes(retType, argTypes));
         super.visit(n, arg);
     }
 
     @Override
     public void visit(ClassOrInterfaceDeclaration n, Void arg) {
-        if (visitClazzDeclaration(n)) {
-            super.visit(n, arg);
-        }
+        if (visitClazzDeclaration(n)) { super.visit(n, arg); }
     }
 
     @Override
     public void visit(EnumDeclaration n, Void arg) {
-        if (visitClazzDeclaration(n)) {
-            super.visit(n, arg);
-        }
+        if (visitClazzDeclaration(n)) { super.visit(n, arg); }
     }
 
     @Override
     public void visit(RecordDeclaration n, Void arg) {
-        if (visitClazzDeclaration(n)) {
-            super.visit(n, arg);
-        }
+        if (visitClazzDeclaration(n)) { super.visit(n, arg); }
     }
 
     /**

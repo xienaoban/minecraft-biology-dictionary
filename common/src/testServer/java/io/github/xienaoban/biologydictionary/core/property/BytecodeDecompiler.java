@@ -85,9 +85,7 @@ public final class BytecodeDecompiler {
     }
 
     private static Path findFabricSourcesJar(String sourcePath) {
-        if (fabricSourcesJar != null && containsSource(fabricSourcesJar, sourcePath)) {
-            return fabricSourcesJar;
-        }
+        if (fabricSourcesJar != null && containsSource(fabricSourcesJar, sourcePath)) { return fabricSourcesJar; }
 
         String explicitSourcesJar = System.getProperty(MINECRAFT_SOURCES_JAR_PROPERTY);
         if (explicitSourcesJar != null && !explicitSourcesJar.isBlank()) {
@@ -111,9 +109,7 @@ public final class BytecodeDecompiler {
         try (Stream<Path> stream = Files.find(loomCache, 6, (path, attributes) -> attributes.isRegularFile()
                 && path.getFileName().toString().endsWith("-sources.jar"))) {
             var candidates = stream.filter(path -> containsSource(path, sourcePath)).toList();
-            if (candidates.isEmpty()) {
-                throw new AssertionError("Minecraft source not found: " + sourcePath);
-            }
+            if (candidates.isEmpty()) { throw new AssertionError("Minecraft source not found: " + sourcePath); }
             String version = net.minecraft.SharedConstants.getCurrentVersion().name();
             String versionMarker = "-" + version + "-";
             Path found = candidates.stream()
@@ -128,9 +124,7 @@ public final class BytecodeDecompiler {
     }
 
     private static boolean containsSource(Path sourcesJar, String sourcePath) {
-        if (!Files.isRegularFile(sourcesJar)) {
-            return false;
-        }
+        if (!Files.isRegularFile(sourcesJar)) { return false; }
         try (JarFile jar = new JarFile(sourcesJar.toFile())) {
             return jar.getJarEntry(sourcePath) != null;
         } catch (IOException e) {

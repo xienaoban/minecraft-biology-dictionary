@@ -37,15 +37,11 @@ public final class GlobalDiscoveryStats {
         for (Map.Entry<UUID, Map<EntityType<?>, DiscoveryRecord>> pool : pools.entrySet()) {
             for (Map.Entry<EntityType<?>, DiscoveryRecord> entry : pool.getValue().entrySet()) {
                 DiscoveryRecord record = entry.getValue();
-                if (!record.discoverer().equals(pool.getKey())) {
-                    continue;
-                }
+                if (!record.discoverer().equals(pool.getKey())) { continue; }
                 append(entry.getKey(), record);
             }
         }
-        for (List<DiscoveryRecord> entries : stats.values()) {
-            entries.sort(ORDER);
-        }
+        for (List<DiscoveryRecord> entries : stats.values()) { entries.sort(ORDER); }
     }
 
     /**

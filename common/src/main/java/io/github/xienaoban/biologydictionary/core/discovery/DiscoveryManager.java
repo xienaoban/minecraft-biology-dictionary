@@ -31,9 +31,7 @@ public final class DiscoveryManager implements ConfigsUpdateCallback {
     @Override
     public void onConfigsUpdate(Configs.ClientConfigs clientConfigs, Configs.ServerConfigs serverConfigs) {
         Configs.ServerConfigs.DiscoveryStrategyMode newMode = serverConfigs.getDiscoveryStrategy();
-        if (newMode == mode) {
-            return;
-        }
+        if (newMode == mode) { return; }
         mode = newMode;
         strategy = switch (newMode) {
             case ALWAYS_UNLOCKED -> new AlwaysUnlockedDiscoveryStrategy();

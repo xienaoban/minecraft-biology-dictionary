@@ -17,9 +17,7 @@ public abstract class AgeableMobMixin {
     private int biologydictionary$keepBreedCooldownLocked(int age) {
         AgeableMob self = (AgeableMob) (Object) this;
         int lockedAge = AnimalIMixin.biologydictionary$getParentAgeAfterBreeding() + 1;
-        if (self.getAge() == lockedAge) {
-            return lockedAge;
-        }
+        if (self.getAge() == lockedAge) { return lockedAge; }
         return age;
     }
 }

@@ -105,9 +105,7 @@ public class VanillaEntityPropertyTest {
                     helper, "Tags", tagSource, tagTarget, VanillaEntityProperties.OfEntity::createTagsProperty);
 
             Zombie attributesSource = EntityUtils.create(EntityTypes.ZOMBIE, level);
-            if (attributesSource == null) {
-                throw new AssertionError("Failed to create zombie entity for attributes");
-            }
+            if (attributesSource == null) { throw new AssertionError("Failed to create zombie entity for attributes"); }
             List<AttributeInstance.Packed> attributes = attributesSource.getAttributes().pack();
             assertCodecRoundTrip(
                     helper,

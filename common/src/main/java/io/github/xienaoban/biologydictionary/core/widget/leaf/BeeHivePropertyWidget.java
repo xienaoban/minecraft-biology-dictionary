@@ -155,9 +155,7 @@ public class BeeHivePropertyWidget extends EntityPropertyStandardWidget<Bee> {
                             .sendScreenMessage(TextUtils.translate(Lang.TEXT_NO_BLOCK_TO_CLEAR));
                     return true;
                 }
-                if (BiologySkills.activate(e(), new BeeClearHiveSkill())) {
-                    hivePosProperty.setVal(null);
-                }
+                if (BiologySkills.activate(e(), new BeeClearHiveSkill())) { hivePosProperty.setVal(null); }
             }
             return true;
         }

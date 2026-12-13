@@ -30,21 +30,15 @@ public final class VanillaKillClientDiscoveryCache implements ClientDiscoveryCac
     @Override
     public DiscoveryRecord getRecord(EntityType<?> entityType) {
         LocalPlayer player = ClientUtils.getClientPlayer();
-        if (ClientUtils.getClientPlayer() == null) {
-            return null;
-        }
+        if (ClientUtils.getClientPlayer() == null) { return null; }
 
         StatsCounter stats = player.getStats();
         Configs.ServerConfigs serverConfig = ConfigsManager.getServer();
         if (serverConfig.isDiscoveryByKill()) {
-            if (stats.getValue(Stats.ENTITY_KILLED, entityType) > 0) {
-                return kill;
-            }
+            if (stats.getValue(Stats.ENTITY_KILLED, entityType) > 0) { return kill; }
         }
         if (serverConfig.isDiscoveryByKilledBy()) {
-            if (stats.getValue(Stats.ENTITY_KILLED_BY, entityType) > 0) {
-                return killedBy;
-            }
+            if (stats.getValue(Stats.ENTITY_KILLED_BY, entityType) > 0) { return killedBy; }
         }
         return null;
     }

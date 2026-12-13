@@ -65,9 +65,7 @@ public final class MobAiWidget extends EntityPropertyStandardWidget<Mob> {
                 if (BiologySkills.activate(e(), new MobSetNoAiSkill(newNoAi))) {
                     setNoAi(newNoAi);
                     if (!PlayerUtils.isCreative(ClientUtils.getClientPlayer())) {
-                        if (newNoAi) {
-                            VanillaEntityProperties.OfMob.getPersistenceRequiredProperty(p()).setVal(true);
-                        }
+                        if (newNoAi) { VanillaEntityProperties.OfMob.getPersistenceRequiredProperty(p()).setVal(true); }
                         VanillaEntityProperties.OfEntity.getInvulnerableProperty(p()).setVal(newNoAi);
                     }
                 }

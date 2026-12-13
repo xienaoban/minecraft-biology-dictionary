@@ -105,9 +105,7 @@ public class PropertyClazzGenerator {
                     }
                 } else if (body.isMethodDeclaration()) {
                     MethodDeclaration m = body.asMethodDeclaration();
-                    if ("init".equals(m.getNameAsString())) {
-                        m.setBody(initMethodBlock);
-                    }
+                    if ("init".equals(m.getNameAsString())) { m.setBody(initMethodBlock); }
                 }
                 break;
             }
@@ -120,9 +118,7 @@ public class PropertyClazzGenerator {
         cu.addImport(EntityProperty.class);
 
         ClassTypeCollector.loadImport();
-        for (String s : ClassTypeCollector.getImports()) {
-            cu.addImport(s);
-        }
+        for (String s : ClassTypeCollector.getImports()) { cu.addImport(s); }
     }
 
     private static void writeClassToFile(CompilationUnit cu) {
