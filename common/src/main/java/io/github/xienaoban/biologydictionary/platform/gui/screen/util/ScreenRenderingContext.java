@@ -304,8 +304,8 @@ public final class ScreenRenderingContext {
         renderTexture(texture, RenderPipelines.GUI_TEXTURED, left, top, width, height);
     }
 
-    public void renderTexture(TextureInfo texture, RenderPipeline pipeline,
-                              float left, float top, float width, float height) {
+    private void renderTexture(TextureInfo texture, RenderPipeline pipeline,
+                               float left, float top, float width, float height) {
         renderTexture(texture, pipeline, 0.0F, 0.0F, texture.width(), texture.height(),
                 left, top, left + width, top + height);
     }
