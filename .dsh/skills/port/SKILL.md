@@ -261,7 +261,7 @@ MC 第一方源码：`mc-source/<MC 版本>/`，可供查询。
 几处容易漏的坑：
 
 - **Mixin 描述符编译期不校验**：`Hud#extractCrosshair` 这类方法签名变化，编译照过、启动才炸。移植后必须对每个 `method = "..."` 在目标源码里核一遍描述符，跑一次 `runTestServer` 才算过。
-- **展示实体的水域状态**：GUI 展示实体不进世界、不 tick，`fluidInteraction` 永远没有 tracker，`isInWater()` 恒为 false（鱼会摆成搁浅姿势）。26.4 起实体级没有可写入口（`wasTouchingWater` 已删，`EntityFluidInteraction` 的 tracker 是私有嵌套类且依赖世界方块），正确做法是保留通用的 `RenderUtils#extractRenderState` 不动，在展示模型的渲染处紧跟一句 `RenderUtils#setupForDisplay(entity, renderState)`（由 `EntityUtils#isForRender` 判定，即 id 为 -1 的 render-only 标记）修 `LivingEntityRenderState#isInWater`。**不要**注入 `Entity#isInWater()`：既为渲染临时实体污染全局实体，又会漏掉 NeoForge 的读取路径（见下一条）。
+- **展示实体的水域状态**：GUI 展示实体不进世界、不 tick，`fluidInteraction` 永远没有 tracker，`isInWater()` 恒为 false（鱼会摆成搁浅姿势）。26.4 起实体级没有可写入口（`wasTouchingWater` 已删，`EntityFluidInteraction` 的 tracker 是私有嵌套类且依赖世界方块），正确做法是保留通用的 `RenderUtils#extractRenderState` 不动，在展示模型的渲染处紧跟一句 `RenderUtils#setupForDisplay(entity, renderState)`（由 `EntityUtils#isDetachedModel` 判定，即 id 为 -1 的“脱离世界的模型”标记）修 `LivingEntityRenderState#isInWater`。**不要**注入 `Entity#isInWater()`：既为渲染临时实体污染全局实体，又会漏掉 NeoForge 的读取路径（见下一条）。
 - **NeoForge 会改 vanilla 方法体，不只是加钩子**：例如 `LivingEntityRenderer#createRenderState` 在 NeoForge 上填 `state.isInWater` 用的是 `entity.isInSwimmableLiquid()` 而不是 `isInWater()`。凡是"在实体上打标记、交给渲染层消费"的注入，Fabric 通过不代表 NeoForge 通过，必须两端各进一次游戏核对；能被两端共用的写法优先放在平台封装层的渲染状态出口。
 - **新增实体要同步两张表**：`EntityOrder`（`registerBuiltIn` 与 `registerVanilla` 都要加）与 `EntityVanillaDeobfuscation`，否则 `runTestServer` 的两个 gametest 会失败；失败时 testServer 运行目录会生成 `deobfuscation.txt`，其中就是可直接粘贴的正确条目与缩进。
 
