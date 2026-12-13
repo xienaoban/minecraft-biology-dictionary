@@ -40,13 +40,15 @@ whenToUse: 需要把某个 MC 版本分支（或 commit）的功能移植到另�
 需要用户手动指定回合的内容（通常为 tag:vX.X.X ~ HEAD 或 main-X.X.X ~ dev 的所有内容）。
 
 链式移植方法：
+- 26.4 移植到 26.3
 - 26.3 移植到 26.2
 - 26.2 移植到 26.1.2
 - 移植后的 26.1.2 移植到 1.21.11
 - 移植后的 1.21.11 移植到 1.21.1
 - 移植后的 1.21.1 移植到 1.20.1
+- 移植后的 1.20.1 移植到 1.19.2（当前链路末端）
 
-不要 **26.3** -> 26.1.2、**26.3** -> 1.21.11、**26.3** -> 1.21.1 ... 相邻版本移植改动更小，全都从 26.3 出发会有大量重复工作。
+不要 **26.4** -> 26.2、**26.4** -> 26.1.2、**26.4** -> 1.21.11 ... 相邻版本移植改动更小，全都从 26.4 出发会有大量重复工作。
 
 这里描述的是“高 MC 版本 → 低 MC 版本”的移植顺序，反过来“低 → 高”原理是一样的，只是知识要反着使用。
 
@@ -56,17 +58,21 @@ whenToUse: 需要把某个 MC 版本分支（或 commit）的功能移植到另�
 
 | 目录 | 目标分支 | 架构 | MC | Java | 反射 | 资源类名 |
 |------|----------|------|-----|------|------|----------|
+| `minecraft-biology-dictionary-26.4` | `main-26.4` | 手写多平台 | 26.4 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.3` | `main-26.3` | 手写多平台 | 26.3 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.2` | `main-26.2` | 手写多平台 | 26.2 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.1.2` | `main-26.1.2` | 手写多平台 | 26.1.2 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-1.21.11` | `main-1.21.11` | 手写多平台 | 1.21.11 | 21 | ❌ 禁用 | `Identifier` |
 | `minecraft-biology-dictionary-1.21.1` | `main-1.21.1` | 手写多平台 | 1.21.1 | 21 | ❌ 禁用 | `ResourceLocation` |
 | `minecraft-biology-dictionary-1.20.1` | `main-1.20.1` | 手写多平台 | 1.20.1 | 17 | ❌ 禁用 | `ResourceLocation` |
+| `minecraft-biology-dictionary-1.19.2` | `main-1.19.2` | 手写多平台 | 1.19.2 | 17 | ❌ 禁用 | `ResourceLocation` |
 
 > 禁用反射指的是反射处理 MC 数据（因为做了混淆）。本模组、其他模组的数据可以反射。
 
 1.21.11 / 1.21.1 / 1.20.1 三个版本均已完成“去 Architectury”改造，架构形态与 26.x 完全一致：
 `Platform.load(X.class)` + 同包 `*Impl`、`@PlatformEntry` 静态入口列表、平台目录 `fabric/` + `forge/`（1.21.x 为 `neoforge/`）。
+
+1.19.2 沿用同一形态，目前只有构建骨架（构建、双端打包、`genSources` 已验证），业务代码尚未移植。
 
 所有目录共享同一 git remote (`git@github.com:xienaoban/minecraft-biology-dictionary.git`)，不同分支。
 
@@ -209,10 +215,10 @@ MC 第一方源码：`mc-source/<MC 版本>/`，可供查询。
 
 | 项 | 取值 | 备注 |
 |----|------|------|
-| Gradle | 9.7.1 | `gradle/wrapper/gradle-wrapper.properties` |
-| Fabric 侧 | `fabric-loom-remap` 1.18.4 | **插件自身要求 Gradle 守护进程 JVM ≥ 25**，与 MC 编译目标（17/21）无关 |
-| Forge 侧 | `net.neoforged.moddev.legacyforge` 2.0.147 | 构建 Forge 1.20.1，loader 仍是 MinecraftForge 47.4.10 |
-| NeoForge 侧 | `net.neoforged.moddev` | 1.21.x |
+| Gradle | 9.7.1（26.4 起 9.8.2） | `gradle/wrapper/gradle-wrapper.properties` |
+| Fabric 侧 | `net.fabricmc.fabric-loom` 1.18-SNAPSHOT（26.4 起 1.19-SNAPSHOT） | **插件自身要求 Gradle 守护进程 JVM ≥ 25**，与 MC 编译目标（17/21/25）无关。1.19.2 用 `fabric-loom-remap` 1.18.4，同样可用 |
+| Forge 侧 | `net.neoforged.moddev.legacyforge` 2.0.147 | 官方支持 1.17 ~ 1.20.1；1.20.1 = 47.4.10，1.19.2 = 43.5.2，两者均已实测可构建 |
+| NeoForge 侧 | `net.neoforged.moddev` 2.0.147（26.4 起 2.0.150） | 1.21.x 与 26.x |
 | daemon JVM | `gradle/gradle-daemon-jvm.properties` 的 `toolchainVersion=25` | 让任意外部 launcher JDK 都能构建 |
 | 仓库 | fabricmc / neoforged / **minecraftforge** / mavenCentral | MDG legacyforge 不会给 `neoFormRuntimeExternalTools` 挂 Forge 官方仓库，漏了会解析失败 |
 
@@ -220,12 +226,18 @@ MC 第一方源码：`mc-source/<MC 版本>/`，可供查询。
 
 ### 架构一致，无需转换
 
-26.x 与 1.21.11 / 1.21.1 / 1.20.1 现在**都是手写多平台**，架构一一对应（同名类、同包 `*Impl`、同样的 `@PlatformEntry` 入口列表），移植时直接照搬即可，不需要做架构转换。
+26.x 与 1.21.11 / 1.21.1 / 1.20.1 现在**都是手写多平台**，架构一一对应（同名类、同包 `*Impl`、同样的 `@PlatformEntry` 入口列表），移植时直接照搬即可，不需要做架构转换。1.19.2 照抄 1.20.1 的骨架，同理。
 
 
 ## 各版本 API 差异速查
 
 常见问题就直接基于下表修了，避免每次都吭哧吭哧查半天源码。
+
+### 26.4 → 26.3
+
+构建层（已在 26.4 空项目上实测）：Gradle 9.8.2、`net.fabricmc.fabric-loom` 1.19-SNAPSHOT、MDG 2.0.150、fabric-loader 0.20.1、fabric-api 0.169.3+26.4、NeoForge 26.4.0.25-beta、Cloth Config 26.4.173、JEI 32.3.0.7、Java 25。数据包 `data_major` 129 / `resource_major` 104。
+
+MC API 与数据层差异尚未梳理，26.3 → 26.4 移植时逐条补充。
 
 ### 26.3 → 26.2
 
@@ -299,6 +311,87 @@ TODO
 | 附魔判断 `EnchantmentHelper.has(stack, EnchantmentEffectComponents.X)` | `EnchantmentHelper.getItemEnchantmentLevel(Enchantments.X, stack) > 0` |
 | `ServerPlayer(server, level, CommonListenerCookie)` | `ServerPlayer(server, level, GameProfile)` + `gameMode.changeGameModeForPlayer(...)` |
 | record pattern `instanceof Pair<?,?>(a, b)` | Java 17 不支持，改常规模式匹配 + 显式取值 |
+
+### 1.20.1 → 1.19.2
+
+只低一个小版本，但正好卡在三条断代线上：`GuiGraphics`（1.20 起）、`BuiltInRegistries` / `net.minecraft.core.registries`（1.19.3 起）、`CreativeModeTabs`（1.19.3 起）。架构与 1.20.1 同形，平台机制（AT、refmap、MixinExtras 引导）在 Forge 43 上同源，不需要重造。
+
+把 1.20.1 的 400 个 Java 文件的 `net.minecraft.*` import 全量扫过 `mc-source/1.19.2` 后，**编译级缺失只有 11 个类**：
+
+| 1.20.1 | 1.19.2 | 影响面 |
+|--------|--------|--------|
+| `client.gui.GuiGraphics` | 无：首参回到 `PoseStack`，绘制方法在 `GuiComponent` 上 | 9 文件 / 59 处 |
+| `core.registries.BuiltInRegistries` | `core.Registry.X` | 15 文件 / 42 处 |
+| `core.registries.Registries`（`ResourceKey`） | `core.Registry.X_REGISTRY` | 5 文件 / 10 处 |
+| `world.item.CreativeModeTabs` | `world.item.CreativeModeTab.TAB_*`，且没有 `ResourceKey` | 2 文件 / 5 处 |
+| `world.entity.VariantHolder` | 无统一接口，各实体自己的 `getXxxVariant` | 2 文件 / 7 处 |
+| `client.gui.ComponentPath` | `ContainerEventHandler#getFocused()`（1.19.2 无焦点路径嵌套） | 1 文件 |
+| `resources.FileToIdConverter` | `ResourceManager#listResources` / `listResourceStacks`，id ↔ 文件名手拼 | 1 文件 |
+| `...tooltip.ClientTooltipPositioner` / `DefaultTooltipPositioner` | 无，位置计算内联在 `Screen#renderTooltipInternal` | 1 文件 |
+| `animal.camel.Camel` / `animal.sniffer.Sniffer` | 1.20 新增实体，1.19.2 不存在 | 各 1 处 |
+
+注册表（实例 → 实例，键 → 键，`Registry.register` 三个重载两边一致，不用改）：
+
+| 1.20.1 | 1.19.2 |
+|--------|--------|
+| `BuiltInRegistries.ITEM` / `ENTITY_TYPE` / `VILLAGER_TYPE` / `ATTRIBUTE` / `MOB_EFFECT` / `LOOT_CONDITION_TYPE` | `Registry.ITEM` / `ENTITY_TYPE` / `VILLAGER_TYPE` / `ATTRIBUTE` / `MOB_EFFECT` / `LOOT_CONDITION_TYPE` |
+| `Registries.ITEM` / `ENTITY_TYPE` / `VILLAGER_TYPE` / `ATTRIBUTE` / `MOB_EFFECT` / `BIOME` / `STRUCTURE` / `TEMPLATE_POOL` / `DIMENSION` | `Registry.ITEM_REGISTRY` / `ENTITY_TYPE_REGISTRY` / `VILLAGER_TYPE_REGISTRY` / `ATTRIBUTE_REGISTRY` / `MOB_EFFECT_REGISTRY` / `BIOME_REGISTRY` / `STRUCTURE_REGISTRY` / `TEMPLATE_POOL_REGISTRY` / `DIMENSION_REGISTRY` |
+| `Registries.LOOT_CONDITION_TYPE` | `Registry.LOOT_ITEM_REGISTRY`（注意不叫 `LOOT_CONDITION_TYPE_REGISTRY`） |
+
+渲染与 GUI（`ScreenRenderingContext` 729 行、`CommonScreen`、`ScaleRAII` 属豁免区，按此表重写；业务侧只有 4 个界面直接吃 `GuiGraphics`）：
+
+| 1.20.1 | 1.19.2 |
+|--------|--------|
+| `Screen#render(GuiGraphics, int, int, float)` | `render(PoseStack, int, int, float)` |
+| `Screen#renderBackground(GuiGraphics, int, int, float)` | `renderBackground(PoseStack)` / `renderBackground(PoseStack, int)` |
+| `AbstractContainerScreen#renderBg(GuiGraphics, float, int, int)` / `renderLabels(...)` | `renderBg(PoseStack, float, int, int)` / `renderLabels(PoseStack, int, int)` |
+| `Toast#render(GuiGraphics, ToastComponent, long)` | `Toast#render(PoseStack, ToastComponent, long)` |
+| `GuiGraphics#drawString` / `drawCenteredString`（带 shadow 参数） | `GuiComponent.drawString` / `drawCenteredString`（无 shadow 参数）；要阴影时用 `Font#drawShadow` |
+| `GuiGraphics#blit` | `GuiComponent.blit`（多个静态重载） |
+| `GuiGraphics#blitNineSliced` | 无 nine-slice helper，需手写 |
+| `GuiGraphics#fill` | `GuiComponent.fill(PoseStack, ...)` |
+| `GuiGraphics#fillGradient` | `GuiComponent.fillGradient` 是 `protected static`，只能在 `Screen` 子类内用 |
+| `GuiGraphics#enableScissor` / `disableScissor` | `GuiComponent.enableScissor` / `disableScissor`，同样做 GUI 缩放换算 |
+| `GuiGraphics#renderFakeItem` | `ItemRenderer#renderAndDecorateFakeItem` |
+| `GuiGraphics#pose()` / `bufferSource()` / `flush()` / `drawManaged(...)` | 直接持有 `PoseStack`；`Minecraft.getInstance().renderBuffers().bufferSource()` + `endBatch()` |
+| `GuiGraphics#renderComponentTooltip(...)` | `Screen#renderTooltip(PoseStack, List<Component>, int, int)` |
+| `InventoryScreen.renderEntityInInventoryFollowsMouse(GuiGraphics, ...)` | `InventoryScreen.renderEntityInInventory(int, int, int, float, float, LivingEntity)`（无 `GuiGraphics`，名字不同） |
+| `PlayerFaceRenderer.draw(GuiGraphics, ResourceLocation skin, ...)` | `PlayerFaceRenderer.draw(PoseStack, int, int, int, boolean hat, boolean upsideDown)`，**皮肤纹理要自己 `RenderSystem.setShaderTexture` 绑定** |
+| `GuiGraphicsIMixin`（暴露 `scissorStack` / `flushIfUnmanaged`） | 两个概念都不存在，整个 mixin 删除 |
+
+系统侧：
+
+| 1.20.1 | 1.19.2 |
+|--------|--------|
+| `server.getLootData().getLootTable(rl)` | `server.getLootTables().get(rl)`（`LootDataManager` → `LootTables`） |
+| `CreativeModeTabs.TOOLS_AND_UTILITIES`（`ResourceKey`） | `CreativeModeTab.TAB_TOOLS`（实例，无 key）；`CreativeTabEntry` 的字段类型要跟着改 |
+| Forge `BuildCreativeModeTabContentsEvent`、Fabric `ItemGroupEvents` | **两边都没有**：Forge 43 既无 `BuildCreativeModeTabContentsEvent` 也无 `CreativeModeTabEvent`（universal jar 里含 `Creative` 的类为零），fabric-api 0.77 只有 `fabric-item-groups-v0`（只会造新组）→ 两端统一走 mixin `CreativeModeTab#fillItemList(NonNullList)` 的 `TAIL`，判 `this == CreativeModeTab.TAB_TOOLS` 后 `add`。`TAB_TOOLS` 本身没 override 该方法（只有 `TAB_HOTBAR` override 并抛异常），注入父类方法体对它生效；放 common 主 mixin 即可，`CreativeModeTabsIMixin` 随之删除 |
+| `VariantHolder#getVariant/setVariant` | 无统一接口：`Axolotl.Variant` / `Horse.Variant` / `FrogVariant` / `CatVariant` 是类型，`Llama` / `Parrot` / `Rabbit` / `TropicalFish` 是 `int`，`Fox.Type` / `MushroomCow.MushroomType` / `Boat.Type` 是枚举，`Shulker#getColor` / `Painting#getVariant` 是 `Holder` → `VariantHandler` 按实体逐个适配 |
+| `OfCamel` / `OfSniffer` 属性 | 1.19.2 无此实体，相关属性类不移植 |
+
+依赖（已用 1.19.2 实际解析到的 jar 逐个 `javap` 核对）：
+
+| 项 | 1.20.1 → 1.19.2 | 结论 |
+|----|----------------|------|
+| fabric-api | 0.92.12 → 0.77.0 | 缺 `ItemGroupEvents`（`fabric-item-group-api-v1`）；`fabric-gametest-api-v1` **在**（不在 fat jar 的 `META-INF/jars` 里，但 pom 声明了 `1.1.8+4d0d570390`）；其余用到的 6 个 API 都在 |
+| Forge | 47.4.10 → 43.5.2 | 缺 `BuildCreativeModeTabContentsEvent`；`NetworkRegistry.newSimpleChannel`、`SimpleChannel#messageBuilder(Class,int)`、`NetworkHooks.openScreen(..., Consumer<FriendlyByteBuf>)`、`ConfigScreenHandler.ConfigScreenFactory`、`RegisterKeyMappingsEvent` 都在 |
+| Cloth Config | 11.1.136 → 8.3.134 | `ConfigBuilder`、`ConfigEntryBuilder`、`AbstractFieldBuilder<T,A,SELF>`、`AbstractRangeFieldBuilder`、`setDefaultValue`、`setTooltip(Optional<Component[]>)`、`startAlphaColorField` 全在，预计零改动 |
+| JEI | 15.56.0.205 → 11.81.0.1102 | `IModPlugin#registerItemSubtypes/registerExtraIngredients/registerIngredientAliases`、`ISubtypeInterpreter#getSubtypeData/getLegacyStringSubtypeInfo` 全在，预计零改动 |
+| ModMenu | 7.2.2 → 4.0.6 | `ModMenuApi#getModConfigScreenFactory` + `ConfigScreenFactory` 同形 |
+| pack_format | 15 → 9 | |
+
+已在 1.19.2 源码里确认过的、**不需要再担心**的点：
+
+- 高亮四注入点全部存在，`LevelRenderer#renderLevel(...)` 签名与 1.20.1 逐字相同；`shouldShowEntityOutlines`、`ClientLevel#entitiesForRendering`、`Minecraft#shouldEntityAppearGlowing`、`EntityRenderDispatcher#shouldRender` 也都在。
+- `EntityType.create(CompoundTag, Level)`、`ToastComponent#addToast`、`Registry.register` 三个重载、`Screen#addRenderableWidget` 同形。
+- `testServer` 源集可以原样搬：fabric-api 0.77 的 pom 会把 `fabric-gametest-api-v1:1.1.8+4d0d570390` 传递到类路径（`fabric:dependencies --configuration compileClasspath` 已实测确认，带 `remapped.` 前缀），该版本 refmap 的 intermediary 名与 1.19.2 对得上；原版 `GameTestServer` / `GameTestRegistry` / `GameTestHelper` 齐全，Forge 43 也有 `RegisterGameTestsEvent` / `GameTestHolder` / `GameTestMain`。`FabricGameTest` 本身只是个带 `EMPTY_STRUCTURE` 常量的空接口，不涉及版本 API。
+
+移植时才会暴露、上表列不出的部分（按用户意见，这属于正常范围，遇到即记）：
+
+- Mixin target 与 `@Shadow` 成员（1.20.1 共 47 个 mixin：rendering 7 / loot 13 / entity 17 / 根 9）。`loot` 组受影响最大，1.20 的战利品序列化结构改过。
+- AT / AW 文件内容：1.20.1 的 `accesstransformer.cfg` 与 `biologydictionary.accesswidener` 里有 1.20 才存在的成员。
+- `testServer` 源集：`compileTestServerJava` 能否通过、`-Dfabric-api.gametest` 的启动驱动（`FabricGameTestModInitializer` + `MainMixin`）在 1.19.2 上是否正常工作，需要实际跑一次才能确认。
+- `ScreenRenderingContext` 重写后的像素级行为（scissor 单位、z 层、blit 偏移）只能进游戏实测。
 
 ## 完整性检查
 
