@@ -21,7 +21,7 @@ Each registry has its own plugin interface with one registration method. Impleme
 
 The common interfaces run on both the client and the dedicated server. The widget interface is client-only (`@ClientOnly`), because widgets only exist on the client.
 
-Plugin interfaces live in `io.github.xienaoban.biologydictionary.api.plugin`. Note that they reference types from the mod's internal packages (e.g. `GeneralSkill` in `core.skill`, `EntityProperty` in `core.property`, `EntityPropertyWidget` in `gui.component`); third-party plugins simply depend on the whole mod jar and use those types directly.
+Plugin interfaces live in `io.github.xienaoban.biologydictionary.api.plugin`. Note that they reference types from the mod's internal packages (e.g. `GeneralSkill` in `core.skill`, `EntityProperty` in `core.property`, `EntityPropertyWidget` in `gui.component.property`); third-party plugins simply depend on the whole mod jar and use those types directly.
 
 ## Declaring your plugin
 
@@ -108,8 +108,8 @@ When the server config `discoveryGlobalShared` is on (Biology Dictionary strateg
 Author your skill the way built-in skills do (a class implementing `GeneralSkill` with a static `Meta`), then register it:
 
 ```java
-import io.github.xienaoban.biologydictionary.api.BiologyDictionaryPlugin;
-import io.github.xienaoban.biologydictionary.api.BiologySkillsPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologyDictionaryPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologySkillsPlugin;
 
 @BiologyDictionaryPlugin
 public final class MyPlugin implements BiologySkillsPlugin {
@@ -120,13 +120,13 @@ public final class MyPlugin implements BiologySkillsPlugin {
 }
 ```
 
-(On Fabric, declare `com.example.MyPlugin` under the `biologydictionary` entrypoint instead of the annotation.)
+(On Fabric, also declare `com.example.MyPlugin` under the `biologydictionary` entrypoint in `fabric.mod.json`.)
 
 ## Example: registering an entity property
 
 ```java
-import io.github.xienaoban.biologydictionary.api.BiologyDictionaryPlugin;
-import io.github.xienaoban.biologydictionary.api.ExtraEntityPropertiesPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologyDictionaryPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.ExtraEntityPropertiesPlugin;
 
 @BiologyDictionaryPlugin
 public final class MyPlugin implements ExtraEntityPropertiesPlugin {
@@ -144,8 +144,8 @@ Entity display order follows the same shape: implement `EntityOrdersPlugin` and 
 A discovery source labels *how* an entity was discovered (kill, telescope, …) and carries its own display name, config gate, and per-side validation. Subclass `DiscoverySource` (in `core.discovery`), override what you need, store it in a `static` field so you can fire it later, then register it.
 
 ```java
-import io.github.xienaoban.biologydictionary.api.BiologyDictionaryPlugin;
-import io.github.xienaoban.biologydictionary.api.DiscoverySourcesPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologyDictionaryPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.DiscoverySourcesPlugin;
 import io.github.xienaoban.biologydictionary.core.discovery.DiscoverySource;
 
 @BiologyDictionaryPlugin
@@ -177,8 +177,8 @@ A registered source is effective **only under the Biology Dictionary discovery s
 ## Example: registering a widget (client only)
 
 ```java
-import io.github.xienaoban.biologydictionary.api.BiologyDictionaryClientPlugin;
-import io.github.xienaoban.biologydictionary.api.EntityPropertyWidgetsPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologyDictionaryClientPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.EntityPropertyWidgetsPlugin;
 
 @BiologyDictionaryClientPlugin
 public final class MyClientPlugin implements EntityPropertyWidgetsPlugin {
@@ -190,6 +190,15 @@ public final class MyClientPlugin implements EntityPropertyWidgetsPlugin {
 ```
 
 (On Fabric, declare it under the `biologydictionary:client` entrypoint.)
+
+The widget registrar also carries two rules that act on the entity class tree:
+
+| Method | Effect |
+|---|---|
+| `exclude(widgetClazz, entityClazz)` | Hides the widget on `entityClazz` and all of its subclasses, even if another widget covers the same information. |
+| `replace(oldWidgetClazz, newWidgetClazz)` | Hides `oldWidgetClazz` where `newWidgetClazz` was actually created; `oldWidgetClazz` stays visible wherever the new one fails to create, so a specialized widget can take over without leaving a gap. |
+
+Both widgets a rule mentions must already be registered. Rules are validated once registration finishes: an unregistered widget, or an entity class unrelated to the class a widget is registered for, is a hard error. Replacement never changes display order — the new widget keeps its own registration slot.
 
 ## Example: querying
 
@@ -214,7 +223,7 @@ Optional<DiscoveryRecord> record = ServerDiscoveryApi.getRecord(player, EntityTy
 - Register only inside the callback. Do not retain the registrar or register later — registration runs once during startup and is not re-entered.
 - Built-in entries register first, then plugins. Ordering *across* plugins is not guaranteed (it follows loader discovery order), so do not depend on another plugin's entries being present.
 - Each registry rejects duplicates (e.g. a skill short-name clash) by throwing — register under unique names.
-- A throwing plugin is isolated: the error is logged and registration continues for other plugins and built-ins. It does not crash the game.
+- A plugin that throws during registration aborts initialization: the error is wrapped in an `IllegalStateException` naming the plugin class and propagates. Validate your registration inputs yourself.
 
 ## Discovery
 
