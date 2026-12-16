@@ -12,13 +12,14 @@ English | **[简体中文](README.zh-CN.md)**
 
 **Discover, highlight, inspect, modify - your vanilla & modded mob encyclopedia**
 
-[![Download - Modrinth](https://img.shields.io/badge/Download-Modrinth-43b581?style=for-the-badge&logo=modrinth)](https://modrinth.com/mod/biology-dictionary)
-[![Download - CurseForge](https://img.shields.io/badge/Download-CurseForge-ff6b6b?style=for-the-badge&logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/biology-dictionary)
-
 ![Fabric](https://img.shields.io/badge/Fabric-A99774?style=flat-square&logo=fabric)
 ![NeoForge](https://img.shields.io/badge/NeoForge-D7742F?style=flat-square&logo=neoforge)
 ![Forge](https://img.shields.io/badge/Forge-667E9F?style=flat-square&logo=neoforge)
-![MC 26.4 | 26.3 | 26.2 | 26.1.2 | 1.21.11 | 1.21.1 | 1.20.1](https://img.shields.io/badge/MC-26.4%20%7C%2026.3%20%7C%2026.2%20%7C%2026.1.2%20%7C%201.21.11%20%7C%201.21.1%20%7C%201.20.1-59A922?style=flat-square&logo=minecraft)
+
+![Minecraft 26.4 | 26.3 | 26.2 | 26.1.2 | 1.21.11 | 1.21.1 | 1.20.1 | 1.19.2](https://img.shields.io/badge/Minecraft-26.4%20%7C%2026.3%20%7C%2026.2%20%7C%2026.1.2%20%7C%201.21.11%20%7C%201.21.1%20%7C%201.20.1%20%7C%201.19.2-59A922?style=flat-square&logo=minecraft)
+
+[![Download - Modrinth](https://img.shields.io/badge/Download-Modrinth-43b581?style=for-the-badge&logo=modrinth)](https://modrinth.com/mod/biology-dictionary)
+[![Download - CurseForge](https://img.shields.io/badge/Download-CurseForge-ff6b6b?style=for-the-badge&logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/biology-dictionary)
 
 </div>
 
@@ -58,10 +59,13 @@ English | **[简体中文](README.zh-CN.md)**
 |       Vanilla mobs, modded mobs, all in one book.        |          Build your encyclopedia one discovery at a time.          |
 
 - **Full mob catalog** — Vanilla and modded mobs are collected automatically, no setup required.
+- **Search** — Find mobs by name or entity ID, and narrow the results with category filters.
 - **Discovery progress** — Track which mobs you have found and which ones are still waiting.
 - **Multiple discovery rules** — Use a simple "all unlocked" mode, vanilla kill statistics, or Biology Dictionary's own discovery system.
 - **Configurable discovery actions** — Detail screens, telescope observation, interaction, kills, and more can count as discovery.
 - **Discovery records** — Biology Dictionary mode can record how, when, and where you first met a mob.
+- **Shared discoveries** — Biology Dictionary mode can treat anyone's discovery as the whole server's; the shared view stores nothing extra.
+- **Discovery announcements** — Biology Dictionary mode can announce the first few discoverers of each mob type server-wide, with a configurable per-mob limit.
 - **Configurable module behavior** — By default, undiscovered mobs hide their details; you can also make discovery a pure collection layer.
 - **Entity highlight** — Highlight nearby mobs of the same type, with different ranges and costs.
 
@@ -78,11 +82,11 @@ English | **[简体中文](README.zh-CN.md)**
 |        Inspect properties, use skills, and change behavior.        |        Classify mobs from several angles for faster lookup.        |
 
 - **Overview / detail pages** — Overview pages show default or reference data; detail pages show the live state of the entity you are looking at.
-- **Base stats** — Health, air, effects, speed, jump strength, hitbox, and whether the mob counts toward spawn caps.
+- **Base stats** — Health, air, effects, speed, jump strength (graded Very Low to Very High, with the maximum they can roll), hitbox, and whether the mob counts toward spawn caps.
 - **Ecology** — Habitat, loot table, edible items, tempting items, and leashability.
 - **Variants** — Standard variants, horse markings, panda genes, villager types, and more.
 - **Behavior state** — AI, invulnerability, silence, persistence, portal cooldown, growth, breeding cooldown, and love status.
-- **Special mob data** — Villager schedules, restocks, job sites, bee hives, dolphin moisture, screaming goats, pet owners, wandering trader despawn timers.
+- **Special mob data** — Villager schedules, restocks, job sites, bee hives, dolphin moisture, screaming goats, slime surface biomes, pet owners, wandering trader despawn timers.
 - **Entity skills** — Lock growth, block breeding, control portals, disable AI, force persistence, mute, force restock, retain traders, gift pets, get spawn eggs, and more.
 - **Skill costs** — Skills require XP, items, permissions, or Creative mode by default; costs can be configured.
 
@@ -111,6 +115,7 @@ The screen depends on what you are looking at.
 | Block / Air | Home screen |
 | Entity | That entity's detail screen |
 | Beehive | Beehive info screen |
+| Riding, looking down | Your vehicle's detail screen |
 | Straight up | Home screen (forced) |
 | Straight down | Your own detail screen |
 
@@ -125,17 +130,19 @@ How to get the Biology Dictionary book:
 |                    Wandering Trader                    |                    Creative Inventory                    |
 |:------------------------------------------------------:|:--------------------------------------------------------:|
 | ![Wandering trader selling the Biology Dictionary](docs/assets/screenshot_10.png) | ![Biology Dictionary book in the Creative inventory](docs/assets/screenshot_11.png) |
-|        In Survival, buy the Biology Dictionary from Wandering Traders.        |        In Creative, find it at the end of Tools & Utilities.        |
+|        In Survival, buy the Biology Dictionary from Wandering Traders or master Librarians.        |        In Creative, find it at the end of Tools & Utilities.        |
 
 ### Survival
 
-Buy from **Wandering Traders**. Sell chance starts at 100% and gradually drops to 20% over time, without taking up any vanilla trade slots.
+Buy from **Wandering Traders** or master-level **Librarians**. Sell chance starts at 100% and gradually drops to 20% over time, without taking up any vanilla trade slots.
 
 > Easy to find early when you're broke, impossible to find later when you're rich (cue evil laugh)~
 >
 > Kidding — it takes about **2 real-time days** (144 in-game days) to hit 20%. You'll be fine.
 
-Pack authors can disable trader sales in the config and add their own recipes instead.
+New players receive a Biology Dictionary on their first join.
+
+Pack authors can disable the sales or the starter book in the config and add their own recipes instead.
 
 ### Creative
 
@@ -145,6 +152,7 @@ Find the Biology Dictionary book at the end of the **Tools & Utilities** tab.
 
 - **Custom Entity Descriptions** — Add or override mob descriptions via resource pack ([docs](docs/custom-data.md))
 - **Custom Spawn Descriptions** — Manually adjust spawn biome and structure descriptions via datapack ([docs](docs/custom-data.md))
+- **Plugin API** — Register custom skills, entity properties, display order, discovery sources, and client widgets ([docs](docs/plugin-api.md))
 
 ---
 
@@ -153,7 +161,7 @@ Find the Biology Dictionary book at the end of the **Tools & Utilities** tab.
 | Loader | Required |
 |--------|----------|
 | Fabric | Fabric API, Cloth Config |
-| NeoForge / Forge | Architectury API (<=1.21.11), Cloth Config |
+| NeoForge / Forge | Cloth Config |
 
 ---
 
