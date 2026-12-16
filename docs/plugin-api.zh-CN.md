@@ -21,7 +21,7 @@ Biology Dictionary 向其它模组提供两类扩展点：
 
 通用接口在客户端和专用服务端都运行。组件接口仅限客户端（`@ClientOnly`），因为组件只存在于客户端。
 
-插件接口位于 `io.github.xienaoban.biologydictionary.api.plugin`。注意它们会引用模组内部包的类型（如 `core.skill` 的 `GeneralSkill`、`core.property` 的 `EntityProperty`、`gui.component` 的 `EntityPropertyWidget`）；第三方插件直接依赖整个模组 jar、按需使用这些类型即可。
+插件接口位于 `io.github.xienaoban.biologydictionary.api.plugin`。注意它们会引用模组内部包的类型（如 `core.skill` 的 `GeneralSkill`、`core.property` 的 `EntityProperty`、`gui.component.property` 的 `EntityPropertyWidget`）；第三方插件直接依赖整个模组 jar、按需使用这些类型即可。
 
 ## 声明你的插件
 
@@ -109,8 +109,8 @@ Fabric 上缺失或类型不匹配的标记注解都会终止加载。插件内�
 按内建技能的方式编写你的技能（一个实现 `GeneralSkill` 并带静态 `Meta` 的类），然后注册它：
 
 ```java
-import io.github.xienaoban.biologydictionary.api.BiologyDictionaryPlugin;
-import io.github.xienaoban.biologydictionary.api.BiologySkillsPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologyDictionaryPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologySkillsPlugin;
 
 @BiologyDictionaryPlugin
 public final class MyPlugin implements BiologySkillsPlugin {
@@ -121,13 +121,13 @@ public final class MyPlugin implements BiologySkillsPlugin {
 }
 ```
 
-（Fabric 上，把 `com.example.MyPlugin` 声明在 `biologydictionary` 入口点下，替代注解。）
+（Fabric 上还需把 `com.example.MyPlugin` 声明在 `fabric.mod.json` 的 `biologydictionary` 入口点下。）
 
 ## 示例：注册一个实体属性
 
 ```java
-import io.github.xienaoban.biologydictionary.api.BiologyDictionaryPlugin;
-import io.github.xienaoban.biologydictionary.api.ExtraEntityPropertiesPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologyDictionaryPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.ExtraEntityPropertiesPlugin;
 
 @BiologyDictionaryPlugin
 public final class MyPlugin implements ExtraEntityPropertiesPlugin {
@@ -145,8 +145,8 @@ public final class MyPlugin implements ExtraEntityPropertiesPlugin {
 发现来源标注实体是*如何*被发现的（击杀、望远镜……），自带显示名、配置开关和双端校验。继承 `DiscoverySource`（位于 `core.discovery`）、按需 override，存到 `static` 字段以便后续触发，然后注册它。
 
 ```java
-import io.github.xienaoban.biologydictionary.api.BiologyDictionaryPlugin;
-import io.github.xienaoban.biologydictionary.api.DiscoverySourcesPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologyDictionaryPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.DiscoverySourcesPlugin;
 import io.github.xienaoban.biologydictionary.core.discovery.DiscoverySource;
 
 @BiologyDictionaryPlugin
@@ -178,8 +178,8 @@ public final class MyPlugin implements DiscoverySourcesPlugin {
 ## 示例：注册一个组件（仅客户端）
 
 ```java
-import io.github.xienaoban.biologydictionary.api.BiologyDictionaryClientPlugin;
-import io.github.xienaoban.biologydictionary.api.EntityPropertyWidgetsPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.BiologyDictionaryClientPlugin;
+import io.github.xienaoban.biologydictionary.api.plugin.EntityPropertyWidgetsPlugin;
 
 @BiologyDictionaryClientPlugin
 public final class MyClientPlugin implements EntityPropertyWidgetsPlugin {
@@ -191,6 +191,15 @@ public final class MyClientPlugin implements EntityPropertyWidgetsPlugin {
 ```
 
 （Fabric 上，把它声明在 `biologydictionary:client` 入口点下。）
+
+widget registrar 还提供两条作用于实体类树的规则：
+
+| 方法 | 作用 |
+|---|---|
+| `exclude(widgetClazz, entityClazz)` | 在 `entityClazz` 及其全部子类上隐藏该组件，即便另有组件覆盖同一信息也不例外。 |
+| `replace(oldWidgetClazz, newWidgetClazz)` | 仅在 `newWidgetClazz` 实际创建成功处隐藏 `oldWidgetClazz`；新组件创建失败处旧组件保持可见，特化组件因此可以接管而不会留下空缺。 |
+
+规则涉及的组件都必须已经注册。注册结束时统一校验：组件未注册、或实体类与该组件注册时的类没有继承关系，都会直接报错。替换不改变显示顺序——新组件仍留在自己的注册槽位上。
 
 ## 示例：查询
 
@@ -215,7 +224,7 @@ Optional<DiscoveryRecord> record = ServerDiscoveryApi.getRecord(player, EntityTy
 - 只在回调内注册。不要持有 Registrar，也不要稍后再注册——注册只在启动时进行一次，之后不再进入。
 - 内建项先注册，随后才是各插件。插件*之间*的顺序不保证（取决于加载器的发现顺序），所以不要依赖另一个插件的项已经存在。
 - 每个注册表都拒绝重复（例如技能短名冲突）并以抛异常方式报错——请用唯一的名字注册。
-- 抛异常的插件会被隔离：错误被记录，其它插件和内建项的注册继续进行，不会导致游戏崩溃。
+- 注册期间抛异常会中止初始化：错误被包装为带插件类名的 `IllegalStateException` 并向上抛出，不会跳过该插件继续注册。请自行校验注册参数。
 
 ## 发现机制
 
