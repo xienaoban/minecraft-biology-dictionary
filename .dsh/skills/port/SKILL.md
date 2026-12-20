@@ -58,6 +58,7 @@ whenToUse: 需要把某个 MC 版本分支（或 commit）的功能移植到另�
 
 | 目录 | 目标分支 | 架构 | MC | Java | 反射 | 资源类名 |
 |------|----------|------|-----|------|------|----------|
+| `minecraft-biology-dictionary-26.4.1` | `main-26.4.1` | 手写多平台 | 26.4.1 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.4` | `main-26.4` | 手写多平台 | 26.4 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.3` | `main-26.3` | 手写多平台 | 26.3 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.2` | `main-26.2` | 手写多平台 | 26.2 | 25 | ✅ 允许 | `Identifier` |
@@ -215,10 +216,10 @@ MC 第一方源码：`mc-source/<MC 版本>/`，可供查询。
 
 | 项 | 取值 | 备注 |
 |----|------|------|
-| Gradle | 9.7.1（26.4 起 9.8.2） | `gradle/wrapper/gradle-wrapper.properties` |
-| Fabric 侧 | `net.fabricmc.fabric-loom` 1.18-SNAPSHOT（26.4 起 1.19-SNAPSHOT） | **插件自身要求 Gradle 守护进程 JVM ≥ 25**，与 MC 编译目标（17/21/25）无关。1.19.2 用 `fabric-loom-remap` 1.18.4，同样可用 |
+| Gradle | 9.7.1（26.4 用 9.8.2，26.4.1 用 9.9.4） | `gradle/wrapper/gradle-wrapper.properties` |
+| Fabric 侧 | `net.fabricmc.fabric-loom` 1.18-SNAPSHOT（26.4 用 1.19-SNAPSHOT，26.4.1 用 1.20-SNAPSHOT） | **插件自身要求 Gradle 守护进程 JVM ≥ 25**，与 MC 编译目标（17/21/25）无关。1.19.2 用 `fabric-loom-remap` 1.18.4，同样可用；1.20-SNAPSHOT 要求 Gradle ≥ 9.9 |
 | Forge 侧 | `net.neoforged.moddev.legacyforge` 2.0.147 | 官方支持 1.17 ~ 1.20.1；1.20.1 = 47.4.10，1.19.2 = 43.5.2，两者均已实测可构建 |
-| NeoForge 侧 | `net.neoforged.moddev` 2.0.147（26.4 起 2.0.150） | 1.21.x 与 26.x |
+| NeoForge 侧 | `net.neoforged.moddev` 2.0.147（26.4 用 2.0.150，26.4.1 用 2.0.151） | 1.21.x 与 26.x |
 | daemon JVM | `gradle/gradle-daemon-jvm.properties` 的 `toolchainVersion=25` | 让任意外部 launcher JDK 都能构建 |
 | 仓库 | fabricmc / neoforged / **minecraftforge** / mavenCentral | MDG legacyforge 不会给 `neoFormRuntimeExternalTools` 挂 Forge 官方仓库，漏了会解析失败 |
 

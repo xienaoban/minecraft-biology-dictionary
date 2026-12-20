@@ -28,6 +28,7 @@ set -u
 
 # Directory <-> branch table; keep in sync with the version table in AGENTS.md.
 WORKTREES="
+minecraft-biology-dictionary-26.4.1:main-26.4.1
 minecraft-biology-dictionary-26.4:main-26.4
 minecraft-biology-dictionary-26.3:main-26.3
 minecraft-biology-dictionary-26.2:main-26.2
