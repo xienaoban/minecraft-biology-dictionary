@@ -6,17 +6,11 @@ All notable changes to Biology Dictionary will be documented in this file.
 
 ### Added
 
-- Spawn descriptions are now filled in for the mobs that were missing them, covering their biomes and structures
-
 ### Changed
 
-- README and plugin API documentation updated for 26.4, including the corrected API package paths, the Fabric entrypoint note, and the widget exclude/replace rules
+- Updated for Minecraft 26.4.1
 
 ### Fixed
-
-- The player entity now shows a translated name instead of a missing translation
-- Failed entity overview lookups are now remembered as invalid instead of being retried on every request
-- Spawn overrides that only restated vanilla data were removed, so loading a world no longer logs ignored `add` warnings
 
 ## Previous Versions
 
