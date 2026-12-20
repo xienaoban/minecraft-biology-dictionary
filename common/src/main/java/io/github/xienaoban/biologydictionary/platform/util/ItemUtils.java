@@ -1,10 +1,12 @@
 package io.github.xienaoban.biologydictionary.platform.util;
 
+import io.github.xienaoban.biologydictionary.platform.Platform;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SpawnEggItem;
 
 public final class ItemUtils {
+    private static final PlatformBridge PB = Platform.load(PlatformBridge.class);
+
     private ItemUtils() {}
 
     /**
@@ -16,6 +18,10 @@ public final class ItemUtils {
      * @return the spawn egg item, or null if the entity type has none
      */
     public static Item getSpawnEggItem(EntityType<?> entityType) {
-        return SpawnEggItem.byId(entityType);
+        return PB.getSpawnEggItem(entityType);
+    }
+
+    interface PlatformBridge {
+        Item getSpawnEggItem(EntityType<?> entityType);
     }
 }
