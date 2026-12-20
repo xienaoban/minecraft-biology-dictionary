@@ -14,7 +14,6 @@
 | 目录 | 目标分支 | 架构 | MC | Java | 反射 | 资源类名 |
 |------|----------|------|-----|------|------|----------|
 | `minecraft-biology-dictionary-26.4.1` | `main-26.4.1` | 手写多平台 | 26.4.1 | 25 | ✅ 允许 | `Identifier` |
-| `minecraft-biology-dictionary-26.4` | `main-26.4` | 手写多平台 | 26.4 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.3` | `main-26.3` | 手写多平台 | 26.3 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.2` | `main-26.2` | 手写多平台 | 26.2 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.1.2` | `main-26.1.2` | 手写多平台 | 26.1.2 | 25 | ✅ 允许 | `Identifier` |

@@ -40,7 +40,7 @@ whenToUse: 需要把某个 MC 版本分支（或 commit）的功能移植到另�
 需要用户手动指定回合的内容（通常为 tag:vX.X.X ~ HEAD 或 main-X.X.X ~ dev 的所有内容）。
 
 链式移植方法：
-- 26.4 移植到 26.3
+- 26.4.1 移植到 26.3
 - 26.3 移植到 26.2
 - 26.2 移植到 26.1.2
 - 移植后的 26.1.2 移植到 1.21.11
@@ -48,7 +48,7 @@ whenToUse: 需要把某个 MC 版本分支（或 commit）的功能移植到另�
 - 移植后的 1.21.1 移植到 1.20.1
 - 移植后的 1.20.1 移植到 1.19.2（当前链路末端）
 
-不要 **26.4** -> 26.2、**26.4** -> 26.1.2、**26.4** -> 1.21.11 ... 相邻版本移植改动更小，全都从 26.4 出发会有大量重复工作。
+不要 **26.4.1** -> 26.2、**26.4.1** -> 26.1.2、**26.4.1** -> 1.21.11 ... 相邻版本移植改动更小，全都从 26.4.1 出发会有大量重复工作。
 
 这里描述的是“高 MC 版本 → 低 MC 版本”的移植顺序，反过来“低 → 高”原理是一样的，只是知识要反着使用。
 
@@ -59,7 +59,6 @@ whenToUse: 需要把某个 MC 版本分支（或 commit）的功能移植到另�
 | 目录 | 目标分支 | 架构 | MC | Java | 反射 | 资源类名 |
 |------|----------|------|-----|------|------|----------|
 | `minecraft-biology-dictionary-26.4.1` | `main-26.4.1` | 手写多平台 | 26.4.1 | 25 | ✅ 允许 | `Identifier` |
-| `minecraft-biology-dictionary-26.4` | `main-26.4` | 手写多平台 | 26.4 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.3` | `main-26.3` | 手写多平台 | 26.3 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.2` | `main-26.2` | 手写多平台 | 26.2 | 25 | ✅ 允许 | `Identifier` |
 | `minecraft-biology-dictionary-26.1.2` | `main-26.1.2` | 手写多平台 | 26.1.2 | 25 | ✅ 允许 | `Identifier` |
@@ -216,10 +215,10 @@ MC 第一方源码：`mc-source/<MC 版本>/`，可供查询。
 
 | 项 | 取值 | 备注 |
 |----|------|------|
-| Gradle | 9.7.1（26.4 用 9.8.2，26.4.1 用 9.9.4） | `gradle/wrapper/gradle-wrapper.properties` |
-| Fabric 侧 | `net.fabricmc.fabric-loom` 1.18-SNAPSHOT（26.4 用 1.19-SNAPSHOT，26.4.1 用 1.20-SNAPSHOT） | **插件自身要求 Gradle 守护进程 JVM ≥ 25**，与 MC 编译目标（17/21/25）无关。1.19.2 用 `fabric-loom-remap` 1.18.4，同样可用；1.20-SNAPSHOT 要求 Gradle ≥ 9.9 |
+| Gradle | 9.7.1（26.4.1 用 9.9.4） | `gradle/wrapper/gradle-wrapper.properties` |
+| Fabric 侧 | `net.fabricmc.fabric-loom` 1.18-SNAPSHOT（26.4.1 用 1.20-SNAPSHOT） | **插件自身要求 Gradle 守护进程 JVM ≥ 25**，与 MC 编译目标（17/21/25）无关。1.19.2 用 `fabric-loom-remap` 1.18.4，同样可用；1.20-SNAPSHOT 要求 Gradle ≥ 9.9 |
 | Forge 侧 | `net.neoforged.moddev.legacyforge` 2.0.147 | 官方支持 1.17 ~ 1.20.1；1.20.1 = 47.4.10，1.19.2 = 43.5.2，两者均已实测可构建 |
-| NeoForge 侧 | `net.neoforged.moddev` 2.0.147（26.4 用 2.0.150，26.4.1 用 2.0.151） | 1.21.x 与 26.x |
+| NeoForge 侧 | `net.neoforged.moddev` 2.0.147（26.4.1 用 2.0.151） | 1.21.x 与 26.x |
 | daemon JVM | `gradle/gradle-daemon-jvm.properties` 的 `toolchainVersion=25` | 让任意外部 launcher JDK 都能构建 |
 | 仓库 | fabricmc / neoforged / **minecraftforge** / mavenCentral | MDG legacyforge 不会给 `neoFormRuntimeExternalTools` 挂 Forge 官方仓库，漏了会解析失败 |
 
@@ -234,11 +233,11 @@ MC 第一方源码：`mc-source/<MC 版本>/`，可供查询。
 
 常见问题就直接基于下表修了，避免每次都吭哧吭哧查半天源码。
 
-### 26.4 → 26.3
+### 26.4.1 → 26.3
 
-构建层（已在 26.4 空项目上实测）：Gradle 9.8.2、`net.fabricmc.fabric-loom` 1.19-SNAPSHOT、MDG 2.0.150、fabric-loader 0.20.1、fabric-api 0.169.3+26.4、NeoForge 26.4.0.25-beta、Cloth Config 26.4.173、JEI 32.3.0.7、Java 25。数据包 `data_major` 129 / `resource_major` 104。
+构建层（26.4.1）：Gradle 9.9.4、`net.fabricmc.fabric-loom` 1.20-SNAPSHOT、MDG 2.0.151、fabric-loader 0.20.1、fabric-api 0.170.0+26.4.1、NeoForge 26.4.1.3-beta、Cloth Config 26.4.173、JEI 32.5.0.17、Java 25。数据包 `data_major` 129 / `resource_major` 104。
 
-| 方面 | 26.4 | 26.3 |
+| 方面 | 26.4.1 | 26.3 |
 |------|------|------|
 | 渲染管线包名 | `com.mojang.blaze3d.pipeline.RenderPipeline` | `com.mojang.renderpearl.api.pipeline.RenderPipeline` |
 | 管线常量包名 | `client.renderer.pipeline.RenderPipelines` | `client.renderer.RenderPipelines` |
@@ -262,7 +261,7 @@ MC 第一方源码：`mc-source/<MC 版本>/`，可供查询。
 几处容易漏的坑：
 
 - **Mixin 描述符编译期不校验**：`Hud#extractCrosshair` 这类方法签名变化，编译照过、启动才炸。移植后必须对每个 `method = "..."` 在目标源码里核一遍描述符，跑一次 `runTestServer` 才算过。
-- **展示实体的水域状态**：GUI 展示实体不进世界、不 tick，`fluidInteraction` 永远没有 tracker，`isInWater()` 恒为 false（鱼会摆成搁浅姿势）。26.4 起实体级没有可写入口（`wasTouchingWater` 已删，`EntityFluidInteraction` 的 tracker 是私有嵌套类且依赖世界方块），正确做法是保留通用的 `RenderUtils#extractRenderState` 不动，在展示模型的渲染处紧跟一句 `RenderUtils#setupForDisplay(entity, renderState)`（由 `EntityUtils#isDetachedModel` 判定，即 id 为 -1 的“脱离世界的模型”标记）修 `LivingEntityRenderState#isInWater`。**不要**注入 `Entity#isInWater()`：既为渲染临时实体污染全局实体，又会漏掉 NeoForge 的读取路径（见下一条）。
+- **展示实体的水域状态**：GUI 展示实体不进世界、不 tick，`fluidInteraction` 永远没有 tracker，`isInWater()` 恒为 false（鱼会摆成搁浅姿势）。26.4.1 起实体级没有可写入口（`wasTouchingWater` 已删，`EntityFluidInteraction` 的 tracker 是私有嵌套类且依赖世界方块），正确做法是保留通用的 `RenderUtils#extractRenderState` 不动，在展示模型的渲染处紧跟一句 `RenderUtils#setupForDisplay(entity, renderState)`（由 `EntityUtils#isDetachedModel` 判定，即 id 为 -1 的“脱离世界的模型”标记）修 `LivingEntityRenderState#isInWater`。**不要**注入 `Entity#isInWater()`：既为渲染临时实体污染全局实体，又会漏掉 NeoForge 的读取路径（见下一条）。
 - **NeoForge 会改 vanilla 方法体，不只是加钩子**：例如 `LivingEntityRenderer#createRenderState` 在 NeoForge 上填 `state.isInWater` 用的是 `entity.isInSwimmableLiquid()` 而不是 `isInWater()`。凡是"在实体上打标记、交给渲染层消费"的注入，Fabric 通过不代表 NeoForge 通过，必须两端各进一次游戏核对；能被两端共用的写法优先放在平台封装层的渲染状态出口。
 - **新增实体要同步两张表**：`EntityOrder`（`registerBuiltIn` 与 `registerVanilla` 都要加）与 `EntityVanillaDeobfuscation`，否则 `runTestServer` 的两个 gametest 会失败；失败时 testServer 运行目录会生成 `deobfuscation.txt`，其中就是可直接粘贴的正确条目与缩进。
 
