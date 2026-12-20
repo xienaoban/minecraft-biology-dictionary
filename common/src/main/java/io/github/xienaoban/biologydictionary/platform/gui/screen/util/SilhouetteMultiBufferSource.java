@@ -252,6 +252,11 @@ public final class SilhouetteMultiBufferSource implements MultiBufferSource {
         // Restore default blend. Do NOT call disableBlend() — see pitfall #2.
         RenderSystem.defaultBlendFunc();
 
+        // blitToScreen() leaves depth test disabled. Restore it so GUI drawn later in the
+        // same frame keeps depth ordering. Unlike 1.20.1, 1.21.1's blitToScreen() does not
+        // touch the projection matrix, so no projection restore is needed here.
+        RenderSystem.enableDepthTest();
+
         // Clear entityTarget to prevent stale data in subsequent world rendering.
         // We avoid entityTarget.clear() — see pitfall #1.
         entityTarget.bindWrite(true);
