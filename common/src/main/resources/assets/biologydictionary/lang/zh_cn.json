@@ -282,7 +282,7 @@
   "property_widget.biologydictionary.despawn_delay.retain"        : "挽留",
   "property_widget.biologydictionary.despawn_delay.retain.desc"   : "喝口（桶）水，再待2分钟呗",
 
-  "property_widget.biologydictionary.discovery.bond"              : "初识",
+  "property_widget.biologydictionary.discovery.bond"              : "【初识】",
   "property_widget.biologydictionary.discovery.discoverer"        : "发现玩家：",
   "property_widget.biologydictionary.discovery.real_time"         : "现实时间：",
   "property_widget.biologydictionary.discovery.game_time"         : "游戏时间：",

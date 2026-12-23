@@ -4,10 +4,10 @@ import io.github.xienaoban.biologydictionary.Lang;
 import io.github.xienaoban.biologydictionary.core.discovery.DiscoveryRecord;
 import io.github.xienaoban.biologydictionary.core.property.EntityProperties;
 import io.github.xienaoban.biologydictionary.core.session.ClientWorldSession;
+import io.github.xienaoban.biologydictionary.gui.component.Panel;
 import io.github.xienaoban.biologydictionary.gui.component.property.EntityPropertyWidget;
 import io.github.xienaoban.biologydictionary.gui.component.Page;
 import io.github.xienaoban.biologydictionary.gui.component.Widget;
-import io.github.xienaoban.biologydictionary.gui.util.Colors;
 import io.github.xienaoban.biologydictionary.platform.ClientOnly;
 import io.github.xienaoban.biologydictionary.platform.gui.screen.util.ScreenRenderingContext;
 import io.github.xienaoban.biologydictionary.platform.util.FontUtils;
@@ -31,8 +31,11 @@ public final class EntityDiscoveryRecordWidget extends EntityPropertyWidget<Enti
     public static final Factory<Entity> FACTORY = EntityDiscoveryRecordWidget::new;
 
     private static final float TEXT_SCALE = 0.5F;
-    private static final float H_PADDING = 1F;
-    private static final float V_PADDING = 1F;
+    private static final float H_PADDING = 8F; // panel border width: keeps text off the border pattern
+    private static final float V_PADDING = 6F;
+    private static final float TITLE_SPACING = 8.5F;
+    private static final float LINE_SPACING = 5.5F;
+    private static final int TEXT_COLOR = 0xFF323426;
     private static final int COLUMNS = Page.COLUMNS;
 
     private static final int TICKS_PER_DAY = 24000;
@@ -40,28 +43,34 @@ public final class EntityDiscoveryRecordWidget extends EntityPropertyWidget<Enti
 
     private final Component title = TextUtils.translate(Lang.PROPERTY_WIDGET_DISCOVERY_BOND)
             .withStyle(ChatFormatting.BOLD);
+    private final Panel background = new Panel();
 
     private EntityDiscoveryRecordWidget(EntityProperties<Entity> properties) {
-        super(properties, 3, COLUMNS);
+        super(properties, 4, COLUMNS);
+    }
+
+    @Override
+    protected void onResize(int width, int height) {
+        super.onResize(width, height);
+        background.getBox().set(getBox().getLeft(), getBox().getTop(), getBox().getRight(), getBox().getBottom());
     }
 
     @Override
     protected void onRender(ScreenRenderingContext ctx) {
-        float lineHeight = FontUtils.getLineHeight(ctx.getFont(), TEXT_SCALE);
+        background.render(ctx);
         float y = getBox().getTop() + V_PADDING;
         float x = getBox().getLeft() + H_PADDING;
-        int color = Colors.COMMON_DARK_LIGHTER_TEXT;
         float z = ctx.getZ();
 
         ClientWorldSession cws = ClientWorldSession.get();
         DiscoveryRecord record = cws != null ? cws.getDiscoveryCacheManager().getRecord(e().getType()) : null;
         List<FormattedCharSequence> lines = buildLines(record);
 
-        ctx.renderText(title, Colors.BLACK, TEXT_SCALE, z, x, y);
-        y += lineHeight;
+        ctx.renderText(title, TEXT_COLOR, TEXT_SCALE, z, x, y);
+        y += TITLE_SPACING;
         for (FormattedCharSequence line : lines) {
-            ctx.renderText(line, color, TEXT_SCALE, z, x, y);
-            y += lineHeight;
+            ctx.renderText(line, TEXT_COLOR, TEXT_SCALE, z, x, y);
+            y += LINE_SPACING;
         }
     }
 
@@ -139,7 +148,7 @@ public final class EntityDiscoveryRecordWidget extends EntityPropertyWidget<Enti
     private static Component getRealWorldTimeText(long epochMillis) {
         if (epochMillis <= 0) { return TextUtils.translate(Lang.TEXT_NO_DATA_WITH_BRACKETS); }
         Instant instant = Instant.ofEpochMilli(epochMillis);
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")
             .withZone(ZoneId.systemDefault());
         return TextUtils.literal(formatter.format(instant));
     }

@@ -2,7 +2,7 @@ package io.github.xienaoban.biologydictionary.gui.component.entitylist;
 
 import io.github.xienaoban.biologydictionary.Lang;
 import io.github.xienaoban.biologydictionary.config.ConfigsManager;
-import io.github.xienaoban.biologydictionary.gui.component.LongButton;
+import io.github.xienaoban.biologydictionary.gui.component.Button;
 import io.github.xienaoban.biologydictionary.gui.component.Widget;
 import io.github.xienaoban.biologydictionary.gui.component.dialog.WarningDialog;
 import io.github.xienaoban.biologydictionary.gui.screen.AbstractBiologyDictionaryScreen;
@@ -53,11 +53,12 @@ public final class AddToBlacklistButton extends Widget {
                         TextUtils.translate(Lang.DIALOG_BLACKLIST_MESSAGE),
                         TextUtils.newline(),
                         TextUtils.translate(Lang.DIALOG_BLACKLIST_MESSAGE2));
-        AbstractBiologyDictionaryScreen.current().showDialog(new WarningDialog(
+        WarningDialog dialog = new WarningDialog(
                 TextUtils.translate(Lang.DIALOG_BLACKLIST_TITLE),
-                msg)
-                .addButton(TextUtils.translate(Lang.GUI_OK), LongButton.STYLE_CONFIRM, this::applyBlacklist)
-                .addButton(TextUtils.translate(Lang.GUI_CANCEL), LongButton.STYLE_CANCEL, null));
+                msg);
+        dialog.addButton(new ConfirmButton(dialog));
+        dialog.addButton(new CancelButton(dialog));
+        AbstractBiologyDictionaryScreen.current().showDialog(dialog);
         return true;
     }
 
@@ -101,5 +102,48 @@ public final class AddToBlacklistButton extends Widget {
     protected boolean onRenderHovered(ScreenRenderingContext ctx) {
         renderTooltipBelowCentered(ctx, TextUtils.translate(Lang.WIDGET_ENTITY_SELECTION_BLACKLIST_DESC));
         return true;
+    }
+
+    private final class ConfirmButton extends Button {
+        private final WarningDialog dialog;
+
+        private ConfirmButton(WarningDialog dialog) {
+            this.dialog = dialog;
+        }
+
+        @Override
+        protected boolean onMouseDown(float mouseX, float mouseY, int button) {
+            if (!isMouseLeft(button)) { return super.onMouseDown(mouseX, mouseY, button); }
+            dialog.close();
+            applyBlacklist();
+            return true;
+        }
+
+        @Override
+        protected void onRender(ScreenRenderingContext ctx) {
+            super.onRender(ctx);
+            renderLabel(ctx, TextUtils.translate(Lang.GUI_OK));
+        }
+    }
+
+    private static final class CancelButton extends Button {
+        private final WarningDialog dialog;
+
+        private CancelButton(WarningDialog dialog) {
+            this.dialog = dialog;
+        }
+
+        @Override
+        protected boolean onMouseDown(float mouseX, float mouseY, int button) {
+            if (!isMouseLeft(button)) { return super.onMouseDown(mouseX, mouseY, button); }
+            dialog.close();
+            return true;
+        }
+
+        @Override
+        protected void onRender(ScreenRenderingContext ctx) {
+            super.onRender(ctx);
+            renderLabel(ctx, TextUtils.translate(Lang.GUI_CANCEL));
+        }
     }
 }

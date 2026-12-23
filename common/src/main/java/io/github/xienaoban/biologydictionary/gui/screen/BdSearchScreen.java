@@ -68,7 +68,7 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
     private final SearchButton searchButton = new SearchButton();
     private final EntitySearchFieldButton fieldButton = new EntitySearchFieldButton();
     private final InputBoxHitGuard inputBoxHitGuard = new InputBoxHitGuard();
-    private final List<CategoryChip> chipChips = new ArrayList<>();
+    private final List<CategoryFilterChip> chipChips = new ArrayList<>();
 
     private final EntityDisplayRotation displayRotation = new EntityDisplayRotation();
     private final Set<EntityType<?>> selectedEntityTypes = new HashSet<>();
@@ -148,7 +148,7 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
     }
 
     private void rebuildChips() {
-        for (CategoryChip chip : chipChips) { chip.setParent(null); }
+        for (CategoryFilterChip chip : chipChips) { chip.setParent(null); }
         chipChips.clear();
         if (selectedCategories.isEmpty()) { return; }
 
@@ -160,12 +160,12 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
         int maxWidth = Math.max(Math.round(120 * scale), Math.round(BOOK_WIDTH * scale) - 16);
         int top = inputRowTop + inputRowHeight + gap;
 
-        List<CategoryChip> chips = new ArrayList<>();
+        List<CategoryFilterChip> chips = new ArrayList<>();
         List<Integer> widths = new ArrayList<>();
         for (EntityClassificationManager.Category category : selectedCategories) {
-            CategoryChip chip = new CategoryChip(category, textSize);
+            CategoryFilterChip chip = new CategoryFilterChip(category, textSize);
             chips.add(chip);
-            widths.add(Math.round(getFont().width(chip.getLabel()) * CHIP_TEXT_SCALE) + 2 * padding);
+            widths.add(Math.round(getFont().width(filterChipLabel(category)) * CHIP_TEXT_SCALE) + 2 * padding);
         }
 
         int index = 0;
@@ -180,7 +180,7 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
             }
             int x = screenRenderingContext.getRawScreenWidth() / 2 - rowWidth / 2;
             for (int i = rowStart; i < index; i++) {
-                CategoryChip chip = chips.get(i);
+                CategoryFilterChip chip = chips.get(i);
                 setButtonBox(chip, x, top, widths.get(i), height);
                 chip.setParent(getRootScreenElement());
                 chipChips.add(chip);
@@ -415,10 +415,32 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
         }
     }
 
-    private final class CategoryChip extends Chip {
-        private CategoryChip(EntityClassificationManager.Category category, float textSize) {
-            super(TextUtils.concat(category.getText(), TextUtils.literal(" x")), textSize,
-                    () -> removeCategory(category));
+    private static Component filterChipLabel(EntityClassificationManager.Category category) {
+        return TextUtils.concat(category.getText(), TextUtils.literal(" x"));
+    }
+
+    private final class CategoryFilterChip extends Chip {
+        private final EntityClassificationManager.Category category;
+        private final float textSize;
+        private final Component label;
+
+        private CategoryFilterChip(EntityClassificationManager.Category category, float textSize) {
+            this.category = category;
+            this.textSize = textSize;
+            label = filterChipLabel(category);
+        }
+
+        @Override
+        protected boolean onMouseDown(float mouseX, float mouseY, int button) {
+            if (!isMouseLeft(button)) { return super.onMouseDown(mouseX, mouseY, button); }
+            removeCategory(category);
+            return true;
+        }
+
+        @Override
+        protected void onRender(ScreenRenderingContext ctx) {
+            super.onRender(ctx);
+            renderLabel(ctx, label, textSize);
         }
     }
 

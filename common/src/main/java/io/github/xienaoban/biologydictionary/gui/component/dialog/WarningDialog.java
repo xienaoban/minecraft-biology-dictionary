@@ -1,6 +1,6 @@
 package io.github.xienaoban.biologydictionary.gui.component.dialog;
 
-import io.github.xienaoban.biologydictionary.gui.component.LongButton;
+import io.github.xienaoban.biologydictionary.gui.component.Button;
 import io.github.xienaoban.biologydictionary.gui.component.TextBlock;
 import io.github.xienaoban.biologydictionary.gui.util.Colors;
 import io.github.xienaoban.biologydictionary.platform.ClientOnly;
@@ -17,9 +17,8 @@ import java.util.List;
  * buttons and a close button at the top-right corner. The panel background is
  * a flat rect placeholder until the book-style texture is drawn.
  * <p>
- * Buttons auto-close the dialog after running their action; clicking the
- * backdrop, the close button, or any button with a {@code null} action is the
- * "cancel" path.
+ * Buttons close the dialog from their own click handlers; clicking the backdrop
+ * or the close button dismisses the dialog as the "cancel" path.
  */
 @ClientOnly
 public class WarningDialog extends Dialog {
@@ -33,8 +32,8 @@ public class WarningDialog extends Dialog {
 
     private final TextBlock titleElement;
     private final TextBlock messageElement;
-    private final List<LongButton> buttons = new ArrayList<>();
-    private final LongButton closeButton;
+    private final List<Button> buttons = new ArrayList<>();
+    private final Button closeButton;
 
     public WarningDialog(Component title, Component message) {
         titleElement = new TextBlock(title, 0.6F, Colors.WHITE);
@@ -50,18 +49,14 @@ public class WarningDialog extends Dialog {
                 .build();
         messageElement.setParent(this);
 
-        closeButton = new LongButton(TextUtils.literal("x"), LongButton.STYLE_CANCEL, this::close);
+        closeButton = new CloseButton();
         closeButton.setParent(this);
         closeButton.getBox().setSize(CLOSE_BUTTON_SIZE, CLOSE_BUTTON_SIZE);
     }
 
-    public WarningDialog addButton(Component label, int style, Runnable action) {
-        LongButton btn = new LongButton(label, style, () -> {
-            close();
-            if (action != null) { action.run(); }
-        });
-        btn.setParent(this);
-        buttons.add(btn);
+    public WarningDialog addButton(Button button) {
+        button.setParent(this);
+        buttons.add(button);
         return this;
     }
 
@@ -81,11 +76,11 @@ public class WarningDialog extends Dialog {
 
         if (buttons.isEmpty()) { return; }
         float totalW = 0;
-        for (LongButton b : buttons) { totalW += b.getBox().getWidth(); }
+        for (Button b : buttons) { totalW += b.getBox().getWidth(); }
         totalW += BUTTON_GAP * (buttons.size() - 1);
         float bx = panelBox.getLeft() + (panelBox.getWidth() - totalW) / 2F;
-        float by = panelBox.getBottom() - LongButton.HEIGHT - 8;
-        for (LongButton b : buttons) {
+        float by = panelBox.getBottom() - Button.HEIGHT - 8;
+        for (Button b : buttons) {
             b.getBox().setPosition(bx, by);
             bx += b.getBox().getWidth() + BUTTON_GAP;
         }
@@ -99,5 +94,20 @@ public class WarningDialog extends Dialog {
         ctx.renderRectangle(PANEL_BORDER_COLOR, 1F, ctx.getZ(),
                 panelBox.getLeft(), panelBox.getTop(), panelBox.getRight(), panelBox.getBottom());
         // title/message/buttons are sub-elements, rendered after this by ScreenElement.render
+    }
+
+    private final class CloseButton extends Button {
+        @Override
+        protected boolean onMouseDown(float mouseX, float mouseY, int button) {
+            if (!isMouseLeft(button)) { return super.onMouseDown(mouseX, mouseY, button); }
+            WarningDialog.this.close();
+            return true;
+        }
+
+        @Override
+        protected void onRender(ScreenRenderingContext ctx) {
+            super.onRender(ctx);
+            renderLabel(ctx, TextUtils.literal("x"));
+        }
     }
 }
