@@ -49,13 +49,10 @@ public class BdHomeScreen extends AbstractBiologyDictionaryScreen {
     }
 
     private void initBookmarks() {
-        addBookmarkFromLast(new OpenBdAboutScreenBookmark());
-        addBookmarkFromLast(new OpenBdConfigScreenBookmark());
-        addBookmark(new AllEntitiesBookmark());
-        for (EntityClassificationManager.Classification classification
-                : WorldSession.get().getEntityClassificationManager().getClassifications().values()) {
-            addBookmark(new ClassificationBookmark(classification));
-        }
+        addConfigAndAboutBookmarks();
+        addHomeBackBookmark();
+        addBookmark(new ClassificationBookmark(
+                WorldSession.get().getEntityClassificationManager().getDefaultClassification()));
     }
 
     private void showClassification(EntityClassificationManager.Classification classification) {
@@ -86,6 +83,10 @@ public class BdHomeScreen extends AbstractBiologyDictionaryScreen {
 
     private void initEntityWidgets() {
         resetAndAddEntityWidgets(WorldSession.get().getEntityManager().getEntityEntries());
+    }
+
+    void resetToAllEntities() {
+        recordAndInitEntityWidgets(this::initEntityWidgets);
     }
 
     private void initEntityWidgets(EntityClassificationManager.Category category) {
@@ -202,22 +203,6 @@ public class BdHomeScreen extends AbstractBiologyDictionaryScreen {
             texts.add(category.getDescription());
             renderTooltipBelow(ctx, texts);
             return true;
-        }
-    }
-
-    private final class AllEntitiesBookmark extends Bookmark {
-        public AllEntitiesBookmark() {
-            super(TextUtils.translate(Lang.BOOKMARK_ALL));
-        }
-
-        @Override
-        protected boolean onMouseDown(float mouseX, float mouseY, int button) {
-            if (isMouseLeft(button)) {
-                ClientUtils.playScreenSound(client, SoundEvents.WOODEN_BUTTON_CLICK_ON, 1.0F, 0.8F);
-                recordAndInitEntityWidgets(BdHomeScreen.this::initEntityWidgets);
-                return true;
-            }
-            return super.onMouseDown(mouseX, mouseY, button);
         }
     }
 }

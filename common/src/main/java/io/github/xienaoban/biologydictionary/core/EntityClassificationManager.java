@@ -52,6 +52,10 @@ public final class EntityClassificationManager {
         return classifications;
     }
 
+    public Classification getDefaultClassification() {
+        return defaultClassification;
+    }
+
     /**
      * @see net.minecraft.tags.EntityTypeTags
      */

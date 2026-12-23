@@ -17,6 +17,9 @@ public abstract class Bookmark extends ScreenElement {
     private static final int L = 1, T = 24;
     private static final int W = 3, H = 1;
     private static final int CNT = 5;
+    // The bookmark slots shrank from 10 to 8 while Config and About stay at the
+    // end, so shift the color cycle to keep their original colors.
+    private static final int COLOR_OFFSET = 2;
 
     private final Component text;
 
@@ -36,7 +39,7 @@ public abstract class Bookmark extends ScreenElement {
         super.onRender(ctx);
         ScreenElementBox box = getBox();
         float offsetL = (ctx.getElementScreen().getHoveredElement() == this ? W : 0);
-        float offsetT = (idx % CNT) * H;
+        float offsetT = ((idx + COLOR_OFFSET) % CNT) * H;
         ctx.renderTexture(Textures.ICONS,
                 (L + offsetL) * Widget.WIDGET_WIDTH,
                 (T - offsetT) * Widget.WIDGET_HEIGHT,

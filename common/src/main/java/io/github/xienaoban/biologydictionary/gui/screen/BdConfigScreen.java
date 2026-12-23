@@ -30,17 +30,14 @@ import java.util.*;
 public class BdConfigScreen extends AbstractBiologyDictionaryScreen {
     public BdConfigScreen() {
         super(TextUtils.translate(Lang.BOOKMARK_CONFIG));
-        initBookmarks();
+        addHomeBackBookmark();
+        addConfigAndAboutBookmarks();
         initWidgets();
     }
 
     @Override
     public int navigationLevel() {
         return 1;
-    }
-
-    private void initBookmarks() {
-        addBookmark(new OpenBdHomeScreenBookmark());
     }
 
     private void initWidgets() {

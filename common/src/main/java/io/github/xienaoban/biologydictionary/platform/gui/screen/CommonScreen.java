@@ -191,7 +191,7 @@ public abstract class CommonScreen extends Screen implements ScreenConsts {
      * depth is strictly smaller than this one. Screens with a negative depth are skipped
      * as well, since they do not belong to the chain.
      */
-    private Screen resolveBackScreen() {
+    public Screen resolveBackScreen() {
         final int level = navigationLevel();
         Screen parent = lastScreen;
         if (level < 0) { return parent; }
