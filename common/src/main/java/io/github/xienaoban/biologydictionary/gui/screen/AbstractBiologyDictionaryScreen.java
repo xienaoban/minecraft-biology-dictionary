@@ -21,6 +21,7 @@ import io.github.xienaoban.biologydictionary.platform.gui.screen.util.ScreenRend
 import io.github.xienaoban.biologydictionary.platform.util.ClientUtils;
 import io.github.xienaoban.biologydictionary.platform.util.TextUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -57,7 +58,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
     protected final Minecraft client = Objects.requireNonNull(ClientUtils.getClient());
     protected final LocalPlayer player = Objects.requireNonNull(client.player);
 
-    private final Bookmark[] bookmarks = new Bookmark[10];
+    private final Bookmark[] bookmarks = new Bookmark[8];
 
     private final List<Page> pages = new ArrayList<>();
     private int currPageIndex = 0;
@@ -69,6 +70,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
     private final PageTurnButton turnRight = new PageTurnButton(2);
     private final CenteredMessage centeredMessage = new CenteredMessage();
     private final SearchEntryButton searchEntryButton = new SearchEntryButton();
+    private HomeBackBookmark homeBackBookmark;
 
     private ScreenElement leftToolBar;
     private ScreenElement rightToolBar;
@@ -148,7 +150,10 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
             if (bookmark == null) { continue; }
             ScreenElementBox box = bookmark.getBox();
             box.setPosition(leftPageLeft(width) - box.getWidth() - 19 + (i % 3),
-                    pageTop(height) + i * (box.getHeight() + 4));
+                    pageTop(height) + HomeBackBookmark.HEIGHT + 4 + i * (box.getHeight() + 4));
+        }
+        if (homeBackBookmark != null) {
+            homeBackBookmark.getBox().setPosition(leftPageLeft(width) - HomeBackBookmark.WIDTH - 19, pageTop(height));
         }
 
         if (currLeftPage != null) { currLeftPage.getBox().setPosition(leftPageLeft(width), pageTop(height)); }
@@ -300,6 +305,16 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
         LOGGER.error("Bookmarks are full. Failed to add {} from last!", bookmark.getClass());
     }
 
+    protected final void addHomeBackBookmark() {
+        homeBackBookmark = new HomeBackBookmark();
+        homeBackBookmark.setParent(getRootScreenElement());
+    }
+
+    protected final void addConfigAndAboutBookmarks() {
+        addBookmarkFromLast(new OpenBdAboutScreenBookmark());
+        addBookmarkFromLast(new OpenBdConfigScreenBookmark());
+    }
+
     public int getCurrPageIndex() {
         return currPageIndex;
     }
@@ -403,28 +418,6 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
         centeredMessage.setText(text, color);
     }
 
-    public final class OpenBdHomeScreenBookmark extends Bookmark {
-        public OpenBdHomeScreenBookmark() {
-            super(TextUtils.translate(Lang.BOOKMARK_BACK_TO_HOME));
-        }
-
-        @Override
-        protected boolean onMouseDown(float mouseX, float mouseY, int button) {
-            if (isMouseLeft(button)) {
-                BdHomeScreen home;
-                if (getLastScreen() instanceof BdHomeScreen lastHome) {
-                    home = lastHome;
-                } else {
-                    home = new BdHomeScreen();
-                }
-                ClientUtils.playScreenSound(client, SoundEvents.WOODEN_BUTTON_CLICK_ON, 1.0F, 0.8F);
-                ClientUtils.setScreen(client, home);
-                return true;
-            }
-            return super.onMouseDown(mouseX, mouseY, button);
-        }
-    }
-
     public final class OpenBdConfigScreenBookmark extends Bookmark {
         public OpenBdConfigScreenBookmark() {
             super(TextUtils.translate(Lang.BOOKMARK_CONFIG));
@@ -462,13 +455,75 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
     }
 
     /**
+     * The tall home/back entry on the left of the book, mirroring the search entry on
+     * the right. It is not one of the bookmark slots.
+     */
+    private final class HomeBackBookmark extends ScreenElement {
+        private static final int WIDTH = 20, HEIGHT = 16;
+        private static final int HOME_X = 10, BACK_X = 30;
+        private static final int NORMAL_Y = 160, HOVERED_Y_OFFSET = 20;
+
+        private HomeBackBookmark() {
+            getBox().setSize(WIDTH, HEIGHT);
+        }
+
+        private boolean isHomeScreen() {
+            return AbstractBiologyDictionaryScreen.this instanceof BdHomeScreen;
+        }
+
+        private boolean showsHome() {
+            return isHomeScreen() || resolveBackScreen() instanceof BdHomeScreen;
+        }
+
+        @Override
+        protected boolean onMouseDown(float mouseX, float mouseY, int button) {
+            if (!isMouseLeft(button)) { return super.onMouseDown(mouseX, mouseY, button); }
+            ClientUtils.playScreenSound(client, SoundEvents.WOODEN_BUTTON_CLICK_ON, 1.0F, 0.8F);
+            if (showsHome()) {
+                if (AbstractBiologyDictionaryScreen.this instanceof BdHomeScreen home) {
+                    home.resetToAllEntities();
+                } else {
+                    ClientUtils.setScreen(client, resolveBackScreen());
+                }
+            } else {
+                Screen target = resolveBackScreen();
+                ClientUtils.setScreen(client, target != null ? target : new BdHomeScreen());
+            }
+            return true;
+        }
+
+        @Override
+        protected void onRender(ScreenRenderingContext ctx) {
+            super.onRender(ctx);
+            ScreenElementBox box = getBox();
+            int textureX = showsHome() ? HOME_X : BACK_X;
+            int textureY = NORMAL_Y + (getHoveredElement() == this ? HOVERED_Y_OFFSET : 0);
+            ctx.renderTexture(Textures.ICONS, textureX, textureY, ctx.getZ(),
+                    box.getLeft(), box.getTop(), box.getWidth(), box.getHeight());
+        }
+
+        @Override
+        protected boolean onRenderHovered(ScreenRenderingContext ctx) {
+            String tooltip = Lang.BOOKMARK_BACK;
+            if (isHomeScreen()) {
+                tooltip = Lang.BOOKMARK_HOME;
+            } else if (showsHome()) {
+                tooltip = Lang.BOOKMARK_BACK_TO_HOME;
+            }
+            renderTooltipBelowCentered(ctx, TextUtils.translate(tooltip));
+            return true;
+        }
+    }
+
+    /**
      * The search entry, the mirror of the bookmark column on the right of the book.
      */
     private final class SearchEntryButton extends ScreenElement {
         private static final int SIZE_X = 20;
         private static final int SIZE_Y = 16;
-        private static final int ICON_X = 70;
-        private static final int ICON_Y = 180;
+        private static final int ICON_X = 50;
+        private static final int ICON_Y = 160;
+        private static final int HOVERED_Y_OFFSET = 20;
 
         public SearchEntryButton() {
             getBox().setSize(SIZE_X, SIZE_Y);
@@ -490,7 +545,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
         protected void onRender(ScreenRenderingContext ctx) {
             super.onRender(ctx);
             ScreenElementBox box = getBox();
-            ctx.renderTexture(Textures.ICONS, ICON_X + (getHoveredElement() == this ? 20 : 0), ICON_Y,
+            ctx.renderTexture(Textures.ICONS, ICON_X, ICON_Y + (getHoveredElement() == this ? HOVERED_Y_OFFSET : 0),
                     ctx.getZ(), box.getLeft(), box.getTop(), box.getWidth(), box.getHeight());
         }
 

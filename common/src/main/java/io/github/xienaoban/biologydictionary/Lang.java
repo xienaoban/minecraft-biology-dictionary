@@ -62,6 +62,7 @@ public final class Lang {
 
     BOOKMARK_ALL          = "bookmark.biologydictionary.all",
     BOOKMARK_BACK_TO_HOME = "bookmark.biologydictionary.back_to_home",
+    BOOKMARK_HOME         = "bookmark.biologydictionary.home",
     BOOKMARK_BACK         = "bookmark.biologydictionary.back",
     BOOKMARK_CONFIG       = "bookmark.biologydictionary.config",
     BOOKMARK_ABOUT        = "bookmark.biologydictionary.about",

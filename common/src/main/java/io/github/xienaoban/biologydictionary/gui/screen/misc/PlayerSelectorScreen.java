@@ -29,6 +29,7 @@ public class PlayerSelectorScreen extends AbstractBiologyDictionaryScreen {
         setLastScreen(lastScreen);
         this.callback = callback;
         addBookmark(new ReturnLastScreenBookmark());
+        addConfigAndAboutBookmarks();
 
         List<Widget> list = new ArrayList<>();
         list.add(new DescriptionWidget(1, Page.COLUMNS, TextUtils.translate(Lang.SCREEN_PLAYER_SELECTOR_DESC)));

@@ -24,17 +24,14 @@ import java.util.List;
 public class BdAboutScreen extends AbstractBiologyDictionaryScreen {
     public BdAboutScreen() {
         super(TextUtils.translate(Lang.BOOKMARK_ABOUT));
-        initBookmarks();
+        addHomeBackBookmark();
+        addConfigAndAboutBookmarks();
         initWidgets();
     }
 
     @Override
     public int navigationLevel() {
         return 1;
-    }
-
-    private void initBookmarks() {
-        addBookmark(new OpenBdHomeScreenBookmark());
     }
 
     private void initWidgets() {

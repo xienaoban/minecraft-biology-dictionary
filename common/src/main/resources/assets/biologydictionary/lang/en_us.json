@@ -95,6 +95,7 @@
 
   "bookmark.biologydictionary.all"          : "All",
   "bookmark.biologydictionary.back_to_home" : "Home",
+  "bookmark.biologydictionary.home"         : "Home",
   "bookmark.biologydictionary.back"         : "Back",
   "bookmark.biologydictionary.config"       : "Config",
   "bookmark.biologydictionary.about"        : "About",

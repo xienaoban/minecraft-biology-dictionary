@@ -91,7 +91,8 @@ public class BdSearchScreen extends AbstractBiologyDictionaryScreen {
     public BdSearchScreen(Screen source) {
         super(TextUtils.translate(Lang.SCREEN_SEARCH_TITLE));
         setLastScreen(source);
-        addBookmark(new OpenBdHomeScreenBookmark());
+        addHomeBackBookmark();
+        addConfigAndAboutBookmarks();
         for (EntityClassificationManager.Classification classification
                 : WorldSession.get().getEntityClassificationManager().getClassifications().values()) {
             addBookmark(new ClassificationBookmark(classification));

@@ -78,9 +78,8 @@ public class BdEntityOverviewScreen extends AbstractBiologyDictionaryScreen {
     }
 
     private void initBookmarks() {
-        addBookmarkFromLast(new OpenBdAboutScreenBookmark());
-        addBookmarkFromLast(new OpenBdConfigScreenBookmark());
-        addBookmark(new OpenBdHomeScreenBookmark());
+        addConfigAndAboutBookmarks();
+        addHomeBackBookmark();
     }
 
     private void initEntityPropertyWidgets() {
