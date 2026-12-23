@@ -46,6 +46,7 @@ import org.joml.Matrix3x2fStack;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -354,6 +355,143 @@ public final class ScreenRenderingContext {
                 u0, v0, u1, v1, left, top, right, bottom));
     }
 
+    /**
+     * Draws a source cell as a nine-slice: border bands are drawn at their native
+     * size, and the remaining area is filled by repeating the source middle tile
+     * (the last partial tile is cropped, never stretched). The target must be at
+     * least as large as the borders on each axis.
+     *
+     * @param borderLeft   width of the fixed left border inside the source cell
+     * @param borderTop    height of the fixed top border inside the source cell
+     * @param borderRight  width of the fixed right border inside the source cell
+     * @param borderBottom height of the fixed bottom border inside the source cell
+     */
+    public void renderNineSlice(TextureInfo texture,
+                                float textureLeft, float textureTop,
+                                float textureRight, float textureBottom,
+                                float borderLeft, float borderTop,
+                                float borderRight, float borderBottom,
+                                float z, float left, float top, float right, float bottom) {
+        renderNineSlice(texture, textureLeft, textureTop, textureRight, textureBottom,
+                borderLeft, borderTop, borderRight, borderBottom,
+                z, left, top, right, bottom, right);
+    }
+
+    /**
+     * Draws like the overload above, but crops everything past {@code clipRight}
+     * 1:1 and leaves the right border where the layout puts it. Progress bars use
+     * this to show a partial fill.
+     */
+    public void renderNineSlice(TextureInfo texture,
+                                float textureLeft, float textureTop,
+                                float textureRight, float textureBottom,
+                                float borderLeft, float borderTop,
+                                float borderRight, float borderBottom,
+                                float z, float left, float top, float right, float bottom,
+                                float clipRight) {
+        List<SliceSegment> columns = layoutSliceAxis(textureLeft, textureRight,
+                borderLeft, borderRight, left, right);
+        List<SliceSegment> rows = layoutSliceAxis(textureTop, textureBottom,
+                borderTop, borderBottom, top, bottom);
+        for (SliceSegment column : columns) {
+            if (column.targetStart() >= clipRight) { continue; }
+            float destLeft = column.targetStart();
+            float destRight = column.targetEnd();
+            float sourceLeft = column.sourceStart();
+            float sourceRight = column.sourceEnd();
+            if (destRight > clipRight) {
+                sourceRight -= destRight - clipRight;
+                destRight = clipRight;
+            }
+            for (SliceSegment row : rows) {
+                renderTexture(texture, sourceLeft, row.sourceStart(), sourceRight, row.sourceEnd(),
+                        z, destLeft, row.targetStart(), destRight, row.targetEnd());
+            }
+        }
+    }
+
+    /**
+     * Draws a source cell with horizontal slicing only: the whole source height is
+     * mapped to the target height, border bands are drawn at their native width and
+     * the remaining width is filled by repeating the source middle tile (the last
+     * partial tile is cropped, never stretched). Use it for art whose height is
+     * fixed and only width varies, such as progress bars.
+     *
+     * @param borderLeft  width of the fixed left border inside the source cell
+     * @param borderRight width of the fixed right border inside the source cell
+     */
+    public void renderHorizontalSlice(TextureInfo texture,
+                                      float textureLeft, float textureTop,
+                                      float textureRight, float textureBottom,
+                                      float borderLeft, float borderRight,
+                                      float z, float left, float top, float right, float bottom) {
+        renderHorizontalSlice(texture, textureLeft, textureTop, textureRight, textureBottom,
+                borderLeft, borderRight, z, left, top, right, bottom, right);
+    }
+
+    /**
+     * Draws like the overload above, but crops everything past {@code clipRight}
+     * 1:1 and leaves the right border where the layout puts it. Progress bars use
+     * this to show a partial fill.
+     */
+    public void renderHorizontalSlice(TextureInfo texture,
+                                      float textureLeft, float textureTop,
+                                      float textureRight, float textureBottom,
+                                      float borderLeft, float borderRight,
+                                      float z, float left, float top, float right, float bottom,
+                                      float clipRight) {
+        List<SliceSegment> columns = layoutSliceAxis(textureLeft, textureRight,
+                borderLeft, borderRight, left, right);
+        for (SliceSegment column : columns) {
+            if (column.targetStart() >= clipRight) { continue; }
+            float destLeft = column.targetStart();
+            float destRight = column.targetEnd();
+            float sourceLeft = column.sourceStart();
+            float sourceRight = column.sourceEnd();
+            if (destRight > clipRight) {
+                sourceRight -= destRight - clipRight;
+                destRight = clipRight;
+            }
+            renderTexture(texture, sourceLeft, textureTop, sourceRight, textureBottom,
+                    z, destLeft, top, destRight, bottom);
+        }
+    }
+
+    private static List<SliceSegment> layoutSliceAxis(float sourceStart, float sourceEnd,
+                                                       float borderStart, float borderEnd,
+                                                       float targetStart, float targetEnd) {
+        float tileSize = sourceEnd - sourceStart - borderStart - borderEnd;
+        if (tileSize <= 0) {
+            throw new IllegalArgumentException("Nine-slice source " + (sourceEnd - sourceStart)
+                    + " is too small for borders " + (borderStart + borderEnd));
+        }
+        float targetSize = targetEnd - targetStart;
+        float borderSize = borderStart + borderEnd;
+        if (targetSize < borderSize) {
+            throw new IllegalArgumentException("Nine-slice target " + targetSize
+                    + " is smaller than borders " + borderSize);
+        }
+        List<SliceSegment> segments = new ArrayList<>(4);
+        if (borderStart > 0) {
+            segments.add(new SliceSegment(targetStart, targetStart + borderStart,
+                    sourceStart, sourceStart + borderStart));
+        }
+        float middleStart = targetStart + borderStart;
+        float middleSize = targetSize - borderSize;
+        float sourceMiddleStart = sourceStart + borderStart;
+        for (float drawn = 0; drawn < middleSize; ) {
+            float length = Math.min(tileSize, middleSize - drawn);
+            segments.add(new SliceSegment(middleStart + drawn, middleStart + drawn + length,
+                    sourceMiddleStart, sourceMiddleStart + length));
+            drawn += length;
+        }
+        if (borderEnd > 0) {
+            segments.add(new SliceSegment(targetEnd - borderEnd, targetEnd,
+                    sourceEnd - borderEnd, sourceEnd));
+        }
+        return segments;
+    }
+
     public void renderItem(ItemStack itemStack, float left, float top) {
         getGuiGraphics().item(itemStack, (int) left, (int) top);
     }
@@ -595,6 +733,9 @@ public final class ScreenRenderingContext {
             this.renderState = RenderUtils.createRenderState(renderDispatcher, entity);
         }
     }
+
+    private record SliceSegment(float targetStart, float targetEnd,
+                                float sourceStart, float sourceEnd) {}
 
     private static ScreenRectangle getBounds(float x0, float y0, float x1, float y1,
                                              Matrix3x2f pose, ScreenRectangle scissorArea) {

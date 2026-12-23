@@ -5,11 +5,14 @@ import io.github.xienaoban.biologydictionary.gui.util.Colors;
 import io.github.xienaoban.biologydictionary.platform.ClientOnly;
 import io.github.xienaoban.biologydictionary.platform.gui.TextureInfo;
 import io.github.xienaoban.biologydictionary.platform.gui.screen.util.ScreenElement;
+import io.github.xienaoban.biologydictionary.platform.gui.screen.util.ScreenElementBox;
 import io.github.xienaoban.biologydictionary.platform.gui.screen.util.ScreenRenderingContext;
 import net.minecraft.network.chat.Component;
 
 @ClientOnly
 public class EntityPropertyBar extends ScreenElement {
+    private static final float BORDER = 6;
+
     private final TextureInfo texture;
     private final float textureLeft, textureTop;
 
@@ -35,28 +38,12 @@ public class EntityPropertyBar extends ScreenElement {
      * leftPattern: 1px + 5px, midPattern: 8px * n, rightPattern: 5px + 1px
      */
     protected void renderFullBar(ScreenRenderingContext ctx) {
-        float currPos = 0;
-        float widthLeft = 5;
-        final float top = getBox().getTop() - 1;
-        final float height = getBox().getHeight() + 2;
-        ctx.renderTexture(texture, textureLeft, textureTop, ctx.getZ(),
-                getBox().getLeft() - 1, top, widthLeft + 1, height);
-        currPos += widthLeft;
-
-        float widthMid = getBox().getWidth() - 10;
-        while (widthMid > 8) {
-            ctx.renderTexture(texture, textureLeft + 6, textureTop, ctx.getZ(),
-                    getBox().getLeft() + currPos, top, 8, height);
-            currPos += 8;
-            widthMid -= 8;
-        }
-        ctx.renderTexture(texture, textureLeft + 6, textureTop, ctx.getZ(),
-                getBox().getLeft() + currPos, top, widthMid, height);
-        currPos += widthMid;
-
-        float widthRight = 5;
-        ctx.renderTexture(texture, textureLeft + 14, textureTop, ctx.getZ(),
-                getBox().getLeft() + currPos, top, widthRight + 1, height);
+        ScreenElementBox box = getBox();
+        ctx.renderHorizontalSlice(texture,
+                textureLeft, textureTop,
+                textureLeft + 2 * Widget.WIDGET_WIDTH, textureTop + Widget.WIDGET_HEIGHT,
+                BORDER, BORDER,
+                ctx.getZ(), box.getLeft() - 1, box.getTop() - 1, box.getRight() + 1, box.getBottom() + 1);
     }
 
     /**
@@ -65,32 +52,15 @@ public class EntityPropertyBar extends ScreenElement {
     protected void renderProgressBar(ScreenRenderingContext ctx, float percent) {
         if (percent <= 0) { return; }
         if (percent > 1) { percent = 1; }
-        final float top = getBox().getTop() - 1;
-        final float width = percent * getBox().getWidth();
-        final float height = getBox().getHeight() + 2;
-        float currPos = 0;
-        float widthLeft = Math.min(width, 5);
-        float textureLeft = this.textureLeft + 2 * Widget.WIDGET_WIDTH;
-        ctx.renderTexture(texture, textureLeft, textureTop, ctx.getZ(),
-                getBox().getLeft() - 1, top, widthLeft + 1, height);
-        currPos += widthLeft;
-        if (currPos == width) { return; }
-
-        float widthMid = Math.min(width - 5, getBox().getWidth() - 10);
-        while (widthMid > 8) {
-            ctx.renderTexture(texture, textureLeft + 6, textureTop, ctx.getZ(),
-                    getBox().getLeft() + currPos, top, 8, height);
-            currPos += 8;
-            widthMid -= 8;
-        }
-        ctx.renderTexture(texture, textureLeft + 6, textureTop, ctx.getZ(),
-                getBox().getLeft() + currPos, top, widthMid, height);
-        currPos += widthMid;
-        if (currPos == width) { return; }
-
-        float widthRight = width - (getBox().getWidth() - 5);
-        ctx.renderTexture(texture, textureLeft + 14, textureTop, ctx.getZ(),
-                getBox().getLeft() + currPos, top, widthRight + ((int) percent), height);
+        ScreenElementBox box = getBox();
+        float left = box.getLeft() - 1;
+        float right = box.getRight() + 1;
+        float clipRight = percent >= 1 ? right : box.getLeft() + percent * box.getWidth();
+        ctx.renderHorizontalSlice(texture,
+                textureLeft + 2 * Widget.WIDGET_WIDTH, textureTop,
+                textureLeft + 4 * Widget.WIDGET_WIDTH, textureTop + Widget.WIDGET_HEIGHT,
+                BORDER, BORDER,
+                ctx.getZ(), left, box.getTop() - 1, right, box.getBottom() + 1, clipRight);
     }
 
     protected void renderInnerText(ScreenRenderingContext ctx, Component text) {

@@ -282,7 +282,7 @@
   "property_widget.biologydictionary.despawn_delay.retain"        : "Persuade to stay",
   "property_widget.biologydictionary.despawn_delay.retain.desc"   : "Have a sip of water and stay for 2 more minutes",
 
-  "property_widget.biologydictionary.discovery.bond"              : "First Discovery",
+  "property_widget.biologydictionary.discovery.bond"              : "[First Discovery]",
   "property_widget.biologydictionary.discovery.discoverer"        : "Discoverer: ",
   "property_widget.biologydictionary.discovery.real_time"         : "Real Time: ",
   "property_widget.biologydictionary.discovery.game_time"         : "Game Time: ",

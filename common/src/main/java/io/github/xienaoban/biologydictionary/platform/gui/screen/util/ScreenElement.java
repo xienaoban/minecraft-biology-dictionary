@@ -309,4 +309,15 @@ public abstract class ScreenElement implements ScreenConsts {
                                               Component... texts) {
         renderTooltipBelowCentered(ctx, offsetX, offsetY, Arrays.asList(texts));
     }
+
+    /**
+     * Draws the label centered horizontally and vertically on this element. The
+     * 0.25 pixel offset is shared by all labels so Latin and CJK glyphs look aligned.
+     */
+    protected void renderCenteredText(ScreenRenderingContext ctx, Component label, int color, float textScale) {
+        ScreenElementBox box = getBox();
+        ctx.renderCenteredText(label, color, textScale, ctx.getZ(),
+                (box.getLeft() + box.getRight()) / 2F,
+                (box.getTop() + box.getBottom()) / 2F - 9F * textScale / 2F + 0.25F);
+    }
 }
