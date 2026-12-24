@@ -150,7 +150,7 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
             if (bookmark == null) { continue; }
             ScreenElementBox box = bookmark.getBox();
             box.setPosition(leftPageLeft(width) - box.getWidth() - 19 + (i % 3),
-                    pageTop(height) + HomeBackBookmark.HEIGHT + 4 + i * (box.getHeight() + 4));
+                    pageTop(height) + HomeBackBookmark.HEIGHT + 10 + i * (box.getHeight() + 4));
         }
         if (homeBackBookmark != null) {
             homeBackBookmark.getBox().setPosition(leftPageLeft(width) - HomeBackBookmark.WIDTH - 19, pageTop(height));
@@ -472,22 +472,23 @@ public abstract class AbstractBiologyDictionaryScreen extends ElementScreen {
         }
 
         private boolean showsHome() {
-            return isHomeScreen() || resolveBackScreen() instanceof BdHomeScreen;
+            Screen back = resolveBackScreen();
+            return isHomeScreen() || back == null || back instanceof BdHomeScreen;
         }
 
         @Override
         protected boolean onMouseDown(float mouseX, float mouseY, int button) {
             if (!isMouseLeft(button)) { return super.onMouseDown(mouseX, mouseY, button); }
             ClientUtils.playScreenSound(client, SoundEvents.WOODEN_BUTTON_CLICK_ON, 1.0F, 0.8F);
+            Screen target = resolveBackScreen();
             if (showsHome()) {
                 if (AbstractBiologyDictionaryScreen.this instanceof BdHomeScreen home) {
                     home.resetToAllEntities();
                 } else {
-                    ClientUtils.setScreen(client, resolveBackScreen());
+                    ClientUtils.setScreen(client, target != null ? target : new BdHomeScreen());
                 }
             } else {
-                Screen target = resolveBackScreen();
-                ClientUtils.setScreen(client, target != null ? target : new BdHomeScreen());
+                ClientUtils.setScreen(client, target);
             }
             return true;
         }
