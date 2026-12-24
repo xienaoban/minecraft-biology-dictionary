@@ -36,6 +36,7 @@ public final class EntityDiscoveryRecordWidget extends EntityPropertyWidget<Enti
     private static final float TITLE_SPACING = 8.5F;
     private static final float LINE_SPACING = 5.5F;
     private static final int TEXT_COLOR = 0xFF323426;
+    private static final int BODY_TEXT_COLOR = 0xFF363D2B;
     private static final int COLUMNS = Page.COLUMNS;
 
     private static final int TICKS_PER_DAY = 24000;
@@ -69,7 +70,7 @@ public final class EntityDiscoveryRecordWidget extends EntityPropertyWidget<Enti
         ctx.renderText(title, TEXT_COLOR, TEXT_SCALE, z, x, y);
         y += TITLE_SPACING;
         for (FormattedCharSequence line : lines) {
-            ctx.renderText(line, TEXT_COLOR, TEXT_SCALE, z, x, y);
+            ctx.renderText(line, BODY_TEXT_COLOR, TEXT_SCALE, z, x, y);
             y += LINE_SPACING;
         }
     }
