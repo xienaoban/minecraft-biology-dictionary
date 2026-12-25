@@ -10,22 +10,10 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.item.Items;
 
 public record AgeableMobSetAgeLockedSkill(boolean ageLocked) implements EntityTargetedSkill<AgeableMob> {
-    public static final Meta<AgeableMobSetAgeLockedSkill> META = new Meta<>() {
-        @Override
-        public AgeableMobSetAgeLockedSkill create(FriendlyByteBuf buf) {
-            return new AgeableMobSetAgeLockedSkill(buf.readBoolean());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofItems(Items.GOLDEN_DANDELION);
-        }
-
-        @Override
-        public String shortName() {
-            return "set_age_locked";
-        }
-    };
+    public static final Meta<AgeableMobSetAgeLockedSkill> META = new BuiltInMeta<>(
+            AgeableMobSetAgeLockedSkill.class,
+            SkillCost.ofItems(Items.GOLDEN_DANDELION),
+            buf -> new AgeableMobSetAgeLockedSkill(buf.readBoolean()));
 
     @Override
     public void write(FriendlyByteBuf buf) {

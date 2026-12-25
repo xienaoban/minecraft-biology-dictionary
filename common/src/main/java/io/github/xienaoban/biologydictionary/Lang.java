@@ -262,6 +262,7 @@ public final class Lang {
     TEXT_COMMA  = "text.biologydictionary.comma",
 
     TEXT_OPEN_LOCAL_CONFIGS_SCREEN   = "text.biologydictionary.open_local_configs_screen",
+    TEXT_OPEN_LOCAL_CONFIGS_FOLDER   = "text.biologydictionary.open_local_configs_folder",
     TEXT_RELOAD_LOCAL_CONFIGS        = "text.biologydictionary.reload_local_configs",
     TEXT_RELOAD_SERVER_CONFIGS       = "text.biologydictionary.reload_server_configs",
     TEXT_LOCAL_CONFIGS_DESC          = "text.biologydictionary.local_configs_desc",
@@ -303,6 +304,7 @@ public final class Lang {
     TEXT_UNKNOWN_ENTITY_ID                     = "text.biologydictionary.unknown_entity_id",
     TEXT_UNKNOWN_ENTITY_TYPE                   = "text.biologydictionary.unknown_entity_type",
     TEXT_SKILL_BANNED                          = "text.biologydictionary.skill_banned",
+    TEXT_SKILL_ID                              = "text.biologydictionary.skill_id",
     TEXT_SKILL_COST                            = "text.biologydictionary.skill_cost",
     TEXT_NOT_ALLOWED_TO_HIGHLIGHT_PLAYERS      = "text.biologydictionary.not_allowed_to_highlight_players",
     TEXT_CLIENT_SERVER_ARG_NOT_SAME            = "text.biologydictionary.client_server_arg_not_same",

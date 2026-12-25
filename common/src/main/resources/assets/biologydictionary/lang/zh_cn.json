@@ -303,6 +303,7 @@
   "text.biologydictionary.comma": "，",
 
   "text.biologydictionary.open_local_configs_screen"  : "打开本地配置界面",
+  "text.biologydictionary.open_local_configs_folder"  : "打开本地配置文件夹",
   "text.biologydictionary.reload_local_configs"       : "重新加载本地配置文件",
   "text.biologydictionary.reload_server_configs"      : "重新加载服务端配置文件",
   "text.biologydictionary.local_configs_desc"         : "本地客户端、本地服务端配置：",
@@ -341,7 +342,8 @@
   "text.biologydictionary.failed_to_highlight": "高亮失败：%s",
   "text.biologydictionary.unknown_entity_id": "未知生物ID",
   "text.biologydictionary.unknown_entity_type": "未知生物类型",
-  "text.biologydictionary.skill_banned": "此技能已被服务器禁用：%s",
+  "text.biologydictionary.skill_banned": "此技能已被服务器禁用",
+  "text.biologydictionary.skill_id": "技能ID：%s",
   "text.biologydictionary.skill_cost": "技能消耗：",
   "text.biologydictionary.not_allowed_to_highlight_players": "不支持高亮玩家",
   "text.biologydictionary.client_server_arg_not_same": "客户端、服务端%s值不一致，请重试",

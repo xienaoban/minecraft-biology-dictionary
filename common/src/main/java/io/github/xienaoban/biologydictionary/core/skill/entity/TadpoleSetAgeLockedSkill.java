@@ -10,22 +10,10 @@ import net.minecraft.world.entity.animal.frog.Tadpole;
 import net.minecraft.world.item.Items;
 
 public record TadpoleSetAgeLockedSkill(boolean ageLocked) implements EntityTargetedSkill<Tadpole> {
-    public static final Meta<TadpoleSetAgeLockedSkill> META = new Meta<>() {
-        @Override
-        public TadpoleSetAgeLockedSkill create(FriendlyByteBuf buf) {
-            return new TadpoleSetAgeLockedSkill(buf.readBoolean());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofItems(Items.GOLDEN_DANDELION);
-        }
-
-        @Override
-        public String shortName() {
-            return "set_tadpole_age_locked";
-        }
-    };
+    public static final Meta<TadpoleSetAgeLockedSkill> META = new BuiltInMeta<>(
+            TadpoleSetAgeLockedSkill.class,
+            SkillCost.ofItems(Items.GOLDEN_DANDELION),
+            buf -> new TadpoleSetAgeLockedSkill(buf.readBoolean()));
 
     @Override
     public void write(FriendlyByteBuf buf) {
