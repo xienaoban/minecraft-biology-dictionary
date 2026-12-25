@@ -6,7 +6,6 @@ import io.github.xienaoban.biologydictionary.core.property.VanillaEntityProperti
 import io.github.xienaoban.biologydictionary.core.property.builtin.IntProperty;
 import io.github.xienaoban.biologydictionary.core.property.extra.VillagerJobSiteProperty;
 import io.github.xienaoban.biologydictionary.core.skill.BiologySkills;
-import io.github.xienaoban.biologydictionary.core.skill.SkillCost;
 import io.github.xienaoban.biologydictionary.core.skill.entity.VillagerForceRestockSkill;
 import io.github.xienaoban.biologydictionary.gui.component.property.EntityPropertyStandardWidget;
 import io.github.xienaoban.biologydictionary.gui.component.Widget;
@@ -110,12 +109,11 @@ public class VillagerRestocksTodayWidget extends EntityPropertyStandardWidget<Vi
         protected boolean onRenderHovered(ScreenRenderingContext ctx) {
             Integer r = restocksTodayProperty.getVal();
             GlobalPos j = jboSiteProperty.getVal();
-            SkillCost cost = new VillagerForceRestockSkill(r == null ? 0 : r, j).getRealCost(e());
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(tooltipTitle(Lang.PROPERTY_WIDGET_RESTOCKS_TODAY_RESTOCK));
             tooltip.add(tooltipDescription(Lang.PROPERTY_WIDGET_RESTOCKS_TODAY_RESTOCK_DESC));
             tooltip.add(TextUtils.empty());
-            tooltip.addAll(cost.toTooltipText());
+            tooltip.addAll(new VillagerForceRestockSkill(r == null ? 0 : r, j).toTooltipText(e()));
             renderTooltip(ctx, tooltip);
             return true;
         }

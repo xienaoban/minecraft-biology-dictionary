@@ -11,22 +11,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public record AgeableMobSetForcedAgeSkill(int forcedAge, int age) implements EntityTargetedSkill<AgeableMob> {
-    public static final Meta<AgeableMobSetForcedAgeSkill> META = new Meta<>() {
-        @Override
-        public AgeableMobSetForcedAgeSkill create(FriendlyByteBuf buf) {
-            return new AgeableMobSetForcedAgeSkill(buf.readInt(), buf.readInt());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofItems(SkillCost.item(Items.DANDELION), SkillCost.item(Items.GOLD_NUGGET, 8));
-        }
-
-        @Override
-        public String shortName() {
-            return "set_forced_age";
-        }
-    };
+    public static final Meta<AgeableMobSetForcedAgeSkill> META = new BuiltInMeta<>(
+            AgeableMobSetForcedAgeSkill.class,
+            SkillCost.ofItems(SkillCost.item(Items.DANDELION), SkillCost.item(Items.GOLD_NUGGET, 8)),
+            buf -> new AgeableMobSetForcedAgeSkill(buf.readInt(), buf.readInt()));
 
     @Override
     public void write(FriendlyByteBuf buf) {

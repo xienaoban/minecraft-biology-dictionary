@@ -344,6 +344,7 @@
   "text.biologydictionary.unknown_entity_id": "未知生物ID",
   "text.biologydictionary.unknown_entity_type": "未知生物类型",
   "text.biologydictionary.skill_banned": "此技能已被服务器禁用",
+  "text.biologydictionary.skill_id": "技能ID：%s",
   "text.biologydictionary.skill_cost": "技能消耗：",
   "text.biologydictionary.not_allowed_to_highlight_players": "不支持高亮玩家",
   "text.biologydictionary.client_server_arg_not_same": "客户端、服务端%s值不一致，请重试",

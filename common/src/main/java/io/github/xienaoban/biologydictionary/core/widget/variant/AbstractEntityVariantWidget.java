@@ -4,7 +4,6 @@ import io.github.xienaoban.biologydictionary.Lang;
 import io.github.xienaoban.biologydictionary.core.EntityManager.EntityDictionaryEntry;
 import io.github.xienaoban.biologydictionary.core.property.EntityProperties;
 import io.github.xienaoban.biologydictionary.core.session.WorldSession;
-import io.github.xienaoban.biologydictionary.core.skill.SkillCost;
 import io.github.xienaoban.biologydictionary.core.skill.entity.EntitySetVariantSkill;
 import io.github.xienaoban.biologydictionary.gui.EntityDisplay;
 import io.github.xienaoban.biologydictionary.gui.component.property.EntityPropertyWidget;
@@ -227,12 +226,11 @@ public abstract class AbstractEntityVariantWidget<E extends Entity, V> extends E
     @Override
     protected boolean onRenderHovered(ScreenRenderingContext ctx) {
         // Use placeholder values since variant is selected at runtime
-        SkillCost cost = new EntitySetVariantSkill("", -1, null).getRealCost(e());
         List<Component> tooltip = new ArrayList<>();
         tooltip.add(tooltipTitle(Lang.PROPERTY_WIDGET_VARIANT));
         tooltip.add(tooltipDescription(Lang.PROPERTY_WIDGET_VARIANT_DESC));
         tooltip.add(TextUtils.empty());
-        tooltip.addAll(cost.toTooltipText());
+        tooltip.addAll(new EntitySetVariantSkill("", -1, null).toTooltipText(e()));
         renderTooltip(ctx, tooltip);
         return true;
     }

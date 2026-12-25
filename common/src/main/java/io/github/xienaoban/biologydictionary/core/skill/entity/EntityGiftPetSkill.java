@@ -19,22 +19,10 @@ import java.util.Objects;
 import java.util.UUID;
 
 public record EntityGiftPetSkill(UUID targetPlayerUuid) implements EntityTargetedSkill<Entity> {
-    public static final Meta<EntityGiftPetSkill> META = new Meta<>() {
-        @Override
-        public EntityGiftPetSkill create(FriendlyByteBuf buf) {
-            return new EntityGiftPetSkill(new UUID(buf.readLong(), buf.readLong()));
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.empty();
-        }
-
-        @Override
-        public String shortName() {
-            return "gift_pet";
-        }
-    };
+    public static final Meta<EntityGiftPetSkill> META = new BuiltInMeta<>(
+            EntityGiftPetSkill.class,
+            SkillCost.empty(),
+            buf -> new EntityGiftPetSkill(new UUID(buf.readLong(), buf.readLong())));
 
     public EntityGiftPetSkill(Player player) {
         this(player.getUUID());

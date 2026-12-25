@@ -19,22 +19,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public record VillagerForceRestockSkill(int restocksToday, GlobalPos jobSitePos) implements EntityTargetedSkill<Villager> {
-    public static final Meta<VillagerForceRestockSkill> META = new Meta<>() {
-        @Override
-        public VillagerForceRestockSkill create(FriendlyByteBuf buf) {
-            return new VillagerForceRestockSkill(buf.readInt(), buf.readGlobalPos());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofItems(Items.EMERALD);
-        }
-
-        @Override
-        public String shortName() {
-            return "force_restock";
-        }
-    };
+    public static final Meta<VillagerForceRestockSkill> META = new BuiltInMeta<>(
+            VillagerForceRestockSkill.class,
+            SkillCost.ofItems(Items.EMERALD),
+            buf -> new VillagerForceRestockSkill(buf.readInt(), buf.readGlobalPos()));
 
     /**
      * @see net.minecraft.world.entity.ai.behavior.WorkAtPoi#canStillUse(ServerLevel, Villager, long)

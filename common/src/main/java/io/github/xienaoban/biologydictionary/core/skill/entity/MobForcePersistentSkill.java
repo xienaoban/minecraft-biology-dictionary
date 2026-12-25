@@ -13,22 +13,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public record MobForcePersistentSkill(boolean persistent) implements EntityTargetedSkill<Mob> {
-    public static final Meta<MobForcePersistentSkill> META = new Meta<>() {
-        @Override
-        public MobForcePersistentSkill create(FriendlyByteBuf buf) {
-            return new MobForcePersistentSkill(buf.readBoolean());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofItems(Items.PAPER, Items.IRON_NUGGET);
-        }
-
-        @Override
-        public String shortName() {
-            return "force_persistent";
-        }
-    };
+    public static final Meta<MobForcePersistentSkill> META = new BuiltInMeta<>(
+            MobForcePersistentSkill.class,
+            SkillCost.ofItems(Items.PAPER, Items.IRON_NUGGET),
+            buf -> new MobForcePersistentSkill(buf.readBoolean()));
 
     /**
      * @see net.minecraft.world.item.NameTagItem#interactLivingEntity(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player, net.minecraft.world.entity.LivingEntity, net.minecraft.world.InteractionHand)

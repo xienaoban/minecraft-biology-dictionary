@@ -178,15 +178,13 @@ public final class EntityActionCardWidget extends EntityCardWidget {
                                 Lang.WIDGET_ENTITY_HIGHLIGHT_RIGHT_DESC, nearRadius)
                         .withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW));
                 tooltips.addAll(new HighlightEntitiesSkill(
-                        entry.getType(), nearRadius)
-                        .getRealCost().toTooltipText());
+                        entry.getType(), nearRadius).toTooltipText());
                 tooltips.add(TextUtils.empty());
                 tooltips.add(TextUtils.translate(
                                 Lang.WIDGET_ENTITY_HIGHLIGHT_MIDDLE_DESC, farRadius)
                         .withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW));
                 tooltips.addAll(new HighlightEntitiesSkill(
-                        entry.getType(), farRadius)
-                        .getRealCost().toTooltipText());
+                        entry.getType(), farRadius).toTooltipText());
                 tooltips.add(TextUtils.empty());
                 tooltips.add(TextUtils.literal(EntityUtils.getEntityTypeIdName(entry.getType()))
                         .withStyle(ChatFormatting.GRAY));
@@ -195,7 +193,7 @@ public final class EntityActionCardWidget extends EntityCardWidget {
                 tooltips.add(tooltipTitle(Lang.WIDGET_ENTITY_OFFER_SPAWN_EGG));
                 tooltips.add(tooltipDescription(Lang.WIDGET_ENTITY_OFFER_SPAWN_EGG_DESC));
                 tooltips.add(TextUtils.empty());
-                tooltips.addAll(new GetSpawnEggSkill(entry.getType()).getRealCost().toTooltipText());
+                tooltips.addAll(new GetSpawnEggSkill(entry.getType()).toTooltipText());
                 tooltips.add(TextUtils.empty());
                 tooltips.add(TextUtils.literal(EntityUtils.getEntityTypeIdName(entry.getType()))
                         .withStyle(ChatFormatting.GRAY));

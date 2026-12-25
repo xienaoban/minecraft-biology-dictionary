@@ -18,22 +18,10 @@ import net.minecraft.world.item.Items;
 import java.util.List;
 
 public record HighlightEntitiesSkill(EntityType<?> entityType, float radius) implements GeneralSkill {
-    public static final Meta<HighlightEntitiesSkill> META = new Meta<>() {
-        @Override
-        public HighlightEntitiesSkill create(FriendlyByteBuf buf) {
-            return new HighlightEntitiesSkill(EntityUtils.getEntityType(buf.readUtf()), buf.readFloat());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return new SkillCost(16, 0, 0, 0, 0, 0, SkillCost.item(Items.ENDER_EYE));
-        }
-
-        @Override
-        public String shortName() {
-            return "highlight_entities";
-        }
-    };
+    public static final Meta<HighlightEntitiesSkill> META = new BuiltInMeta<>(
+            HighlightEntitiesSkill.class,
+            new SkillCost(16, 0, 0, 0, 0, 0, SkillCost.item(Items.ENDER_EYE)),
+            buf -> new HighlightEntitiesSkill(EntityUtils.getEntityType(buf.readUtf()), buf.readFloat()));
 
     public static final int TICKS = 12 * 20;
     public static final int NEAR_EXPERIENCE_POINTS_COST = 1;

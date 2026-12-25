@@ -14,59 +14,60 @@ import io.github.xienaoban.biologydictionary.platform.util.EntityUtils;
 import io.github.xienaoban.biologydictionary.platform.util.Misc;
 import io.github.xienaoban.biologydictionary.platform.util.TextUtils;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 public final class BiologySkills {
-
     public static void registerBuiltIn(BiologySkillsPlugin.Registrar registrar) {
-        registrar.register(HighlightEntitiesSkill.class, HighlightEntitiesSkill.META);
-        registrar.register(GetSpawnEggSkill.class, GetSpawnEggSkill.META);
+        registrar.register(HighlightEntitiesSkill.META);
+        registrar.register(GetSpawnEggSkill.META);
 
-        registrar.register(EntitySetVariantSkill.class, EntitySetVariantSkill.META);
-        registrar.register(EntitySetInvulnerableSkill.class, EntitySetInvulnerableSkill.META);
-        registrar.register(EntitySetSoundSkill.class, EntitySetSoundSkill.META);
-        registrar.register(EntitySetPortalCooldownSkill.class, EntitySetPortalCooldownSkill.META);
-        registrar.register(MobSetNoAiSkill.class, MobSetNoAiSkill.META);
-        registrar.register(MobForcePersistentSkill.class, MobForcePersistentSkill.META);
-        registrar.register(LivingEntityStealInventorySkill.class, LivingEntityStealInventorySkill.META);
-        registrar.register(SheepForceEatGrassSkill.class, SheepForceEatGrassSkill.META);
-        registrar.register(AgeableMobSetForcedAgeSkill.class, AgeableMobSetForcedAgeSkill.META);
-        registrar.register(BeeClearHiveSkill.class, BeeClearHiveSkill.META);
-        registrar.register(EntityGiftPetSkill.class, EntityGiftPetSkill.META);
-        registrar.register(VillagerForceRestockSkill.class, VillagerForceRestockSkill.META);
-        registrar.register(WanderingTraderRetainSkill.class, WanderingTraderRetainSkill.META);
+        registrar.register(EntitySetVariantSkill.META);
+        registrar.register(EntitySetInvulnerableSkill.META);
+        registrar.register(EntitySetSoundSkill.META);
+        registrar.register(EntitySetPortalCooldownSkill.META);
+        registrar.register(MobSetNoAiSkill.META);
+        registrar.register(MobForcePersistentSkill.META);
+        registrar.register(LivingEntityStealInventorySkill.META);
+        registrar.register(SheepForceEatGrassSkill.META);
+        registrar.register(AgeableMobSetForcedAgeSkill.META);
+        registrar.register(BeeClearHiveSkill.META);
+        registrar.register(EntityGiftPetSkill.META);
+        registrar.register(VillagerForceRestockSkill.META);
+        registrar.register(WanderingTraderRetainSkill.META);
     }
 
     private static final Map<String, GeneralSkill.Meta<?>> commonSkills = new LinkedHashMap<>();
     private static final Map<String, EntityTargetedSkill.Meta<?>> entityTargetedSkills = new LinkedHashMap<>();
-    private static final Map<String, Class<?>> skillClasses = new LinkedHashMap<>();
+    private static final Set<ResourceLocation> skillIds = new HashSet<>();
 
     public static void init() {
         BiologySkillsPlugin.Registrar registrar = new BiologySkillsPlugin.Registrar() {
             @Override
-            public <T extends GeneralSkill> void register(Class<T> skillClass, GeneralSkill.Meta<T> meta) {
-                if (commonSkills.putIfAbsent(key(skillClass), meta) != null) {
-                    throw new RuntimeException("Duplicate skill registered: " + key(skillClass));
+            public void register(GeneralSkill.Meta<?> meta) {
+                String key = key(meta.getSkillClass());
+                if (commonSkills.containsKey(key)) {
+                    throw new RuntimeException("Duplicate skill registered: " + key);
                 }
-                if (skillClasses.putIfAbsent(meta.shortName(), skillClass) != null) {
-                    throw new RuntimeException("Duplicate short name: " + meta.shortName());
-                }
+                registerSkillId(meta.getId());
+                commonSkills.put(key, meta);
             }
 
             @Override
-            public <T extends EntityTargetedSkill<?>> void register(Class<T> skillClass,
-                    EntityTargetedSkill.Meta<T> meta) {
-                if (entityTargetedSkills.putIfAbsent(key(skillClass), meta) != null) {
-                    throw new RuntimeException("Duplicate skill registered: " + key(skillClass));
+            public void register(EntityTargetedSkill.Meta<?> meta) {
+                String key = key(meta.getSkillClass());
+                if (entityTargetedSkills.containsKey(key)) {
+                    throw new RuntimeException("Duplicate skill registered: " + key);
                 }
-                if (skillClasses.putIfAbsent(meta.shortName(), skillClass) != null) {
-                    throw new RuntimeException("Duplicate short name: " + meta.shortName());
-                }
+                registerSkillId(meta.getId());
+                entityTargetedSkills.put(key, meta);
             }
         };
 
@@ -78,6 +79,12 @@ public final class BiologySkills {
                 throw new IllegalStateException("Failed to register skills from plugin "
                         + plugin.getClass().getName(), e);
             }
+        }
+    }
+
+    private static void registerSkillId(ResourceLocation id) {
+        if (!skillIds.add(id)) {
+            throw new RuntimeException("Duplicate skill id: " + id);
         }
     }
 
@@ -93,10 +100,13 @@ public final class BiologySkills {
         return res;
     }
 
-    public static Class<?> getSkillClass(String shortName) {
-        Class<?> res = skillClasses.get(shortName);
-        if (res == null) { throw new RuntimeException("No such short name: " + shortName); }
-        return res;
+    public static ResourceLocation getSkillId(Class<?> skillClass) {
+        String key = key(skillClass);
+        GeneralSkill.Meta<?> common = commonSkills.get(key);
+        if (common != null) { return common.getId(); }
+        EntityTargetedSkill.Meta<?> targeted = entityTargetedSkills.get(key);
+        if (targeted != null) { return targeted.getId(); }
+        throw new RuntimeException("No such skill class: " + key);
     }
 
     /**

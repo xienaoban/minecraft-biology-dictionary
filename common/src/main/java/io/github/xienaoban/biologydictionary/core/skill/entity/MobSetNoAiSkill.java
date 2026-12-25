@@ -16,22 +16,10 @@ import java.util.Arrays;
 import java.util.List;
 
 public record MobSetNoAiSkill(boolean noAi) implements EntityTargetedSkill<Mob> {
-    public static final Meta<MobSetNoAiSkill> META = new Meta<>() {
-        @Override
-        public MobSetNoAiSkill create(FriendlyByteBuf buf) {
-            return new MobSetNoAiSkill(buf.readBoolean());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return new SkillCost(0, 5, 0, 20, 0, 0, List.of(SkillCost.item(Items.TOTEM_OF_UNDYING)));
-        }
-
-        @Override
-        public String shortName() {
-            return "set_no_ai";
-        }
-    };
+    public static final Meta<MobSetNoAiSkill> META = new BuiltInMeta<>(
+            MobSetNoAiSkill.class,
+            new SkillCost(0, 5, 0, 20, 0, 0, List.of(SkillCost.item(Items.TOTEM_OF_UNDYING))),
+            buf -> new MobSetNoAiSkill(buf.readBoolean()));
 
     @Override
     public void write(FriendlyByteBuf buf) {

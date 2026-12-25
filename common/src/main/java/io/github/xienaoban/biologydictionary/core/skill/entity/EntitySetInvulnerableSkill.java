@@ -9,22 +9,10 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 
 public record EntitySetInvulnerableSkill(boolean invulnerable) implements EntityTargetedSkill<Entity> {
-    public static final Meta<EntitySetInvulnerableSkill> META = new Meta<>() {
-        @Override
-        public EntitySetInvulnerableSkill create(FriendlyByteBuf buf) {
-            return new EntitySetInvulnerableSkill(buf.readBoolean());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.creativeOnly();
-        }
-
-        @Override
-        public String shortName() {
-            return "set_invulnerable";
-        }
-    };
+    public static final Meta<EntitySetInvulnerableSkill> META = new BuiltInMeta<>(
+            EntitySetInvulnerableSkill.class,
+            SkillCost.creativeOnly(),
+            buf -> new EntitySetInvulnerableSkill(buf.readBoolean()));
 
     @Override
     public void write(FriendlyByteBuf buf) {

@@ -304,6 +304,7 @@ public final class Lang {
     TEXT_UNKNOWN_ENTITY_ID                     = "text.biologydictionary.unknown_entity_id",
     TEXT_UNKNOWN_ENTITY_TYPE                   = "text.biologydictionary.unknown_entity_type",
     TEXT_SKILL_BANNED                          = "text.biologydictionary.skill_banned",
+    TEXT_SKILL_ID                              = "text.biologydictionary.skill_id",
     TEXT_SKILL_COST                            = "text.biologydictionary.skill_cost",
     TEXT_NOT_ALLOWED_TO_HIGHLIGHT_PLAYERS      = "text.biologydictionary.not_allowed_to_highlight_players",
     TEXT_CLIENT_SERVER_ARG_NOT_SAME            = "text.biologydictionary.client_server_arg_not_same",

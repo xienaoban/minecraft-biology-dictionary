@@ -9,22 +9,10 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 
 public record EntitySetPortalCooldownSkill(int cooldown) implements EntityTargetedSkill<Entity> {
-    public static final Meta<EntitySetPortalCooldownSkill> META = new Meta<>() {
-        @Override
-        public EntitySetPortalCooldownSkill create(FriendlyByteBuf buf) {
-            return new EntitySetPortalCooldownSkill(buf.readInt());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofExpPoints(1);
-        }
-
-        @Override
-        public String shortName() {
-            return "set_portal_cooldown";
-        }
-    };
+    public static final Meta<EntitySetPortalCooldownSkill> META = new BuiltInMeta<>(
+            EntitySetPortalCooldownSkill.class,
+            SkillCost.ofExpPoints(1),
+            buf -> new EntitySetPortalCooldownSkill(buf.readInt()));
 
     public static final int ENTITY_PORTAL_COOLDOWN_INFINITY = 303;
 

@@ -5,8 +5,10 @@ import io.github.xienaoban.biologydictionary.api.plugin.BiologySkillsPlugin;
 import io.github.xienaoban.biologydictionary.core.skill.BiologySkills;
 import io.github.xienaoban.biologydictionary.core.skill.GeneralSkill;
 import io.github.xienaoban.biologydictionary.core.skill.SkillCost;
+import io.github.xienaoban.biologydictionary.platform.util.IdentifierUtils;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Asserts that the {@link TestPlugin} (discovered via the entrypoint) was dispatched and its marker
@@ -14,17 +16,17 @@ import net.minecraft.network.FriendlyByteBuf;
  */
 public final class PluginLookupTest {
     public void testPluginSkillRegistered(GameTestHelper helper) {
-        Class<?> skillClass;
+        ResourceLocation skillId;
         try {
-            skillClass = BiologySkills.getSkillClass(TestPlugin.MARKER_SHORT_NAME);
+            skillId = BiologySkills.getSkillId(TestPlugin.MarkerSkill.class);
         } catch (Throwable e) {
             helper.fail("Plugin marker skill not registered (discovery/dispatch failed): " + e);
             return;
         }
-        if (skillClass == TestPlugin.MarkerSkill.class) {
+        if (skillId.equals(TestPlugin.MARKER_SKILL_ID)) {
             helper.succeed();
         } else {
-            helper.fail("Marker skill class mismatch: expected MarkerSkill, got " + skillClass);
+            helper.fail("Marker skill id mismatch: expected " + TestPlugin.MARKER_SKILL_ID + ", got " + skillId);
         }
     }
 
@@ -35,15 +37,26 @@ public final class PluginLookupTest {
      */
     @BiologyDictionaryPlugin
     public static final class TestPlugin implements BiologySkillsPlugin {
-        public static final String MARKER_SHORT_NAME = "bd_test_marker_skill";
+        public static final ResourceLocation MARKER_SKILL_ID =
+                IdentifierUtils.create("biologydictionary-unit-test", "marker_skill");
 
         @Override
         public void registerBiologySkills(BiologySkillsPlugin.Registrar registrar) {
-            registrar.register(MarkerSkill.class, MarkerSkill.META);
+            registrar.register(MarkerSkill.META);
         }
 
         public record MarkerSkill() implements GeneralSkill {
             public static final GeneralSkill.Meta<MarkerSkill> META = new GeneralSkill.Meta<>() {
+                @Override
+                public Class<MarkerSkill> getSkillClass() {
+                    return MarkerSkill.class;
+                }
+
+                @Override
+                public ResourceLocation getId() {
+                    return MARKER_SKILL_ID;
+                }
+
                 @Override
                 public MarkerSkill create(FriendlyByteBuf buf) {
                     return new MarkerSkill();
@@ -52,11 +65,6 @@ public final class PluginLookupTest {
                 @Override
                 public SkillCost getDefaultCost() {
                     return SkillCost.empty();
-                }
-
-                @Override
-                public String shortName() {
-                    return MARKER_SHORT_NAME;
                 }
             };
 

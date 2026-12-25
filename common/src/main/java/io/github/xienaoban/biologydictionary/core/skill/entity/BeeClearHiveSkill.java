@@ -7,22 +7,10 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.animal.Bee;
 
 public record BeeClearHiveSkill() implements EntityTargetedSkill<Bee> {
-    public static final Meta<BeeClearHiveSkill> META = new Meta<>() {
-        @Override
-        public BeeClearHiveSkill create(FriendlyByteBuf buf) {
-            return new BeeClearHiveSkill();
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofExpPoints(1);
-        }
-
-        @Override
-        public String shortName() {
-            return "clear_hive";
-        }
-    };
+    public static final Meta<BeeClearHiveSkill> META = new BuiltInMeta<>(
+            BeeClearHiveSkill.class,
+            SkillCost.ofExpPoints(1),
+            buf -> new BeeClearHiveSkill());
 
     @Override
     public void write(FriendlyByteBuf buf) {}
