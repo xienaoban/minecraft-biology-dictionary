@@ -11,9 +11,8 @@ public interface BiologySkillsPlugin {
     void registerBiologySkills(BiologySkillsPlugin.Registrar registrar);
 
     interface Registrar {
-        <T extends GeneralSkill> void register(Class<T> skillClass, GeneralSkill.Meta<T> meta);
+        void register(GeneralSkill.Meta<?> meta);
 
-        <T extends EntityTargetedSkill<?>> void register(Class<T> skillClass,
-                                                          EntityTargetedSkill.Meta<T> meta);
+        void register(EntityTargetedSkill.Meta<?> meta);
     }
 }

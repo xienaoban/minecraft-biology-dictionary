@@ -17,22 +17,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 public record LivingEntityStealInventorySkill() implements EntityTargetedSkill<LivingEntity> {
-    public static final Meta<LivingEntityStealInventorySkill> META = new Meta<>() {
-        @Override
-        public LivingEntityStealInventorySkill create(FriendlyByteBuf buf) {
-            return new LivingEntityStealInventorySkill();
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.empty();
-        }
-
-        @Override
-        public String shortName() {
-            return "steal_inventory";
-        }
-    };
+    public static final Meta<LivingEntityStealInventorySkill> META = new BuiltInMeta<>(
+            LivingEntityStealInventorySkill.class,
+            SkillCost.empty(),
+            buf -> new LivingEntityStealInventorySkill());
 
     @ClientOnly
     @Override

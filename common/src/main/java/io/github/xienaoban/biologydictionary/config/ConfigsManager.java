@@ -92,7 +92,7 @@ public final class ConfigsManager {
         LOGGER.info("Using remote server configs.");
     }
 
-    private static Path getConfigPath() {
+    public static Path getConfigPath() {
         return DevUtils.getConfigDir().resolve(Lang.CONFIG_FILE);
     }
 

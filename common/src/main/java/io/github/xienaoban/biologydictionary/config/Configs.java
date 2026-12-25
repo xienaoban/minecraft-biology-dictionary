@@ -7,6 +7,7 @@ import io.github.xienaoban.biologydictionary.config.annotation.ConfigEntry;
 import io.github.xienaoban.biologydictionary.core.skill.BiologySkills;
 import io.github.xienaoban.biologydictionary.core.skill.EntityTargetedSkill;
 import io.github.xienaoban.biologydictionary.core.skill.GeneralSkill;
+import io.github.xienaoban.biologydictionary.core.skill.SkillCost;
 
 import java.util.*;
 
@@ -245,16 +246,16 @@ public final class Configs {
 
         /**
          * Skill costs configuration in YAML-friendly format.
-         * Maps skill short names to their cost data (from SkillCost.toMap()).
-         * Always contains all registered skills after initialization.
+         * Maps skill ids (e.g. {@code biologydictionary:highlight_entities_skill}) to their cost
+         * data (from SkillCost.toMap()). Always contains all registered skills after initialization.
          * <p>
          * To configure skill costs, edit the YAML config file directly:
          * <pre>
          * server:
          *   skill_costs:
-         *     set_invulnerable:
+         *     "biologydictionary:entity_set_invulnerable_skill":
          *       experience_points: 5
-         *     highlight_entities:
+         *     "biologydictionary:highlight_entities_skill":
          *       experience_levels: 1
          *       items:
          *         - item: minecraft:iron_ingot
@@ -375,21 +376,53 @@ public final class Configs {
 
         /**
          * Ensure all registered skills are present in skillCosts.
-         * Missing skills are added with their default costs.
+         * Missing skills are added with their default costs; costs configured under a legacy
+         * short-name key are migrated to the skill id.
          */
         private void completeSkillCosts() {
             Map<String, Map<String, Object>> newCosts = new LinkedHashMap<>();
             for (GeneralSkill.Meta<?> meta : BiologySkills.commonSkillMetas()) {
-                newCosts.put(meta.shortName(), Objects.requireNonNullElseGet(
-                        skillCosts.get(meta.shortName()), meta.getDefaultCost()::toMap));
+                newCosts.put(meta.getId().toString(),
+                        resolveSkillCost(meta.getId().toString(), meta.getDefaultCost()));
             }
             for (EntityTargetedSkill.Meta<?> meta : BiologySkills.entityTargetedSkillMetas()) {
-                newCosts.put(meta.shortName(), Objects.requireNonNullElseGet(
-                        skillCosts.get(meta.shortName()), meta.getDefaultCost()::toMap));
+                newCosts.put(meta.getId().toString(),
+                        resolveSkillCost(meta.getId().toString(), meta.getDefaultCost()));
             }
             // Reduce the possibility of concurrency issues.
             skillCosts = newCosts;
         }
+
+        private Map<String, Object> resolveSkillCost(String idString, SkillCost defaultCost) {
+            Map<String, Object> cost = skillCosts.get(idString);
+            if (cost == null) {
+                String legacyKey = LEGACY_SKILL_COST_KEYS.get(idString);
+                if (legacyKey != null) { cost = skillCosts.get(legacyKey); }
+            }
+            return Objects.requireNonNullElseGet(cost, defaultCost::toMap);
+        }
+
+        /**
+         * Legacy skill_costs keys of built-in skills, mapped from the id that replaced them.
+         * Configs up to 1.5.2 keyed skills by hand-written short names; newer ones use skill ids.
+         */
+        private static final Map<String, String> LEGACY_SKILL_COST_KEYS = Map.ofEntries(
+                Map.entry("biologydictionary:highlight_entities_skill", "highlight_entities"),
+                Map.entry("biologydictionary:get_spawn_egg_skill", "get_spawn_egg"),
+                Map.entry("biologydictionary:entity_set_variant_skill", "set_variant"),
+                Map.entry("biologydictionary:entity_set_invulnerable_skill", "set_invulnerable"),
+                Map.entry("biologydictionary:entity_set_sound_skill", "set_sound"),
+                Map.entry("biologydictionary:entity_set_portal_cooldown_skill", "set_portal_cooldown"),
+                Map.entry("biologydictionary:mob_set_no_ai_skill", "set_no_ai"),
+                Map.entry("biologydictionary:mob_force_persistent_skill", "force_persistent"),
+                Map.entry("biologydictionary:living_entity_steal_inventory_skill", "steal_inventory"),
+                Map.entry("biologydictionary:sheep_force_eat_grass_skill", "force_eat_grass"),
+                Map.entry("biologydictionary:ageable_mob_set_forced_age_skill", "set_forced_age"),
+                Map.entry("biologydictionary:bee_clear_hive_skill", "clear_hive"),
+                Map.entry("biologydictionary:entity_gift_pet_skill", "gift_pet"),
+                Map.entry("biologydictionary:villager_force_restock_skill", "force_restock"),
+                Map.entry("biologydictionary:wandering_trader_retain_skill", "retain")
+        );
 
         public enum DiscoveryStrategyMode {
             ALWAYS_UNLOCKED,

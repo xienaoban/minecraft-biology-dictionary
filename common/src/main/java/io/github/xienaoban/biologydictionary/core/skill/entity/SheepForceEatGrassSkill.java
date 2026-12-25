@@ -16,22 +16,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 public record SheepForceEatGrassSkill() implements EntityTargetedSkill<Sheep> {
-    public static final Meta<SheepForceEatGrassSkill> META = new Meta<>() {
-        @Override
-        public SheepForceEatGrassSkill create(FriendlyByteBuf buf) {
-            return new SheepForceEatGrassSkill();
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.empty();
-        }
-
-        @Override
-        public String shortName() {
-            return "force_eat_grass";
-        }
-    };
+    public static final Meta<SheepForceEatGrassSkill> META = new BuiltInMeta<>(
+            SheepForceEatGrassSkill.class,
+            SkillCost.empty(),
+            buf -> new SheepForceEatGrassSkill());
 
     /**
      * @see net.minecraft.world.entity.ai.goal.EatBlockGoal#tick()

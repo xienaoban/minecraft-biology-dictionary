@@ -13,22 +13,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public record WanderingTraderRetainSkill() implements EntityTargetedSkill<WanderingTrader> {
-    public static final Meta<WanderingTraderRetainSkill> META = new Meta<>() {
-        @Override
-        public WanderingTraderRetainSkill create(FriendlyByteBuf buf) {
-            return new WanderingTraderRetainSkill();
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofItems(Items.WATER_BUCKET);
-        }
-
-        @Override
-        public String shortName() {
-            return "retain";
-        }
-    };
+    public static final Meta<WanderingTraderRetainSkill> META = new BuiltInMeta<>(
+            WanderingTraderRetainSkill.class,
+            SkillCost.ofItems(Items.WATER_BUCKET),
+            buf -> new WanderingTraderRetainSkill());
 
     public static final int STAY_TICKS = 2 * 60 * 20;
 

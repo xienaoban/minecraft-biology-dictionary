@@ -5,7 +5,6 @@ import io.github.xienaoban.biologydictionary.core.property.EntityProperties;
 import io.github.xienaoban.biologydictionary.core.property.VanillaEntityProperties;
 import io.github.xienaoban.biologydictionary.core.property.builtin.UuidProperty;
 import io.github.xienaoban.biologydictionary.core.skill.BiologySkills;
-import io.github.xienaoban.biologydictionary.core.skill.SkillCost;
 import io.github.xienaoban.biologydictionary.core.skill.entity.EntityGiftPetSkill;
 import io.github.xienaoban.biologydictionary.gui.component.property.EntityPropertyStandardWidget;
 import io.github.xienaoban.biologydictionary.gui.component.Widget;
@@ -148,12 +147,11 @@ public class EntityOwnerWidget extends EntityPropertyStandardWidget<Entity> {
         @Override
         protected boolean onRenderHovered(ScreenRenderingContext ctx) {
             // Target player is selected at runtime, so we use a placeholder UUID
-            SkillCost cost = new EntityGiftPetSkill(new UUID(0, 0)).getRealCost(e());
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(tooltipTitle(Lang.PROPERTY_WIDGET_OWNER_GIFT));
             tooltip.add(tooltipDescription(Lang.PROPERTY_WIDGET_OWNER_GIFT_DESC));
             tooltip.add(TextUtils.empty());
-            tooltip.addAll(cost.toTooltipText());
+            tooltip.addAll(new EntityGiftPetSkill(new UUID(0, 0)).toTooltipText(e()));
             renderTooltip(ctx, tooltip);
             return true;
         }
