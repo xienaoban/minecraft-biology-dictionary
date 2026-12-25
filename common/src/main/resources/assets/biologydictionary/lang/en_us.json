@@ -343,7 +343,7 @@
   "text.biologydictionary.failed_to_highlight": "Failed to highlight: %s",
   "text.biologydictionary.unknown_entity_id": "Unknown entity ID",
   "text.biologydictionary.unknown_entity_type": "Unknown entity type",
-  "text.biologydictionary.skill_banned": "The skill is banned by the server: %s",
+  "text.biologydictionary.skill_banned": "The skill is banned by the server",
   "text.biologydictionary.skill_cost": "Skill cost: ",
   "text.biologydictionary.not_allowed_to_highlight_players": "Not allowed to highlight players",
   "text.biologydictionary.client_server_arg_not_same": "Value of %s differs between the client and the server. Please try again",

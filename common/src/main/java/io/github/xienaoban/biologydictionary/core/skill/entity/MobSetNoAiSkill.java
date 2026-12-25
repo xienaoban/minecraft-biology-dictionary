@@ -100,6 +100,8 @@ public record MobSetNoAiSkill(boolean noAi) implements EntityTargetedSkill<Mob> 
             items = List.of();
         }
 
-        return new SkillCost(expPoints, expLevels, expPointRequired, expLevelRequired, health, satiety, items);
+        return new SkillCost(base.isBanned(), base.isCreativeOnly(),
+                expPoints, expLevels, expPointRequired,
+                expLevelRequired, health, satiety, items);
     }
 }

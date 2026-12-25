@@ -13,8 +13,9 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+
+import java.util.List;
 
 public record HighlightEntitiesSkill(EntityType<?> entityType, float radius) implements GeneralSkill {
     public static final Meta<HighlightEntitiesSkill> META = new Meta<>() {
@@ -86,7 +87,10 @@ public record HighlightEntitiesSkill(EntityType<?> entityType, float radius) imp
     @Override
     public SkillCost getRealCost() {
         SkillCost base = GeneralSkill.super.getRealCost();
-        if (radius <= NEAR_RADIUS) { return SkillCost.ofExpPoints(1); }
+        if (radius <= NEAR_RADIUS) {
+            return new SkillCost(base.isBanned(), base.isCreativeOnly(),
+                    NEAR_EXPERIENCE_POINTS_COST, 0, 0, 0, 0, 0, List.of());
+        }
         return base;
     }
 }
