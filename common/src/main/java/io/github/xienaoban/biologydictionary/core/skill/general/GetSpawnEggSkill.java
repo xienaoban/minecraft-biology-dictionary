@@ -15,22 +15,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public record GetSpawnEggSkill(EntityType<?> entityType) implements GeneralSkill {
-    public static final Meta<GetSpawnEggSkill> META = new Meta<>() {
-        @Override
-        public GetSpawnEggSkill create(FriendlyByteBuf buf) {
-            return new GetSpawnEggSkill(EntityUtils.getEntityType(buf.readUtf()));
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.creativeOnly();
-        }
-
-        @Override
-        public String shortName() {
-            return "get_spawn_egg";
-        }
-    };
+    public static final Meta<GetSpawnEggSkill> META = new BuiltInMeta<>(
+            GetSpawnEggSkill.class,
+            SkillCost.creativeOnly(),
+            buf -> new GetSpawnEggSkill(EntityUtils.getEntityType(buf.readUtf())));
 
     @Override
     public void write(FriendlyByteBuf buf) {

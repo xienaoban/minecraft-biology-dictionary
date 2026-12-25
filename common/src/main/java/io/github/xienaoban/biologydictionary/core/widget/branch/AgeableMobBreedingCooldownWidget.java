@@ -160,12 +160,11 @@ public final class AgeableMobBreedingCooldownWidget extends EntityPropertyStanda
         @Override
         protected boolean onRenderHovered(ScreenRenderingContext ctx) {
             int targetAge = isBreedLocked() ? BREED_COOLDOWN_MAX : BREED_COOLDOWN_LOCKED;
-            SkillCost cost = new AgeableMobSetBreedingCooldownSkill(targetAge).getRealCost(e());
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(tooltipTitle(Lang.PROPERTY_WIDGET_BREEDING_COOLDOWN_LOCK));
             tooltip.add(tooltipDescription(Lang.PROPERTY_WIDGET_BREEDING_COOLDOWN_LOCK_DESC));
             tooltip.add(TextUtils.empty());
-            tooltip.addAll(cost.toTooltipText());
+            tooltip.addAll(new AgeableMobSetBreedingCooldownSkill(targetAge).toTooltipText(e()));
             renderTooltip(ctx, tooltip);
             return true;
         }

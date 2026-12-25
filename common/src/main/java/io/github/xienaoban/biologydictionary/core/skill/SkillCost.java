@@ -315,7 +315,7 @@ public final class SkillCost {
      * Useful for simple tooltips.
      */
     public List<Component> toTooltipText() {
-        List<MutableComponent> res = new ArrayList<>();
+        List<Component> res = new ArrayList<>();
 
         if (banned) {
             res.add(TextUtils.translate(Lang.TEXT_SKILL_BANNED).withStyle(ChatFormatting.RED));
@@ -323,16 +323,17 @@ public final class SkillCost {
             res.add(TextUtils.translate(Lang.TEXT_ONLY_IN_CREATIVE_MODE).withStyle(ChatFormatting.YELLOW));
         }
 
+        List<MutableComponent> costs = new ArrayList<>();
         if (experienceLevelRequired > 0) {
-            res.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_LEVEL_REQUIRED, experienceLevelRequired));
+            costs.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_LEVEL_REQUIRED, experienceLevelRequired));
         }
         if (experiencePointRequired > 0) {
-            res.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_POINT_REQUIRED, experiencePointRequired));
+            costs.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_POINT_REQUIRED, experiencePointRequired));
         }
-        if (experiencePoints > 0) { res.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_POINTS_COST, experiencePoints)); }
-        if (experienceLevels > 0) { res.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_LEVELS_COST, experienceLevels)); }
-        if (health > 0) { res.add(TextUtils.translate(Lang.TEXT_HEALTH_COST, health)); }
-        if (satiety > 0) { res.add(TextUtils.translate(Lang.TEXT_SATIETY_COST, satiety)); }
+        if (experiencePoints > 0) { costs.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_POINTS_COST, experiencePoints)); }
+        if (experienceLevels > 0) { costs.add(TextUtils.translate(Lang.TEXT_EXPERIENCE_LEVELS_COST, experienceLevels)); }
+        if (health > 0) { costs.add(TextUtils.translate(Lang.TEXT_HEALTH_COST, health)); }
+        if (satiety > 0) { costs.add(TextUtils.translate(Lang.TEXT_SATIETY_COST, satiety)); }
         if (!items.isEmpty()) {
             List<MutableComponent> itemList = items.stream()
                     .map(item -> {
@@ -341,14 +342,15 @@ public final class SkillCost {
                     })
                     .toList();
             MutableComponent itemsText = TextUtils.concat(itemList, TextUtils.comma());
-            res.add(TextUtils.concat(TextUtils.translate(Lang.TEXT_ITEMS_COST), itemsText));
+            costs.add(TextUtils.concat(TextUtils.translate(Lang.TEXT_ITEMS_COST), itemsText));
         }
 
-        if (res.isEmpty()) {
-            res.add(TextUtils.concat(TextUtils.translate(Lang.TEXT_SKILL_COST),
+        if (res.isEmpty() && costs.isEmpty()) {
+            costs.add(TextUtils.concat(TextUtils.translate(Lang.TEXT_SKILL_COST),
                     TextUtils.translate(Lang.TEXT_NONE_WITH_BRACKETS)));
         }
-        return res.stream().map(txt -> (Component) txt.withStyle(ChatFormatting.GOLD)).toList();
+        costs.forEach(txt -> res.add(txt.withStyle(ChatFormatting.GOLD)));
+        return res;
     }
 
     @ClientOnly
