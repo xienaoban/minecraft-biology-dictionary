@@ -10,25 +10,15 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 
 public record EntitySetVariantSkill(String entityTypeId, int variantHandlerIdx, Tag variantTag) implements EntityTargetedSkill<Entity> {
-    public static final Meta<EntitySetVariantSkill> META = new Meta<>() {
-        @Override
-        public EntitySetVariantSkill create(FriendlyByteBuf buf) {
-            String entityTypeId = buf.readUtf();
-            int idx = buf.readInt();
-            Tag variantTag = buf.readNbt();
-            return new EntitySetVariantSkill(entityTypeId, idx, variantTag);
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.creativeOnly();
-        }
-
-        @Override
-        public String shortName() {
-            return "set_variant";
-        }
-    };
+    public static final Meta<EntitySetVariantSkill> META = new BuiltInMeta<>(
+            EntitySetVariantSkill.class,
+            SkillCost.creativeOnly(),
+            buf -> {
+                String entityTypeId = buf.readUtf();
+                int idx = buf.readInt();
+                Tag variantTag = buf.readNbt();
+                return new EntitySetVariantSkill(entityTypeId, idx, variantTag);
+            });
 
     public EntitySetVariantSkill(Entity entity, int variantHandlerIdx, Object variant) {
         this(EntityUtils.getEntityTypeIdName(entity), variantHandlerIdx,

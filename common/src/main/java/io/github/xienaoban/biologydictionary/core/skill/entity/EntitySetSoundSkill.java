@@ -12,22 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public record EntitySetSoundSkill(boolean silent) implements EntityTargetedSkill<Entity> {
-    public static final Meta<EntitySetSoundSkill> META = new Meta<>() {
-        @Override
-        public EntitySetSoundSkill create(FriendlyByteBuf buf) {
-            return new EntitySetSoundSkill(buf.readBoolean());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofItems(Items.WHITE_WOOL);
-        }
-
-        @Override
-        public String shortName() {
-            return "set_sound";
-        }
-    };
+    public static final Meta<EntitySetSoundSkill> META = new BuiltInMeta<>(
+            EntitySetSoundSkill.class,
+            SkillCost.ofItems(Items.WHITE_WOOL),
+            buf -> new EntitySetSoundSkill(buf.readBoolean()));
 
     private static final int FRIENDLY_EXP_PT_COST = 4;
     private static final int NEUTRAL_EXP_PT_COST = 16;

@@ -48,6 +48,7 @@ public class BdConfigScreen extends AbstractBiologyDictionaryScreen {
 
         widgets.add(new DescriptionWidget(1, Page.COLUMNS, TextUtils.translate(Lang.TEXT_LOCAL_CONFIGS_DESC)));
         widgets.add(new OpenLocalConfigsScreenWidget());
+        widgets.add(new OpenLocalConfigsFolderWidget());
         widgets.add(new ReloadLocalConfigsWidget());
         widgets.add(new ReloadServerConfigsWidget());
 
@@ -95,6 +96,45 @@ public class BdConfigScreen extends AbstractBiologyDictionaryScreen {
                 ClientUtils.playScreenSound(ClientUtils.getClient(), SoundEvents.WOODEN_BUTTON_CLICK_ON, 1.0F, 0.8F);
                 ClientUtils.setScreen(ClientUtils.getClient(),
                         ClothConfigScreenProvider.provideScreen(ClientUtils.getCurrentScreen()));
+                return true;
+            }
+            return super.onMouseDown(mouseX, mouseY, button);
+        }
+    }
+
+    /**
+     * Widget that opens the local config folder with the config file selected.
+     */
+    public static class OpenLocalConfigsFolderWidget extends Widget {
+        public OpenLocalConfigsFolderWidget() {
+            super(1, Page.COLUMNS);
+        }
+
+        @Override
+        protected void onRender(ScreenRenderingContext ctx) {
+            super.onRender(ctx);
+            ScreenElementBox box = getBox();
+            boolean hovered = ctx.getElementScreen().getHoveredElement() == this;
+
+            int tt = hovered ? 22 : 23;
+            int ww = Widget.WIDGET_WIDTH, wh = Widget.WIDGET_HEIGHT;
+            ctx.renderTexture(Textures.ICONS, 8 * ww, tt * wh,
+                    ctx.getZ(), box.getLeft(), box.getTop(), 3 * ww, wh);
+            int tw = 3 * ww, th = 1 * wh;
+            ctx.renderTexture(Textures.ICONS,
+                    8 * ww, tt * ww, 8 * ww + tw, tt * ww + th,
+                    ctx.getZ(), box.getRight(), box.getBottom(), box.getRight() - tw, box.getBottom() - th);
+
+            int color = hovered ? Colors.BLACK : Colors.COMMON_DARK_TEXT;
+            ctx.renderCenteredText(TextUtils.translate(Lang.TEXT_OPEN_LOCAL_CONFIGS_FOLDER),
+                    color, 0.5F, ctx.getZ(), (box.getLeft() + box.getRight()) / 2, box.getTop() + 3 + TXT_TO);
+        }
+
+        @Override
+        protected boolean onMouseDown(float mouseX, float mouseY, int button) {
+            if (isMouseLeft(button)) {
+                ClientUtils.playScreenSound(ClientUtils.getClient(), SoundEvents.WOODEN_BUTTON_CLICK_ON, 1.0F, 0.8F);
+                ClientUtils.showFileInFolder(ConfigsManager.getConfigPath());
                 return true;
             }
             return super.onMouseDown(mouseX, mouseY, button);
