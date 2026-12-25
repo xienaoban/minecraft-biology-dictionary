@@ -6,7 +6,6 @@ import io.github.xienaoban.biologydictionary.core.property.EntityProperties;
 import io.github.xienaoban.biologydictionary.core.property.VanillaEntityProperties;
 import io.github.xienaoban.biologydictionary.core.property.builtin.IntProperty;
 import io.github.xienaoban.biologydictionary.core.skill.BiologySkills;
-import io.github.xienaoban.biologydictionary.core.skill.SkillCost;
 import io.github.xienaoban.biologydictionary.core.skill.entity.AgeableMobSetForcedAgeSkill;
 import io.github.xienaoban.biologydictionary.gui.component.property.EntityPropertyStandardWidget;
 import io.github.xienaoban.biologydictionary.gui.component.Widget;
@@ -161,12 +160,11 @@ public final class AgeableMobGrowthWidget extends EntityPropertyStandardWidget<A
         protected boolean onRenderHovered(ScreenRenderingContext ctx) {
             Integer forcedAge = forcedAgeProperty.getVal();
             int targetForcedAge = (forcedAge != null && forcedAge >= ADULT_MIN_AGE) ? BABY_MIN_AGE : ADULT_MIN_AGE;
-            SkillCost cost = new AgeableMobSetForcedAgeSkill(targetForcedAge, BABY_MIN_AGE).getRealCost(e());
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(tooltipTitle(Lang.PROPERTY_WIDGET_GROWTH_LOCK));
             tooltip.add(tooltipDescription(Lang.PROPERTY_WIDGET_GROWTH_LOCK_DESC));
             tooltip.add(TextUtils.empty());
-            tooltip.addAll(cost.toTooltipText());
+            tooltip.addAll(new AgeableMobSetForcedAgeSkill(targetForcedAge, BABY_MIN_AGE).toTooltipText(e()));
             renderTooltip(ctx, tooltip);
             return true;
         }

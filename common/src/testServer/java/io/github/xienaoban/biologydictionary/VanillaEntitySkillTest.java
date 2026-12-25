@@ -56,12 +56,13 @@ public class VanillaEntitySkillTest {
         // Use BiologySkills#registerBuiltIn to iterate through all registered skills
         BiologySkills.registerBuiltIn(new BiologySkillsPlugin.Registrar() {
             @Override
-            public <T extends GeneralSkill> void register(Class<T> skillClass, GeneralSkill.Meta<T> meta) {
+            public void register(GeneralSkill.Meta<?> meta) {
                 // Skip GeneralSkills, only process EntityTargetedSkills
             }
 
             @Override
-            public <T extends EntityTargetedSkill<?>> void register(Class<T> skillClass, EntityTargetedSkill.Meta<T> meta) {
+            public void register(EntityTargetedSkill.Meta<?> meta) {
+                Class<? extends EntityTargetedSkill<?>> skillClass = Misc.cast(meta.getSkillClass());
                 try {
                     // Get the entity class from the skill's generic type parameter
                     Class<? extends Entity> entityClass = Misc.getClazzGeneric(
@@ -165,12 +166,13 @@ public class VanillaEntitySkillTest {
         try {
             BiologySkills.registerBuiltIn(new BiologySkillsPlugin.Registrar() {
                 @Override
-                public <T extends GeneralSkill> void register(Class<T> skillClass, GeneralSkill.Meta<T> meta) {
+                public void register(GeneralSkill.Meta<?> meta) {
                     // Skip GeneralSkills
                 }
 
                 @Override
-                public <T extends EntityTargetedSkill<?>> void register(Class<T> skillClass, EntityTargetedSkill.Meta<T> meta) {
+                public void register(EntityTargetedSkill.Meta<?> meta) {
+                    Class<?> skillClass = meta.getSkillClass();
                     try {
                         // Get the entity class from the skill's generic type parameter
                         Class<? extends Entity> entityClass = Misc.getClazzGeneric(
