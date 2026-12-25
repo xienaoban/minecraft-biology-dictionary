@@ -299,6 +299,7 @@
   "text.biologydictionary.comma": ", ",
 
   "text.biologydictionary.open_local_configs_screen"  : "Open Local Configs Screen",
+  "text.biologydictionary.open_local_configs_folder"  : "Open Local Configs Folder",
   "text.biologydictionary.reload_local_configs"       : "Reload Local Configs File",
   "text.biologydictionary.reload_server_configs"      : "Reload Server Configs File",
   "text.biologydictionary.local_configs_desc"         : "Local Client & Server Configs:",

@@ -299,6 +299,7 @@
   "text.biologydictionary.comma": "，",
 
   "text.biologydictionary.open_local_configs_screen"  : "打开本地配置界面",
+  "text.biologydictionary.open_local_configs_folder"  : "打开本地配置文件夹",
   "text.biologydictionary.reload_local_configs"       : "重新加载本地配置文件",
   "text.biologydictionary.reload_server_configs"      : "重新加载服务端配置文件",
   "text.biologydictionary.local_configs_desc"         : "本地客户端、本地服务端配置：",

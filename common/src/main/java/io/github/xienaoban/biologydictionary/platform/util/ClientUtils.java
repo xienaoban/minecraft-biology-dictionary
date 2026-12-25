@@ -3,6 +3,7 @@ package io.github.xienaoban.biologydictionary.platform.util;
 import com.mojang.brigadier.CommandDispatcher;
 import io.github.xienaoban.biologydictionary.mixin.entity.AbstractClientPlayerIMixin;
 import io.github.xienaoban.biologydictionary.platform.ClientOnly;
+import net.minecraft.Util;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.Toast;
@@ -21,9 +22,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.UUID;
+
+import static io.github.xienaoban.biologydictionary.BiologyDictionary.LOGGER;
 
 @ClientOnly
 public final class ClientUtils {
@@ -149,6 +154,19 @@ public final class ClientUtils {
      */
     public static void playScreenSound(Minecraft client, SoundEvent sound, float volume, float pitch) {
         client.getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume));
+    }
+
+    public static void showFileInFolder(Path path) {
+        Path absolute = path.toAbsolutePath();
+        try {
+            switch (Util.getPlatform()) {
+                case WINDOWS -> new ProcessBuilder("explorer.exe", "/select,", absolute.toString()).start();
+                case OSX -> new ProcessBuilder("open", "-R", absolute.toString()).start();
+                default -> Util.getPlatform().openPath(absolute.getParent());
+            }
+        } catch (IOException e) {
+            LOGGER.error("Failed to show file in folder: {}", absolute, e);
+        }
     }
 
     /**

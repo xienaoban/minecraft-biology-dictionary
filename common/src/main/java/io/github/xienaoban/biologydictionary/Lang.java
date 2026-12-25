@@ -263,6 +263,7 @@ public final class Lang {
     TEXT_COMMA  = "text.biologydictionary.comma",
 
     TEXT_OPEN_LOCAL_CONFIGS_SCREEN   = "text.biologydictionary.open_local_configs_screen",
+    TEXT_OPEN_LOCAL_CONFIGS_FOLDER   = "text.biologydictionary.open_local_configs_folder",
     TEXT_RELOAD_LOCAL_CONFIGS        = "text.biologydictionary.reload_local_configs",
     TEXT_RELOAD_SERVER_CONFIGS       = "text.biologydictionary.reload_server_configs",
     TEXT_LOCAL_CONFIGS_DESC          = "text.biologydictionary.local_configs_desc",

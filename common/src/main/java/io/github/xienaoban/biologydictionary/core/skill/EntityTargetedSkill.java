@@ -1,6 +1,7 @@
 package io.github.xienaoban.biologydictionary.core.skill;
 
 import io.github.xienaoban.biologydictionary.BiologyDictionary;
+import io.github.xienaoban.biologydictionary.BiologyDictionaryClient;
 import io.github.xienaoban.biologydictionary.Lang;
 import io.github.xienaoban.biologydictionary.core.session.WorldSession;
 import io.github.xienaoban.biologydictionary.platform.ClientOnly;
@@ -47,9 +48,12 @@ public interface EntityTargetedSkill<E extends Entity> {
     /**
      * Format the skill id followed by its real cost as tooltip lines.
      */
+    @ClientOnly
     default List<Component> toTooltipText(E entity) {
         List<Component> res = new ArrayList<>();
-        res.add(TextUtils.translate(Lang.TEXT_SKILL_ID, BiologySkills.getSkillId(getClass()).toString()));
+        if (BiologyDictionaryClient.isDebugMode()) {
+            res.add(TextUtils.translate(Lang.TEXT_SKILL_ID, BiologySkills.getSkillId(getClass()).toString()));
+        }
         res.addAll(getRealCost(entity).toTooltipText());
         return res;
     }
