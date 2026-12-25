@@ -19,22 +19,10 @@ import net.minecraft.world.item.Items;
 
 public record VillagerForceRestockSkill(int restocksToday, GlobalPos jobSitePos)
         implements EntityTargetedSkill<Villager> {
-    public static final Meta<VillagerForceRestockSkill> META = new Meta<>() {
-        @Override
-        public VillagerForceRestockSkill create(FriendlyByteBuf buf) {
-            return new VillagerForceRestockSkill(buf.readInt(), buf.readGlobalPos());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofItems(Items.EMERALD);
-        }
-
-        @Override
-        public String shortName() {
-            return "force_restock";
-        }
-    };
+    public static final Meta<VillagerForceRestockSkill> META = new BuiltInMeta<>(
+            VillagerForceRestockSkill.class,
+            SkillCost.ofItems(Items.EMERALD),
+            buf -> new VillagerForceRestockSkill(buf.readInt(), buf.readGlobalPos()));
 
     /**
      * @see net.minecraft.world.entity.ai.behavior.WorkAtPoi#canStillUse(ServerLevel, Villager, long)
@@ -103,7 +91,7 @@ public record VillagerForceRestockSkill(int restocksToday, GlobalPos jobSitePos)
         SkillCost base = EntityTargetedSkill.super.getRealCost(entity);
         int factor = Math.max(0, restocksToday - 3 + 1) * 2;
         if (factor == 0) { return SkillCost.empty(); }
-        return new SkillCost(
+        return new SkillCost(base.isBanned(), base.isCreativeOnly(),
                 factor * base.getExperiencePoints(),
                 factor * base.getExperienceLevels(),
                 factor * base.getExperiencePointRequired(),
