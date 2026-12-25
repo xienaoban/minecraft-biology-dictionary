@@ -160,12 +160,11 @@ public final class AgeableMobGrowthWidget extends EntityPropertyStandardWidget<A
 
         @Override
         protected boolean onRenderHovered(ScreenRenderingContext ctx) {
-            SkillCost cost = new AgeableMobSetAgeLockedSkill(!isAgeLocked()).getRealCost(e());
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(tooltipTitle(Lang.PROPERTY_WIDGET_GROWTH_LOCK));
             tooltip.add(tooltipDescription(Lang.PROPERTY_WIDGET_GROWTH_LOCK_DESC));
             tooltip.add(TextUtils.empty());
-            tooltip.addAll(cost.toTooltipText());
+            tooltip.addAll(new AgeableMobSetAgeLockedSkill(!isAgeLocked()).toTooltipText(e()));
             renderTooltip(ctx, tooltip);
             return true;
         }

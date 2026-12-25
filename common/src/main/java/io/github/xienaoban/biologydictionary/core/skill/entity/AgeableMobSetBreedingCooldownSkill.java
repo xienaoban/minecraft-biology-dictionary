@@ -10,22 +10,10 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.item.Items;
 
 public record AgeableMobSetBreedingCooldownSkill(int age) implements EntityTargetedSkill<AgeableMob> {
-    public static final Meta<AgeableMobSetBreedingCooldownSkill> META = new Meta<>() {
-        @Override
-        public AgeableMobSetBreedingCooldownSkill create(FriendlyByteBuf buf) {
-            return new AgeableMobSetBreedingCooldownSkill(buf.readInt());
-        }
-
-        @Override
-        public SkillCost getDefaultCost() {
-            return SkillCost.ofItems(SkillCost.item(Items.DANDELION), SkillCost.item(Items.GOLD_NUGGET, 8));
-        }
-
-        @Override
-        public String shortName() {
-            return "set_breeding_cooldown";
-        }
-    };
+    public static final Meta<AgeableMobSetBreedingCooldownSkill> META = new BuiltInMeta<>(
+            AgeableMobSetBreedingCooldownSkill.class,
+            SkillCost.ofItems(SkillCost.item(Items.DANDELION), SkillCost.item(Items.GOLD_NUGGET, 8)),
+            buf -> new AgeableMobSetBreedingCooldownSkill(buf.readInt()));
 
     @Override
     public void write(FriendlyByteBuf buf) {

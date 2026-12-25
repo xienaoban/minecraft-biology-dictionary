@@ -19,19 +19,18 @@ public final class SkillCostsCache implements ConfigsUpdateCallback {
 
     /**
      * Rebuild the cache from the given server configs.
-     * Iterates skillCosts and builds the map class->SkillCost.
+     * Iterates registered skills and builds the map class->SkillCost from the configured costs keyed by skill id.
      */
     @Override
     public void onConfigsUpdate(Configs.ClientConfigs clientConfigs, Configs.ServerConfigs serverConfigs) {
+        Map<String, Map<String, Object>> skillCosts = serverConfigs.getSkillCosts();
         Map<Class<?>, SkillCost> newCache = new HashMap<>();
-
-        for (Map.Entry<String, Map<String, Object>> entry : serverConfigs.getSkillCosts().entrySet()) {
-            String shortName = entry.getKey();
-            Map<String, Object> costData = entry.getValue();
-            Class<?> skillClass = BiologySkills.getSkillClass(shortName);
-            newCache.put(skillClass, SkillCost.fromMap(costData));
+        for (GeneralSkill.Meta<?> meta : BiologySkills.commonSkillMetas()) {
+            newCache.put(meta.getSkillClass(), SkillCost.fromMap(skillCosts.get(meta.getId().toString())));
         }
-
+        for (EntityTargetedSkill.Meta<?> meta : BiologySkills.entityTargetedSkillMetas()) {
+            newCache.put(meta.getSkillClass(), SkillCost.fromMap(skillCosts.get(meta.getId().toString())));
+        }
         cache = newCache;
     }
 
