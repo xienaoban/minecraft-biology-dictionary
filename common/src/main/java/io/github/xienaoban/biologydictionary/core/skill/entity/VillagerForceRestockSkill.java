@@ -90,7 +90,6 @@ public record VillagerForceRestockSkill(int restocksToday, GlobalPos jobSitePos)
     public SkillCost getRealCost(Villager entity) {
         SkillCost base = EntityTargetedSkill.super.getRealCost(entity);
         int factor = Math.max(0, restocksToday - 3 + 1) * 2;
-        if (factor == 0) { return SkillCost.empty(); }
         return new SkillCost(base.isBanned(), base.isCreativeOnly(),
                 factor * base.getExperiencePoints(),
                 factor * base.getExperienceLevels(),
@@ -99,6 +98,7 @@ public record VillagerForceRestockSkill(int restocksToday, GlobalPos jobSitePos)
                 factor * base.getHealth(),
                 factor * base.getSatiety(),
                 base.getItems().stream()
+                        .filter(i -> factor > 0)
                         .map(i -> new SkillCost.ItemCost(i.item(), factor * i.count()))
                         .toList());
     }
