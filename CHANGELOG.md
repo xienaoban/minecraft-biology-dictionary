@@ -6,15 +6,16 @@ All notable changes to Biology Dictionary will be documented in this file.
 
 ### Added
 
+- The config screen now has a button to open the local config folder with the config file selected
+
 ### Changed
 
 - Updated for Minecraft 26.4.1
+- Skill costs in the server config are now keyed by stable skill ids instead of hand-written short names; existing 1.5.2 entries are migrated automatically
+- The skill plugin API now describes skills through a `Meta` interface (skill class, id, default cost and creator), and built-in skills share the new `BuiltInMeta` implementation
 
 ### Fixed
 
-## Previous Versions
-
-For older versions, please check the releases page on:
-- [GitHub](https://github.com/xienaoban/minecraft-biology-dictionary/releases)
-- [Modrinth](https://modrinth.com/mod/biology-dictionary/changelog)
-- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/biology-dictionary/files)
+- Skills that override their cost calculation no longer drop the banned or creative-only flags
+- Banned-skill tooltips no longer end with a stray `%s` placeholder
+- Banned and creative-only warnings in skill tooltips now keep their red or yellow color instead of being tinted gold
